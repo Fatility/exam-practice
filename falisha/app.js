@@ -59,7 +59,7 @@ document.querySelectorAll('#level button').forEach(b=>b.onclick=()=>{if(+b.datas
 $('#alltopics').onclick=()=>{S.topics[S.sub]=new Set(Object.keys(cur().topics));paintHome()};
 document.querySelectorAll('#count button').forEach(b=>b.onclick=()=>{S.count=+b.dataset.n;document.querySelectorAll('#count button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
 function build(){const c=cur(),ts=[...S.topics[S.sub]];S.mode='test';S.exam=S.pickMode==='exam';S.timeUp=false;S.levelUsed=level(S.sub);LV=S.levelUsed;S.full=ts.length===nT(c.id);const want=S.full?Math.max(S.count,ts.length):S.count;let list=S.full?boosted(ts,want):[];while(list.length<want)list=list.concat(shuffle(ts));list=shuffle(list.slice(0,want));
-  const seen=new Set();S.qs=list.map(t=>{let q,n=0;do{q=c.topics[t]();n++}while(seen.has(q.q+q.a)&&n<8);seen.add(q.q+q.a);return q});S.qs.forEach(q=>{q.typed=canType(q)&&Math.random()<[.2,.35,.5][S.levelUsed]});S.i=0;S.ans=[];S.dur=[];S.t0=Date.now();S.left=0;S.awayAt=0;$('#warn').hidden=true;if(S.exam)startTimer();else stopTimer()}
+  const seen=new Set();S.qs=list.map(t=>{let q,n=0;do{q=c.topics[t]();n++}while(seen.has(q.q+q.a)&&n<8);seen.add(q.q+q.a);return q});S.qs.forEach(q=>{q.typed=canType(q)&&Math.random()<[.2,.35,.5][S.levelUsed]});S.i=0;S.ans=[];S.dur=[];S.t0=Date.now();S.left=0;S.awayAt=0;S.slip=false;$('#warn').hidden=true;guardBack();if(S.exam)startTimer();else stopTimer()}
 // Weak-topic boost: every topic once, then the spare questions go mostly to topics with low scores so far.
 function boosted(ts,want){const st=stats(S.sub);if(!st||!st.count)return [];const w=ts.map(t=>{const b=st.by[t];return b&&b[1]?Math.max(.15,1-b[0]/b[1]):.6});
   const list=[...ts];for(let k=ts.length;k<want;k++){let x=Math.random()*w.reduce((a,b)=>a+b,0),i=0;while(x>w[i]&&i<w.length-1){x-=w[i];i++}list.push(ts[i])}return list}
@@ -105,7 +105,7 @@ function startTimer(){stopTimer();const per=(KID.grade<=3?90:75)*[1.3,1,.8][S.le
   const upd=()=>{const left=Math.max(0,Math.round((S.deadline-Date.now())/1000));el.textContent=`${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}`;el.classList.toggle('low',left<=60);if(!left&&!$('#quiz').hidden){if(S.qs[S.i].typed)S.ans[S.i]=typedVal(S.qs[S.i],$('#tin').value);S.timeUp=true;finish()}};upd();tick=setInterval(upd,1000)}
 $('#next').onclick=()=>{if(S.exam){if(S.qs[S.i].typed)S.ans[S.i]=typedVal(S.qs[S.i],$('#tin').value);S.dur[S.i]=(S.dur[S.i]||0)+Date.now()-S.qStart}if(S.i<S.qs.length-1){S.i++;showQ()}else if(S.mode==='replay')finishReplay();else finish()};
 // Mistake replay: a fresh question on each topic that went wrong; a wrong answer adds another, until each is right. Not counted.
-function startReplay(){const wrong=S.last||[];if(!wrong.length)return;S.mode='replay';S.exam=false;stopTimer();LV=S.levelUsed??LV;S.qs=[];shuffle(wrong).forEach(t=>S.qs.push(regen(t)));S.i=0;S.ans=[];S.left=0;S.awayAt=0;$('#warn').hidden=true;show('quiz');showQ()}
+function startReplay(){const wrong=S.last||[];if(!wrong.length)return;S.mode='replay';S.exam=false;stopTimer();LV=S.levelUsed??LV;S.qs=[];shuffle(wrong).forEach(t=>S.qs.push(regen(t)));S.i=0;S.ans=[];S.left=0;S.awayAt=0;S.slip=false;$('#warn').hidden=true;guardBack();show('quiz');showQ()}
 function finishReplay(){const tries=S.qs.length,fixed=(S.last||[]).length;$('#fxm').textContent=`${KID.name} fixed ${fixed} mistake${fixed>1?'s':''} in ${tries} question${tries>1?'s':''}. Practice like this is not counted in the average.`;show('fixed')}
 $('#replay').onclick=startReplay;
 $('#fxagain').onclick=()=>{build();show('quiz');showQ()};
@@ -139,8 +139,13 @@ function finish(){stopTimer();const n=S.qs.length,s=score(),pc=Math.round(s/n*10
 // Leaving the app during a test (switching window, split screen, another app) voids the test.
 const inTest=()=>!$('#quiz').hidden;
 function away(){if(inTest()&&!S.awayAt)S.awayAt=Date.now()}
-function back(){if(!S.awayAt)return;const gone=Date.now()-S.awayAt;S.awayAt=0;if(gone<1500||!inTest())return;S.left++;
-  const w=$('#warn');w.hidden=false;w.textContent=`You left the app (${S.left} time${S.left>1?'s':''}). This test will not count toward your average.`}
+function back(){if(!S.awayAt)return;const gone=Date.now()-S.awayAt;S.awayAt=0;if(gone<1500||!inTest())return;const w=$('#warn');w.hidden=false;
+  // One short slip (under 10 seconds) per test is forgiven, e.g. pressing Back or Home by mistake.
+  if(gone<10000&&!S.slip){S.slip=true;w.textContent='You left the app for a moment. That one is forgiven, but next time this test will not count.';return}
+  S.left++;w.textContent=`You left the app (${S.left} time${S.left>1?'s':''}). This test will not count toward your average.`}
+// The Back button during a test stays in the test instead of closing the app.
+function guardBack(){try{history.pushState({test:1},'')}catch(e){}}
+window.addEventListener('popstate',()=>{if(inTest()){guardBack();const w=$('#warn');w.hidden=false;w.textContent='The Back button does not work during a test. Use Stop test to leave.'}});
 document.addEventListener('visibilitychange',()=>document.hidden?away():back());
 window.addEventListener('blur',away);window.addEventListener('focus',back);
 // Send finished tests to the parent's scoreboard. Kept in an outbox until sent, so offline tests arrive later.
