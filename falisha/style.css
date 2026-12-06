@@ -103,3 +103,8 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .recent li{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
 .recent b{white-space:nowrap;font-variant-numeric:tabular-nums}
 @media(max-width:600px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.prgrid{grid-template-columns:minmax(0,1fr)}}
+
+.mode{margin:16px 0 0;padding:10px 14px;border-radius:12px;font-weight:700;font-size:15px}
+.mode.on{background:color-mix(in srgb,var(--ok) 12%,var(--bg));color:var(--ink)}
+.mode.off{background:color-mix(in srgb,var(--bad) 12%,var(--bg));color:var(--ink)}
+#alltopics{margin-top:10px}

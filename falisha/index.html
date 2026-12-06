@@ -25,6 +25,7 @@
       <h2 id="ptitle">Topics</h2>
       <p class="note" id="pnote"></p>
       <div class="chips" id="chips"></div>
+      <p class="mode" id="mode"></p><button class="ghost" id="alltopics" hidden>Switch all topics back on</button>
       <div class="row">
         <div class="seg" id="count"><span>Questions</span><button data-n="10" aria-pressed="false">10</button><button data-n="15" aria-pressed="true">15</button><button data-n="20" aria-pressed="false">20</button></div>
         <button class="go" id="start">Start test</button>
@@ -36,7 +37,7 @@
       <div id="prbody" hidden>
         <div class="kpis"><div><b id="pavg"></b><span>Average</span></div><div><b id="pbest"></b><span>Best</span></div><div><b id="plast"></b><span>Last test</span></div><div><b id="pcount"></b><span>Tests taken</span></div></div>
         <div class="prgrid">
-          <div><h3>Topics, all tests</h3><p class="note">Weakest first.</p><div class="tp" id="ptp"></div></div>
+          <div><h3>Topics, all tests</h3><p class="note" id="pnotefull"></p><div class="tp" id="ptp"></div></div>
           <div><h3>Recent tests</h3><ul class="recent" id="precent"></ul></div>
         </div>
       </div>
