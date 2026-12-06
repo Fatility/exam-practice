@@ -16,11 +16,11 @@ function myStars(){const full=[];SUBJECTS.forEach(s=>(store.get('hist-'+s.id)||[
   const days=new Set(full.map(x=>dkey(x.t)));let streak=0,d=new Date();if(!days.has(dkey(d)))d.setDate(d.getDate()-1);while(days.has(dkey(d))){streak++;d.setDate(d.getDate()-1)}
   const wk=Date.now()-7*864e5,st=x=>starsOf(Math.round(x.s/x.n*100));return {streak,week:full.filter(x=>x.t>=wk).reduce((a,x)=>a+st(x),0),total:full.reduce((a,x)=>a+st(x),0)}}
 function daysTo(ymd){const m=String(ymd||'').match(/^(\d{4})-(\d{2})-(\d{2})$/);if(!m)return null;const t=new Date(+m[1],m[2]-1,+m[3]),n=new Date();n.setHours(0,0,0,0);return Math.round((t-n)/864e5)}
-// Roblox time: full tests only. 70%+ earns 10 minutes, 80%+ 20, 90%+ 30, up to 60 minutes a day.
-const RBX_CAP=60,rbxFor=p=>p>=90?30:p>=80?20:p>=70?10:0;
-function rbxToday(){const today=dkey(Date.now());let m=0;SUBJECTS.forEach(s=>(store.get('hist-'+s.id)||[]).forEach(x=>{if(isFull(x,s.id)&&dkey(x.t)===today)m+=rbxFor(Math.round(x.s/x.n*100))}));return Math.min(RBX_CAP,m)}
+// Roblox time (exam season rules): only full tests taken in Exam mode earn. 80%+ earns 10 minutes, 90%+ 15, 95%+ 20, up to 30 minutes a day.
+const RBX_CAP=30,rbxFor=p=>p>=95?20:p>=90?15:p>=80?10:0,RBX_RULE='Only Exam mode full tests earn time: 80% gives 10 minutes, 90% gives 15, 95% gives 20.';
+function rbxToday(){const today=dkey(Date.now());let m=0;SUBJECTS.forEach(s=>(store.get('hist-'+s.id)||[]).forEach(x=>{if(isFull(x,s.id)&&x.exam&&dkey(x.t)===today)m+=rbxFor(Math.round(x.s/x.n*100))}));return Math.min(RBX_CAP,m)}
 function paintRbx(){const m=rbxToday();$('#rbxtext').textContent=`${m} of ${RBX_CAP} minutes`;$('#rbxfill').style.width=(m/RBX_CAP*100)+'%';$('#rbx').classList.toggle('full',m>=RBX_CAP);
-  $('#rbxnote').textContent=m>=RBX_CAP?'All 60 minutes earned today. Show Dad!':'Full tests earn time: 70% gives 10 minutes, 80% gives 20, 90% gives 30.'}
+  $('#rbxnote').textContent=m>=RBX_CAP?`All ${RBX_CAP} minutes earned today. Show Dad!`:RBX_RULE}
 function paintExtras(){paintRbx();const me=myStars();$('#mstreak').textContent=me.streak;$('#mweek').textContent=me.week;$('#mtotal').textContent=me.total;
   // exam countdown with what to revise
   const ex=(remote().settings||[]).filter(x=>x.child===KID.name&&x.examDate).map(x=>({x,d:daysTo(x.examDate)})).filter(o=>o.d!==null&&o.d>=0).sort((a,b)=>a.d-b.d);
@@ -121,8 +121,8 @@ function finish(){stopTimer();const n=S.qs.length,s=score(),pc=Math.round(s/n*10
   $('#rm').textContent=pc>=90?`Brilliant, ${nm}! Ready for the exam.`:pc>=70?`Good work, ${nm}. Fix the mistakes below.`:`Keep going, ${nm}. Go over the mistakes, then try a new test.`;
   $('#rt').textContent=`${S.exam?'Exam · ':''}${LEVELS[S.levelUsed]} · Time: ${mins} minute${mins>1?'s':''}`+(S.timeUp?' (time ran out)':'');
   const ns=counted?starsOf(pc):0;$('#rstars').textContent=counted?(ns?'★'.repeat(ns)+'☆'.repeat(3-ns)+`  ${ns} star${ns>1?'s':''}`:'☆☆☆  60% earns a star'):'Practice tests do not earn stars';
-  const before=rbxToday(),after=counted?Math.min(RBX_CAP,before+rbxFor(pc)):before,gain=after-before,rbx=$('#rrbx');
-  rbx.hidden=!counted;if(counted)rbx.textContent=gain?`+${gain} minutes of Roblox! Today: ${after} of ${RBX_CAP}.`:before>=RBX_CAP?`Roblox for today is full (${RBX_CAP} minutes).`:`Score 70% or more on a full test to earn Roblox time.`;
+  const earns=counted&&S.exam,before=rbxToday(),after=earns?Math.min(RBX_CAP,before+rbxFor(pc)):before,gain=after-before,rbx=$('#rrbx');
+  rbx.hidden=!counted;if(counted)rbx.textContent=!S.exam?'Practice mode does not earn Roblox time. Take a full test in Exam mode.':gain?`+${gain} minutes of Roblox! Today: ${after} of ${RBX_CAP}.`:before>=RBX_CAP?`Roblox for today is full (${RBX_CAP} minutes).`:'Score 80% or more in Exam mode to earn Roblox time.';
   const rset=setFor(S.sub),rr=$('#rreward');rr.hidden=!(counted&&rset&&rset.reward&&pc>=(rset.rewardAt||0));if(!rr.hidden)rr.textContent=`You earned: ${rset.reward}! Dad gets an email about it.`;
   if(counted){const lv=S.levelUsed;if(pc>=85&&lv<2){store.set('level-'+S.sub,lv+1);$('#rt').textContent+=` · Level up! Next tests are ${LEVELS[lv+1]}.`}else if(pc<=50&&lv>0){store.set('level-'+S.sub,lv-1);$('#rt').textContent+=` · Next tests drop to ${LEVELS[lv-1]}.`}}
   const by={};S.qs.forEach((q,i)=>{by[q.topic]=by[q.topic]||[0,0];by[q.topic][1]++;if(S.ans[i]===q.a)by[q.topic][0]++});
