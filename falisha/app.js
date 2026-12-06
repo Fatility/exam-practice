@@ -24,7 +24,7 @@ function paintStart(){const c=cur(),full=S.topics[S.sub].size===nT(c.id);$('#sta
 $('#alltopics').onclick=()=>{S.topics[S.sub]=new Set(Object.keys(cur().topics));paintHome()};
 document.querySelectorAll('#count button').forEach(b=>b.onclick=()=>{S.count=+b.dataset.n;document.querySelectorAll('#count button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
 function build(){const c=cur(),ts=[...S.topics[S.sub]];S.full=ts.length===nT(c.id);const want=S.full?Math.max(S.count,ts.length):S.count;let list=[];while(list.length<want)list=list.concat(shuffle(ts));list=list.slice(0,want);
-  const seen=new Set();S.qs=list.map(t=>{let q,n=0;do{q=c.topics[t]();n++}while(seen.has(q.q+q.a)&&n<8);seen.add(q.q+q.a);return q});S.i=0;S.ans=[];S.t0=Date.now()}
+  const seen=new Set();S.qs=list.map(t=>{let q,n=0;do{q=c.topics[t]();n++}while(seen.has(q.q+q.a)&&n<8);seen.add(q.q+q.a);return q});S.i=0;S.ans=[];S.t0=Date.now();S.left=0;S.awayAt=0;$('#warn').hidden=true}
 const nT=id=>Object.keys(SUBJECTS.find(s=>s.id===id).topics).length;
 const isFull=(x,id)=>x.full!==undefined?x.full:Object.keys(x.by||{}).length>=nT(id);
 function stats(id){const all=store.get('hist-'+id)||[],h=all.filter(x=>isFull(x,id));if(!all.length)return null;if(!h.length)return {count:0,avg:0,best:0,last:0,recent:all.slice(-8).reverse(),by:{},practice:all.length};const pc=x=>Math.round(x.s/x.n*100),ps=h.map(pc);
@@ -38,7 +38,7 @@ function paintProgress(){const c=cur(),st=stats(c.id);$('#prtitle').textContent=
   bars($('#ptp'),st.by);
   const ul=$('#precent');ul.innerHTML='';st.recent.forEach(x=>{const li=document.createElement('li'),d=new Date(x.t),pc=Math.round(x.s/x.n*100);
     li.innerHTML='<span></span><b></b>';li.firstChild.textContent=d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})+', '+d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
-    li.lastChild.textContent=(isFull(x,c.id)?'':'Practice · ')+`${x.s}/${x.n} · ${pc}%`;li.lastChild.style.color=pc>=80?'var(--ok)':pc>=50?'var(--ink)':'var(--bad)';ul.appendChild(li)})}
+    li.lastChild.textContent=(x.left?'Left app · ':isFull(x,c.id)?'':'Practice · ')+`${x.s}/${x.n} · ${pc}%`;li.lastChild.style.color=pc>=80?'var(--ok)':pc>=50?'var(--ink)':'var(--bad)';ul.appendChild(li)})}
 const score=()=>S.ans.filter((a,i)=>a===S.qs[i].a).length;
 function showQ(){const q=S.qs[S.i];$('#qwho').textContent=cur().name;$('#qn').textContent=`Question ${S.i+1} of ${S.qs.length}`;$('#sc').textContent=`Score ${score()}`;$('#bar').style.width=(S.i/S.qs.length*100)+'%';
   $('#qt').textContent=q.topic;$('#qq').textContent=q.q;const fg=$('#qfig');fg.hidden=!q.svg;fg.innerHTML=q.svg||'';const o=$('#opts');o.innerHTML='';
@@ -55,18 +55,25 @@ $('#home2').onclick=()=>{show('home');paintHome()};
 $('#again').onclick=()=>{build();show('quiz');showQ()};
 document.addEventListener('keydown',e=>{if($('#quiz').hidden||S.locked)return;const i='1234'.indexOf(e.key);if(i>=0&&i<S.qs[S.i].opts.length)answer(i)});
 function finish(){const n=S.qs.length,s=score(),pc=Math.round(s/n*100),mins=Math.max(1,Math.round((Date.now()-S.t0)/60000)),nm=KID.name;
-  const hist=store.get('hist-'+S.sub)||[];hist.push({t:Date.now(),s,n,by:{},full:S.full});
+  const hist=store.get('hist-'+S.sub)||[];const counted=S.full&&!S.left;hist.push({t:Date.now(),s,n,by:{},full:counted,left:S.left});
   $('#rs').textContent=`${s}/${n}`;$('#rp').textContent=pc+'%';
   $('#rm').textContent=pc>=90?`Brilliant, ${nm}! Ready for the exam.`:pc>=70?`Good work, ${nm}. Fix the mistakes below.`:`Keep going, ${nm}. Go over the mistakes, then try a new test.`;
   $('#rt').textContent=`Time: ${mins} minute${mins>1?'s':''}`;
   const by={};S.qs.forEach((q,i)=>{by[q.topic]=by[q.topic]||[0,0];by[q.topic][1]++;if(S.ans[i]===q.a)by[q.topic][0]++});
-  hist[hist.length-1].by=by;store.set('hist-'+S.sub,hist.slice(-300));const st=stats(S.sub);$('#ravg').textContent=!S.full?`Practice test: not counted. ${cur().name} average stays ${st.count?st.avg+'%':'empty until a full test'}.`:st.count>1?`${cur().name} average: ${st.avg}% over ${st.count} full tests`:'First full test saved. Your average starts here.';
+  hist[hist.length-1].by=by;store.set('hist-'+S.sub,hist.slice(-300));const st=stats(S.sub);$('#ravg').textContent=S.left?`Left the app ${S.left} time${S.left>1?'s':''} during the test, so it does not count. ${cur().name} average stays ${st.count?st.avg+'%':'empty'}.`:!S.full?`Practice test: not counted. ${cur().name} average stays ${st.count?st.avg+'%':'empty until a full test'}.`:st.count>1?`${cur().name} average: ${st.avg}% over ${st.count} full tests`:'First full test saved. Your average starts here.';
   const tp=$('#tp');tp.innerHTML='';Object.entries(by).sort((x,y)=>x[1][0]/x[1][1]-y[1][0]/y[1][1]).forEach(([t,[c,m]])=>{const p=c/m,col=p>=.8?'var(--ok)':p>=.5?'var(--k)':'var(--bad)';
     const a=document.createElement('span');a.textContent=t;const b=document.createElement('span');b.className='b';b.innerHTML=`<i style="width:${Math.max(p*100,3)}%;background:${col}"></i>`;const v=document.createElement('span');v.className='v';v.textContent=`${c}/${m}`;tp.append(a,b,v)});
   const ml=$('#mist');ml.innerHTML='';const wr=S.qs.map((q,i)=>[q,S.ans[i]]).filter(([q,a])=>a!==q.a);
   if(!wr.length){const li=document.createElement('li');li.textContent='No mistakes. Every answer was right.';ml.appendChild(li)}
   wr.forEach(([q,a])=>{const li=document.createElement('li');li.innerHTML='<div class="q"></div><div>Your answer: <span class="ya"></span> · Correct: <span class="ca"></span></div><div class="w"></div>';li.querySelector('.q').textContent=q.q;if(q.svg)li.querySelector('.q').insertAdjacentHTML('afterend',q.svg);li.querySelector('.ya').textContent=a;li.querySelector('.ca').textContent=q.a;li.querySelector('.w').textContent=q.why;ml.appendChild(li)});
   show('done')}
+// Leaving the app during a test (switching window, split screen, another app) voids the test.
+const inTest=()=>!$('#quiz').hidden;
+function away(){if(inTest()&&!S.awayAt)S.awayAt=Date.now()}
+function back(){if(!S.awayAt)return;const gone=Date.now()-S.awayAt;S.awayAt=0;if(gone<1500||!inTest())return;S.left++;
+  const w=$('#warn');w.hidden=false;w.textContent=`You left the app (${S.left} time${S.left>1?'s':''}). This test will not count toward your average.`}
+document.addEventListener('visibilitychange',()=>document.hidden?away():back());
+window.addEventListener('blur',away);window.addEventListener('focus',back);
 paintHome();
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
