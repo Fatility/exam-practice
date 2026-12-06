@@ -35,6 +35,11 @@
       <div class="chips" id="chips"></div>
       <p class="mode" id="mode"></p><button class="ghost" id="alltopics" hidden>Switch all topics back on</button>
       <div class="row">
+        <div class="seg" id="mode"><span>Mode</span><button data-m="practice" aria-pressed="true">Practice</button><button data-m="exam" aria-pressed="false">Exam</button></div>
+        <div class="seg" id="level"><span>Level</span><button data-l="0" aria-pressed="false">Easy</button><button data-l="1" aria-pressed="true">Medium</button><button data-l="2" aria-pressed="false">Hard</button></div>
+      </div>
+      <p class="note" id="modenote"></p>
+      <div class="row">
         <div class="seg" id="count"><span>Questions</span><button data-n="10" aria-pressed="false">10</button><button data-n="15" aria-pressed="true">15</button><button data-n="20" aria-pressed="false">20</button></div>
         <button class="go" id="start">Start test</button>
       </div>
@@ -54,7 +59,7 @@
 </section>
 
 <section id="quiz" class="band" hidden><div class="wrap">
-  <div class="qhead"><div class="who"><span class="dot"></span><span id="qwho"></span></div><span id="qn"></span><span id="sc"></span></div>
+  <div class="qhead"><div class="who"><span class="dot"></span><span id="qwho"></span></div><span id="qn"></span><span id="timer" hidden></span><span id="sc"></span></div>
   <div class="track"><i id="bar" style="width:0"></i></div>
   <p class="mode off" id="warn" hidden></p>
   <div class="card">
@@ -62,6 +67,7 @@
     <div class="qq" id="qq"></div>
     <div class="qfig" id="qfig" hidden></div>
     <div class="opts" id="opts"></div>
+    <form class="typed" id="typed" hidden><span class="pre" id="tpre"></span><input id="tin" autocomplete="off" inputmode="decimal" aria-label="Your answer"><span class="unit" id="tunit"></span><button class="go" type="submit" id="tcheck">Check</button></form>
     <div class="fb" id="fb" hidden><b id="fbh"></b><p id="fbw"></p><div id="fbwork" hidden><p class="howto">How to work it out</p><ol id="fbsteps"></ol><p class="tip" id="fbtip"></p></div></div>
     <div class="qfoot"><button class="ghost" id="quit">Stop test</button><button class="go" id="next" hidden>Next question</button></div>
   </div>

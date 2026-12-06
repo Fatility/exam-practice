@@ -6,6 +6,8 @@ const lcm=(a,b)=>a/gcd(a,b)*b;
 const fmt=n=>n.toLocaleString('en-US');
 const fr=(n,d)=>{const g=gcd(n,d);n/=g;d/=g;if(d===1)return String(n);if(n>d){const w=Math.floor(n/d);return w+' '+(n-w*d)+'/'+d}return n+'/'+d};
 const fd=h=>(h/100).toFixed(2).replace(/\.?0+$/,'');
+// Difficulty: LV is 0 (Easy), 1 (Medium) or 2 (Hard); L(easy,medium,hard) picks the value for the current level.
+let LV=1;const L=(a,b,c)=>[a,b,c][LV];
 const NAMES=['Ali','Sara','Hamza','Ayesha','Zain','Fatima','Usman','Hira'];
 function mk(topic,q,ans,wrongs,why,f){
   f=f||(x=>typeof x==='number'?fmt(x):String(x));
@@ -32,17 +34,17 @@ const G5={
   if(v===0){const a=g();return mk('Types of angles',`An angle measures ${a}°. What type of angle is it?`,t,others,`${an(t)} is ${d}.`)}
   if(v===1)return mk('Types of angles',`An angle that is ${d} is called a…`,t,others,`Definition: ${an(t).toLowerCase()} is ${d}.`);
   const j=[0,1,2,4][r(0,3)],[t2,d2,g2]=ATYPES[j],a=g2(),q=mk('Types of angles','What type of angle is shown?',t2,shuffle(ATYPES.filter((_,k)=>k!==j).map(x=>x[0])),`The marked angle is ${d2}, so it is ${an(t2).toLowerCase()}.`);q.svg=angSvg(a);return q},
- 'Measuring angles':()=>{const a=r(3,34)*5,ty=a<90?'acute (less than 90°)':a>90?'obtuse (between 90° and 180°)':'a right angle';
-  const w=shuffle([180-a,a+30,a-30,a+45,a-45,a+60,a-60]).filter(x=>x>=5&&x<=175&&Math.abs(x-a)>=20);
+ 'Measuring angles':()=>{const a=L(r(2,17)*10,r(3,34)*5,r(3,34)*5),ty=a<90?'acute (less than 90°)':a>90?'obtuse (between 90° and 180°)':'a right angle';
+  const w=shuffle([180-a,a+30,a-30,a+45,a-45,a+60,a-60,...(LV===2?[a+10,a-10,a+15,a-15,a+20,a-20]:[])]).filter(x=>x>=5&&x<=175&&Math.abs(x-a)>=L(30,20,10));
   const q=mk('Measuring angles','Estimate the size of the marked angle.',a,w,`The angle is ${ty}, so it is about ${a}°. With a protractor, put the centre on the corner and read the scale that starts at 0° on the flat arm${a!==90?`; reading the other scale would wrongly give ${180-a}°`:''}.`,x=>x+'°');q.svg=angSvg(a);return q},
  'Angles on a line':()=>{const v=r(0,2);
   if(v===0){const a=r(25,155),t=180-a;return mk('Angles on a line',`Two angles sit together on a straight line. One is ${a}°. What is the other?`,t,[360-a,Math.abs(90-a),t+10,t-10],`Angles on a straight line add up to 180°. 180 − ${a} = ${t}°.`,x=>x+'°')}
   if(v===1){const a=r(60,150),b=r(60,150),t=360-a-b;return mk('Angles on a line',`Three angles meet around a point. Two of them are ${a}° and ${b}°. What is the third?`,t,[180-a-b+360>0?Math.abs(180-a-b):t+20,t+10,t-10,a+b],`Angles around a point add up to 360° (a full turn). 360 − ${a} − ${b} = ${t}°.`,x=>x+'°')}
   const a=r(15,75),t=90-a;return mk('Angles on a line',`A right angle is split into two parts. One part is ${a}°. What is the other part?`,t,[180-a,t+10,t-10,a],`A right angle is 90°. 90 − ${a} = ${t}°.`,x=>x+'°')},
  'Number sequences':()=>{const v=r(0,3);
-  if(v===3){const s=r(2,9),st=r(3,7),t=[0,1,2,3,4].map(i=>s-i*st).filter((_,i)=>i<5);
+  if(v===3){const s=r(2,9),st=L(r(2,4),r(3,7),r(6,12)),t=[0,1,2,3,4].map(i=>s-i*st).filter((_,i)=>i<5);
    return mk('Number sequences',`Count back in ${st}s: ${t.slice(0,3).map(N).join(', ')}, ?, …  What is the next number?`,N(t[3]),[N(Math.abs(t[3])),N(t[3]+1),N(t[3]-1),N(t[3]-st)],`Keep subtracting ${st}: ${N(t[2])} − ${st} = ${N(t[3])}. Counting past zero gives negative numbers.`)}
-  const up=Math.random()<.6,st=r(2,12),s=up?r(1,60):r(5*st+5,5*st+90),t=[0,1,2,3,4,5].map(i=>s+(up?1:-1)*i*st),rule=(up?'Add ':'Subtract ')+st;
+  const up=Math.random()<.6,st=L(r(2,5),r(2,12),r(7,25)),s=up?r(1,60):r(5*st+5,5*st+90),t=[0,1,2,3,4,5].map(i=>s+(up?1:-1)*i*st),rule=(up?'Add ':'Subtract ')+st;
   if(v===0)return mk('Number sequences',`What comes next? ${t.slice(0,4).map(fmt).join(', ')}, ?`,t[4],[t[4]+(up?st:-st),t[3],t[4]+1,t[4]-1],`The rule is: ${rule.toLowerCase()} each time. ${fmt(t[3])} ${up?'+':'−'} ${st} = ${fmt(t[4])}.`);
   if(v===1)return mk('Number sequences',`Find the missing number: ${fmt(t[0])}, ${fmt(t[1])}, ?, ${fmt(t[3])}, ${fmt(t[4])}`,t[2],[t[2]+1,t[2]-1,t[2]+(up?st:-st),t[1]+1],`The terms go ${up?'up':'down'} by ${st}. ${fmt(t[1])} ${up?'+':'−'} ${st} = ${fmt(t[2])}.`);
   return mk('Number sequences',`What is the term-to-term rule? ${t.slice(0,5).map(fmt).join(', ')}, …`,rule,[(up?'Subtract ':'Add ')+st,(up?'Add ':'Subtract ')+(st+1),(up?'Add ':'Subtract ')+(st-1),'Multiply by 2'],`Each term is ${st} ${up?'more':'less'} than the one before, so the rule is: ${rule.toLowerCase()}.`)},
@@ -79,15 +81,15 @@ const G5={
   const reg=A?(B?'A':'B'):(B?'C':'D');
   const q=mk('Venn and Carroll diagrams',`In which box of the Carroll diagram does ${n} go?`,reg,['A','B','C','D'].filter(x=>x!==reg),`${said}, so it goes in box ${reg}.`);
   q.svg=SVG('0 0 380 170',`<g stroke="currentColor" stroke-width="2" fill="none"><rect x="140" y="50" width="240" height="118"/><line x1="140" y1="109" x2="380" y2="109"/><line x1="260" y1="50" x2="260" y2="168"/></g><text x="200" y="38" text-anchor="middle" font-weight="800" ${T}>${n2}</text><text x="320" y="38" text-anchor="middle" font-weight="800" ${T}>${notL(n2)}</text><text x="132" y="85" text-anchor="end" font-weight="800" ${T}>${n1}</text><text x="132" y="144" text-anchor="end" font-weight="800" ${T}>${notL(n1)}</text><g font-size="22" font-weight="800" text-anchor="middle" fill="currentColor" font-family="Nunito,sans-serif"><text x="200" y="87">A</text><text x="320" y="87">B</text><text x="200" y="146">C</text><text x="320" y="146">D</text></g>`);return q},
- 'Tables (2 to 12)':()=>{const v=r(0,2),a=r(2,12),b=pick([6,7,8,9,11,12,r(2,12)]),c=a*b;
+ 'Tables (2 to 12)':()=>{const v=r(0,2),a=L(r(2,6),r(2,12),r(6,12)),b=L(pick([2,3,4,5,10]),pick([6,7,8,9,11,12,r(2,12)]),pick([7,8,9,11,12])),c=a*b;
   if(v===0)return mk('Tables (2 to 12)',`${a} × ${b} = ?`,c,[a*(b+1),a*(b-1),(a+1)*b,c+2],`From the ${b} times table: ${a} × ${b} = ${c}.`);
   if(v===1)return mk('Tables (2 to 12)',`? × ${b} = ${c}`,a,[a+1,a-1,b,a+2],`${c} ÷ ${b} = ${a}, so ${a} × ${b} = ${c}.`);
   return mk('Tables (2 to 12)',`${c} ÷ ${b} = ?`,a,[a+1,a-1,a+2,b],`${b} × ${a} = ${c}, so ${c} ÷ ${b} = ${a}.`)},
  'Mental maths':()=>{const v=r(0,4);
-  if(v===0){const a=r(26,99);return mk('Mental maths',`Double ${a}.`,2*a,[2*a+10,2*a-10,a+2,2*a+1],`Double the tens and the ones: ${a-a%10} × 2 = ${2*(a-a%10)}, ${a%10} × 2 = ${2*(a%10)}. Total ${2*a}.`)}
-  if(v===1){const a=r(56,499)*2;return mk('Mental maths',`What is half of ${a}?`,a/2,[a/2+10,a/2-10,a*2,a/2+5],`Half of ${a} is ${a/2}, because ${a/2} + ${a/2} = ${a}.`)}
+  if(v===0){const a=L(r(11,49),r(26,99),r(126,499));return mk('Mental maths',`Double ${a}.`,2*a,[2*a+10,2*a-10,a+2,2*a+1],`Double the tens and the ones: ${a-a%10} × 2 = ${2*(a-a%10)}, ${a%10} × 2 = ${2*(a%10)}. Total ${2*a}.`)}
+  if(v===1){const a=L(r(11,49)*2,r(56,499)*2,r(251,999)*2);return mk('Mental maths',`What is half of ${a}?`,a/2,[a/2+10,a/2-10,a*2,a/2+5],`Half of ${a} is ${a/2}, because ${a/2} + ${a/2} = ${a}.`)}
   if(v===2){const a=r(12,99),m=pick([10,100,1000]);return mk('Mental maths',`${a} × ${fmt(m)} = ?`,a*m,[a*m/10,a*m*10,a+m,a*m/100],`Multiplying by ${fmt(m)} shifts every digit ${String(m).length-1} place${m>10?'s':''} left: ${fmt(a*m)}.`)}
-  if(v===3){const a=r(23,78),b=pick([19,29,39,49,59]);return mk('Mental maths',`${a} + ${b} = ?`,a+b,[a+b+1,a+b-1,a+b+10,a+b-10],`Add ${b+1}, then take 1 away: ${a} + ${b+1} = ${a+b+1}, minus 1 = ${a+b}.`)}
+  if(v===3){const a=r(23,78),b=L(pick([9,19]),pick([19,29,39,49,59]),pick([99,199,299]));return mk('Mental maths',`${a} + ${b} = ?`,a+b,[a+b+1,a+b-1,a+b+10,a+b-10],`Add ${b+1}, then take 1 away: ${a} + ${b+1} = ${a+b+1}, minus 1 = ${a+b}.`)}
   const a=r(21,95)*10,b=pick([99,98,199,49]);return mk('Mental maths',`${a} − ${b} = ?`,a-b,[a-b-1,a-b+1,a-b+10,a-b-10],`Take away ${b+(b%10===9?1:2)}, then add back ${b%10===9?1:2}: ${a-b}.`)},
  'Word problems':()=>{const nm=pick(NAMES),v=r(0,4);
   if(v===0){const p=r(6,12),k=r(4,9);return mk('Word problems',`Crayons come in packs of ${p}. ${nm} buys ${k} packs. How many crayons is that?`,p*k,[p+k,p*k+p,p*k-k,p*(k+1)],`${k} packs × ${p} crayons = ${p*k} crayons.`)}
@@ -110,16 +112,16 @@ const EQ=[[1,2],[1,3],[1,4],[2,3],[3,4],[1,5]];
 const G3={
  'Multiplication and division':()=>{const v=r(0,3);
   if(v===0){const ro=r(2,5),co=r(3,8),q=mk('Multiplication and division','Which number sentence matches this array?',`${ro} × ${co} = ${ro*co}`,[`${ro} + ${co} = ${ro+co}`,`${ro} × ${co} = ${ro*co+ro}`,`${ro} × ${co+1} = ${ro*(co+1)}`,`${ro*co} ÷ ${ro} = ${ro}`],`There are ${ro} rows with ${co} dots in each row. ${ro} × ${co} = ${ro*co}.`);q.svg=dotsSvg(ro,co);return q}
-  const a=r(2,10),b=r(2,10),c=a*b;
+  const a=L(r(2,5),r(2,10),r(5,10)),b=L(r(2,5),r(2,10),r(5,10)),c=a*b;
   if(v===1)return mk('Multiplication and division',`${a} × ${b} = ${c}. Which division fact is also true?`,`${c} ÷ ${b} = ${a}`,[`${c} ÷ ${a} = ${c}`,`${a} ÷ ${b} = ${c}`,`${c} × ${b} = ${a}`,`${c} ÷ ${b} = ${b}`].filter(x=>x!==`${c} ÷ ${b} = ${a}`),`Division undoes multiplication. If ${a} × ${b} = ${c}, then ${c} ÷ ${b} = ${a} and ${c} ÷ ${a} = ${b}.`);
   if(v===2)return mk('Multiplication and division',`${c} ÷ ? = ${a}`,b,[b+1,b-1,c-a,a],`${a} × ${b} = ${c}, so ${c} ÷ ${b} = ${a}.`);
   const t=r(2,9);return mk('Multiplication and division',`${t} × 10 = ?`,t*10,[t+10,t*100,t,t*10+1],`Multiplying by 10 moves the digit one place to the left and puts 0 in the ones place: ${t*10}.`)},
- '2, 4 and 8 times tables':()=>{const v=r(0,3),n=r(2,10);
+ '2, 4 and 8 times tables':()=>{const v=r(0,3),n=L(r(2,5),r(2,10),r(6,12));
   if(v===0)return mk('2, 4 and 8 times tables',`2 × ${n} = ${2*n}. Double it to find 4 × ${n}. What is 4 × ${n}?`,4*n,[2*n+2,4*n+4,3*n,4*n-4],`4 is double 2, so 4 × ${n} is double ${2*n} = ${4*n}.`);
   if(v===1)return mk('2, 4 and 8 times tables',`4 × ${n} = ${4*n}. Double it to find 8 × ${n}. What is 8 × ${n}?`,8*n,[4*n+4,8*n+8,8*n-8,6*n],`8 is double 4, so 8 × ${n} is double ${4*n} = ${8*n}.`);
   if(v===2){const t=pick([2,4,8]);return mk('2, 4 and 8 times tables',`${t} × ${n} = ?`,t*n,[t*(n+1),t*(n-1),t+n,t*n+2],`Count in ${t}s ${n} times: ${t} × ${n} = ${t*n}.`)}
   return mk('2, 4 and 8 times tables',`Which is double 4 × ${n}?`,`8 × ${n}`,[`6 × ${n}`,`4 × ${n*2+1}`,`2 × ${n}`,`4 × ${n+2}`],`Doubling 4 gives 8, so double 4 × ${n} is 8 × ${n} = ${8*n}.`)},
- '3, 6 and 9 times tables':()=>{const v=r(0,3),n=r(2,10);
+ '3, 6 and 9 times tables':()=>{const v=r(0,3),n=L(r(2,5),r(2,10),r(6,12));
   if(v===0)return mk('3, 6 and 9 times tables',`3 × ${n} = ${3*n}. Double it to find 6 × ${n}. What is 6 × ${n}?`,6*n,[3*n+3,6*n+6,6*n-6,9*n],`6 is double 3, so 6 × ${n} is double ${3*n} = ${6*n}.`);
   if(v===1)return mk('3, 6 and 9 times tables',`3 × ${n} = ${3*n}. Use it to find 9 × ${n}.`,9*n,[6*n,9*n+9,9*n-9,3*n+9],`9 is 3 lots of 3, so 9 × ${n} = ${3*n} + ${3*n} + ${3*n} = ${9*n}.`);
   if(v===2){const t=pick([3,6,9]);return mk('3, 6 and 9 times tables',`${t} × ${n} = ?`,t*n,[t*(n+1),t*(n-1),t+n,t*n+3],`Count in ${t}s ${n} times: ${t} × ${n} = ${t*n}.`)}
@@ -139,18 +141,18 @@ const G3={
   if(v===2){const D=[['A fraction where the top number is smaller than the bottom number is called…','A proper fraction'],['A fraction where the top number is bigger than the bottom number is called…','An improper fraction']],[q,a]=pick(D);return mk('Proper and improper fractions',q,a,['A proper fraction','An improper fraction','A whole number','An equal fraction'].filter(x=>x!==a),`${a} has its top number ${a.includes('improper')?'bigger':'smaller'} than its bottom number.`)}
   const n=pick([2,3,4]),k=n+r(1,n-1),q=mk('Proper and improper fractions',`Each shape is one whole cut into ${n} equal parts. What fraction is shaded altogether?`,`${k}/${n}`,[`${k}/${2*n}`,`${n}/${k}`,`${k-n}/${n}`,`${k+1}/${n}`],`Each whole has ${n} parts. ${k} parts are shaded, so it is ${k}/${n}, an improper fraction (more than one whole).`);q.svg=barSvg(2,n,k);return q},
  'Time':()=>{const v=r(0,4);
-  if(v<=1){const h=r(1,12),m=v===0?r(0,11)*5:pick([0,15,30,45]);const q=v===0?mk('Time','What time does the clock show?',hm(h,m),[m?hm(m/5,h*5%60):hm(nxt(h),0),hm(nxt(h),m),hm(h===1?12:h-1,m),hm(h,(m+5)%60),hm(h,(m+30)%60)],`The short hand points ${m>0?'just past '+h:'to '+h} (the hour). The long hand points to ${m?m/5:12}, which means ${m} minutes. So it is ${hm(h,m)}.`):mk('Time','How do we say the time on this clock?',words(h,m),[words(nxt(h),m),words(h===1?12:h-1,m),...[0,15,30,45].filter(x=>x!==m).map(x=>words(h,x))],`The long hand is on ${m?m/5:12} and the short hand is near ${m===45?nxt(h):h}, so we say "${words(h,m)}".`);q.svg=clockSvg(h,m);return q}
+  if(v<=1){const h=r(1,12),m=v===0?L(pick([0,15,30,45]),r(0,11)*5,r(0,59)):pick([0,15,30,45]);const q=v===0?mk('Time','What time does the clock show?',hm(h,m),[m?hm(Math.round(m/5)||12,h*5%60):hm(nxt(h),0),hm(nxt(h),m),hm(h===1?12:h-1,m),hm(h,(m+5)%60),hm(h,(m+30)%60)],`The short hand points ${m>0?'just past '+h:'to '+h} (the hour). The long hand points to ${m%5?'between two numbers':m?m/5:12}, which means ${m} minutes. So it is ${hm(h,m)}.`):mk('Time','How do we say the time on this clock?',words(h,m),[words(nxt(h),m),words(h===1?12:h-1,m),...[0,15,30,45].filter(x=>x!==m).map(x=>words(h,x))],`The long hand is on ${m?m/5:12} and the short hand is near ${m===45?nxt(h):h}, so we say "${words(h,m)}".`);q.svg=clockSvg(h,m);return q}
   if(v===2){const C=[['days in a week',7],['months in a year',12],['minutes in an hour',60],['seconds in a minute',60],['hours in a day',24],['days in a year (not a leap year)',365]],[t,a]=pick(C);return mk('Time',`How many ${t}?`,a,shuffle([7,12,24,30,60,100,365,366].filter(x=>x!==a)),`There are ${a} ${t}.`)}
   if(v===3){const s=r(1,11)*60+pick([0,5,10,15,20,30]),du=pick([10,15,20,25,30,35,40,45]),e=s+du;return mk('Time',`A TV show starts at ${tm(s)} and ends at ${tm(e)}. How long is it?`,du,[du+5,du-5,du+10,60-du],`Count on from ${tm(s)} to ${tm(e)}: that is ${du} minutes.`,x=>x+' minutes')}
   const h=r(2,5);return mk('Time',`How many minutes are there in ${h} hours?`,h*60,[h*100,h*60+60,h*30,h*24],`1 hour = 60 minutes, so ${h} × 60 = ${h*60} minutes.`,x=>x+' minutes')},
- 'Tables (1 to 10)':()=>{const v=r(0,2),a=r(1,10),b=pick([6,7,8,9,r(1,10)]),c=a*b;
+ 'Tables (1 to 10)':()=>{const v=r(0,2),a=L(r(1,5),r(1,10),r(4,10)),b=L(pick([2,5,10]),pick([6,7,8,9,r(1,10)]),pick([6,7,8,9])),c=a*b;
   if(v===0)return mk('Tables (1 to 10)',`${a} × ${b} = ?`,c,[a*(b+1),a*(b-1)||c+3,(a+1)*b,c+2],`From the ${b} times table: ${a} × ${b} = ${c}.`);
   if(v===1)return mk('Tables (1 to 10)',`? × ${b} = ${c}`,a,[a+1,a-1||a+3,b,a+2],`${c} ÷ ${b} = ${a}, so ${a} × ${b} = ${c}.`);
   return mk('Tables (1 to 10)',`${c} ÷ ${b} = ?`,a,[a+1,a-1||a+3,a+2,b===a?b+4:b],`${b} × ${a} = ${c}, so ${c} ÷ ${b} = ${a}.`)},
  'Mental maths':()=>{const v=r(0,4);
-  if(v===0){const a=r(12,49);return mk('Mental maths',`Double ${a}.`,2*a,[2*a+10,2*a-10,a+2,2*a+1],`Double the tens and the ones: ${a-a%10} + ${a-a%10} = ${2*(a-a%10)}, ${a%10} + ${a%10} = ${2*(a%10)}. Total ${2*a}.`)}
-  if(v===1){const a=r(6,49)*2;return mk('Mental maths',`What is half of ${a}?`,a/2,[a/2+10,a/2-1,a*2,a/2+5],`Half of ${a} is ${a/2}, because ${a/2} + ${a/2} = ${a}.`)}
-  if(v===2){const a=r(11,89);return mk('Mental maths',`${a} + ? = 100`,100-a,[110-a,90-a,101-a,a],`Count on from ${a} to the next ten, then to 100: ${100-a}.`)}
+  if(v===0){const a=L(r(11,25),r(12,49),r(51,99));return mk('Mental maths',`Double ${a}.`,2*a,[2*a+10,2*a-10,a+2,2*a+1],`Double the tens and the ones: ${a-a%10} + ${a-a%10} = ${2*(a-a%10)}, ${a%10} + ${a%10} = ${2*(a%10)}. Total ${2*a}.`)}
+  if(v===1){const a=L(r(5,20)*2,r(6,49)*2,r(26,99)*2);return mk('Mental maths',`What is half of ${a}?`,a/2,[a/2+10,a/2-1,a*2,a/2+5],`Half of ${a} is ${a/2}, because ${a/2} + ${a/2} = ${a}.`)}
+  if(v===2){const a=L(r(1,9)*10,r(11,89),r(11,89));return mk('Mental maths',`${a} + ? = 100`,100-a,[110-a,90-a,101-a,a],`Count on from ${a} to the next ten, then to 100: ${100-a}.`)}
   if(v===3){const a=r(23,68),b=pick([9,19,29]);return mk('Mental maths',`${a} + ${b} = ?`,a+b,[a+b+1,a+b-1,a+b+10,a+b-10],`Add ${b+1}, then take away 1: ${a+b+1} − 1 = ${a+b}.`)}
   const a=r(45,99),b=r(11,a-20);return mk('Mental maths',`${a} − ${b} = ?`,a-b,[a-b+1,a-b-1,a-b+10,a-b-10],`Take away the tens, then the ones: ${a} − ${b-b%10} = ${a-b+b%10}, then − ${b%10} = ${a-b}.`)},
  'Word problems':()=>{const nm=pick(NAMES),v=r(0,3);
