@@ -1,0 +1,54 @@
+{
+const $=s=>document.querySelector(s);
+const PRAISE=['Correct!','Well done!','Great work!','Spot on!','Excellent!','You got it!'];
+const S={sub:SUBJECTS[0].id,topics:{},count:15,qs:[],i:0,ans:[],t0:0,locked:false};
+SUBJECTS.forEach(s=>S.topics[s.id]=new Set(Object.keys(s.topics)));
+const cur=()=>SUBJECTS.find(s=>s.id===S.sub);
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+try{const l=localStorage.getItem('subject');if(l&&SUBJECTS.some(s=>s.id===l))S.sub=l}catch(e){}
+function show(id){['home','quiz','done'].forEach(s=>$('#'+s).hidden=s!==id);window.scrollTo(0,0)}
+function paintHome(){
+  const sb=$('#subs');sb.innerHTML='';
+  SUBJECTS.forEach(s=>{const b=document.createElement('button');b.className='sub';b.setAttribute('aria-pressed',s.id===S.sub);
+    const l=store.get('last-'+s.id);
+    b.innerHTML='<span class="ic"></span><span class="nm"></span><span class="meta"></span>';
+    b.querySelector('.ic').textContent=s.icon||'';b.querySelector('.nm').textContent=s.name;
+    b.querySelector('.meta').textContent=`${Object.keys(s.topics).length} topics`+(l?` · Last test ${l.s}/${l.n}`:'');
+    b.onclick=()=>{S.sub=s.id;try{localStorage.setItem('subject',s.id)}catch(e){}paintHome()};sb.appendChild(b)});
+  const c=cur();$('#ptitle').textContent=`${c.name} topics`;$('#pnote').textContent=c.note||'From the midterm syllabus. Tap a topic to leave it out.';
+  const ch=$('#chips');ch.innerHTML='';Object.keys(c.topics).forEach(t=>{const b=document.createElement('button');b.className='chip';b.textContent=t;b.setAttribute('aria-pressed',S.topics[S.sub].has(t));
+    b.onclick=()=>{const T=S.topics[S.sub];T.has(t)?T.delete(t):T.add(t);b.setAttribute('aria-pressed',T.has(t));$('#start').disabled=!T.size};ch.appendChild(b)});
+  $('#start').disabled=!S.topics[S.sub].size;$('#start').textContent=`Start ${c.name} test`}
+document.querySelectorAll('#count button').forEach(b=>b.onclick=()=>{S.count=+b.dataset.n;document.querySelectorAll('#count button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+function build(){const c=cur(),ts=[...S.topics[S.sub]];let list=[];while(list.length<S.count)list=list.concat(shuffle(ts));list=list.slice(0,S.count);
+  const seen=new Set();S.qs=list.map(t=>{let q,n=0;do{q=c.topics[t]();n++}while(seen.has(q.q+q.a)&&n<8);seen.add(q.q+q.a);return q});S.i=0;S.ans=[];S.t0=Date.now()}
+const score=()=>S.ans.filter((a,i)=>a===S.qs[i].a).length;
+function showQ(){const q=S.qs[S.i];$('#qwho').textContent=cur().name;$('#qn').textContent=`Question ${S.i+1} of ${S.qs.length}`;$('#sc').textContent=`Score ${score()}`;$('#bar').style.width=(S.i/S.qs.length*100)+'%';
+  $('#qt').textContent=q.topic;$('#qq').textContent=q.q;const fg=$('#qfig');fg.hidden=!q.svg;fg.innerHTML=q.svg||'';const o=$('#opts');o.innerHTML='';
+  q.opts.forEach((t,j)=>{const b=document.createElement('button');b.className='opt';b.innerHTML=`<span class="key">${j+1}</span><span></span>`;b.lastChild.textContent=t;b.onclick=()=>answer(j);o.appendChild(b)});
+  $('#fb').hidden=true;$('#next').hidden=true;S.locked=false}
+function answer(j){if(S.locked)return;S.locked=true;const q=S.qs[S.i],p=q.opts[j],ok=p===q.a;S.ans[S.i]=p;
+  [...$('#opts').children].forEach((b,k)=>{b.disabled=true;if(q.opts[k]===q.a)b.classList.add('right');else if(k===j)b.classList.add('wrong')});
+  const fb=$('#fb');fb.hidden=false;fb.className='fb '+(ok?'good':'bad');$('#fbh').textContent=ok?pick(PRAISE):`Not quite. The answer is ${q.a}.`;$('#fbw').textContent=q.why;
+  $('#sc').textContent=`Score ${score()}`;$('#bar').style.width=((S.i+1)/S.qs.length*100)+'%';const n=$('#next');n.hidden=false;n.textContent=S.i===S.qs.length-1?'See my score':'Next question';n.focus()}
+$('#next').onclick=()=>{if(S.i<S.qs.length-1){S.i++;showQ()}else finish()};
+$('#start').onclick=()=>{build();show('quiz');showQ()};
+$('#quit').onclick=()=>{show('home');paintHome()};
+$('#home2').onclick=()=>{show('home');paintHome()};
+$('#again').onclick=()=>{build();show('quiz');showQ()};
+document.addEventListener('keydown',e=>{if($('#quiz').hidden||S.locked)return;const i='1234'.indexOf(e.key);if(i>=0&&i<S.qs[S.i].opts.length)answer(i)});
+function finish(){const n=S.qs.length,s=score(),pc=Math.round(s/n*100),mins=Math.max(1,Math.round((Date.now()-S.t0)/60000)),nm=KID.name;
+  store.set('last-'+S.sub,{s,n});
+  $('#rs').textContent=`${s}/${n}`;$('#rp').textContent=pc+'%';
+  $('#rm').textContent=pc>=90?`Brilliant, ${nm}! Ready for the exam.`:pc>=70?`Good work, ${nm}. Fix the mistakes below.`:`Keep going, ${nm}. Go over the mistakes, then try a new test.`;
+  $('#rt').textContent=`Time: ${mins} minute${mins>1?'s':''}`;
+  const by={};S.qs.forEach((q,i)=>{by[q.topic]=by[q.topic]||[0,0];by[q.topic][1]++;if(S.ans[i]===q.a)by[q.topic][0]++});
+  const tp=$('#tp');tp.innerHTML='';Object.entries(by).sort((x,y)=>x[1][0]/x[1][1]-y[1][0]/y[1][1]).forEach(([t,[c,m]])=>{const p=c/m,col=p>=.8?'var(--ok)':p>=.5?'var(--k)':'var(--bad)';
+    const a=document.createElement('span');a.textContent=t;const b=document.createElement('span');b.className='b';b.innerHTML=`<i style="width:${Math.max(p*100,3)}%;background:${col}"></i>`;const v=document.createElement('span');v.className='v';v.textContent=`${c}/${m}`;tp.append(a,b,v)});
+  const ml=$('#mist');ml.innerHTML='';const wr=S.qs.map((q,i)=>[q,S.ans[i]]).filter(([q,a])=>a!==q.a);
+  if(!wr.length){const li=document.createElement('li');li.textContent='No mistakes. Every answer was right.';ml.appendChild(li)}
+  wr.forEach(([q,a])=>{const li=document.createElement('li');li.innerHTML='<div class="q"></div><div>Your answer: <span class="ya"></span> · Correct: <span class="ca"></span></div><div class="w"></div>';li.querySelector('.q').textContent=q.q;if(q.svg)li.querySelector('.q').insertAdjacentHTML('afterend',q.svg);li.querySelector('.ya').textContent=a;li.querySelector('.ca').textContent=q.a;li.querySelector('.w').textContent=q.why;ml.appendChild(li)});
+  show('done')}
+paintHome();
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
