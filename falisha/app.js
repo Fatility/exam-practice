@@ -139,7 +139,12 @@ window.addEventListener('blur',away);window.addEventListener('focus',back);
 function queueScore(row){const box=store.get('outbox')||[];box.push(row);store.set('outbox',box.slice(-500));flushScores()}
 let flushing=false;
 async function flushScores(){if(flushing||typeof SCORE_URL==='undefined'||!SCORE_URL||!navigator.onLine)return;flushing=true;
-  try{let box=store.get('outbox')||[];while(box.length){await fetch(SCORE_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(box[0])});box.shift();store.set('outbox',box)}}catch(e){}flushing=false;setTimeout(()=>typeof loadRemote==='function'&&loadRemote(),2500)}
+  // Only remove a row from the outbox once the script answers "ok", so nothing is lost while the script is broken.
+  try{let box=store.get('outbox')||[];while(box.length){const r=await fetch(SCORE_URL,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(box[0])});const t=(await r.text()).trim();if(t!=='ok')break;box.shift();store.set('outbox',box)}}catch(e){}flushing=false;setTimeout(()=>typeof loadRemote==='function'&&loadRemote(),2500)}
+// One-time resend: earlier versions could drop tests while the script was not working, so queue every test kept on this tablet once.
+if(!store.get('resync1')){const box=store.get('outbox')||[],have=new Set(box.map(x=>x.time));SUBJECTS.forEach(sb=>(store.get('hist-'+sb.id)||[]).forEach(x=>{const time=new Date(x.t).toISOString();if(have.has(time))return;const pc=Math.round(x.s/x.n*100);
+  box.push({time,child:KID.name,subject:sb.name,score:x.s,total:x.n,percent:pc,counted:isFull(x,sb.id)?'yes':'no',left:x.left||0,topics:Object.entries(x.by||{}).map(([t,[c,m]])=>`${t}:${c}/${m}`).join('; ')})}));
+  box.sort((a,b)=>a.time<b.time?-1:1);store.set('outbox',box.slice(-500));store.set('resync1',true)}
 window.addEventListener('online',flushScores);setTimeout(flushScores,1500);
 // Messages to Dad travel through the same outbox as scores.
 $('#msgopen').onclick=()=>{$('#msgform').hidden=false;$('#msgstatus').hidden=true;$('#msgtext').focus()};
