@@ -168,3 +168,11 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .rbx p{margin:0;font-size:14px;font-weight:700;color:var(--mute)}
 .rbx.full .rbxtop span{color:var(--ok)}
 .seg button:disabled{opacity:.35;cursor:not-allowed}
+
+.rbx{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.pinwrap{position:fixed;inset:0;background:rgba(0,0,0,.45);display:grid;place-items:center;z-index:20;padding:16px}
+.pinbox{background:var(--bg);color:var(--ink);border-radius:20px;padding:22px;width:min(360px,100%);display:grid;gap:10px;box-shadow:0 10px 40px rgba(0,0,0,.25)}
+.pinbox b{font:800 24px "Baloo 2",sans-serif}
+.pinbox input{font:800 26px Nunito,sans-serif;letter-spacing:.2em;padding:10px 14px;border:2px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink)}
+.pinmsg{color:var(--bad);font-weight:700;margin:0}
+.pinrow{display:flex;justify-content:space-between;gap:10px}

@@ -18,7 +18,7 @@ function myStars(){const full=[];SUBJECTS.forEach(s=>(store.get('hist-'+s.id)||[
 function daysTo(ymd){const m=String(ymd||'').match(/^(\d{4})-(\d{2})-(\d{2})$/);if(!m)return null;const t=new Date(+m[1],m[2]-1,+m[3]),n=new Date();n.setHours(0,0,0,0);return Math.round((t-n)/864e5)}
 // Roblox time (exam season rules): only full tests taken in Exam mode, at Medium or Hard, with 15 or more questions earn. 80%+ earns 10 minutes, 90%+ 15, 95%+ 20, up to 30 minutes a day.
 const RBX_CAP=30,rbxFor=p=>p>=95?20:p>=90?15:p>=80?10:0,RBX_RULE='Only Exam mode tests at Medium or Hard with 15+ questions earn time: 80% gives 10 minutes, 90% gives 15, 95% gives 20.',rbxOk=x=>!!x.exam&&x.n>=15&&(x.lv??1)>=1;
-function rbxToday(){const today=dkey(Date.now());let m=0;SUBJECTS.forEach(s=>(store.get('hist-'+s.id)||[]).forEach(x=>{if(isFull(x,s.id)&&rbxOk(x)&&dkey(x.t)===today)m+=rbxFor(Math.round(x.s/x.n*100))}));return Math.min(RBX_CAP,m)}
+function rbxToday(){const today=dkey(Date.now()),from=store.get('rbxResetAt')||0;let m=0;SUBJECTS.forEach(s=>(store.get('hist-'+s.id)||[]).forEach(x=>{if(isFull(x,s.id)&&rbxOk(x)&&dkey(x.t)===today&&x.t>from)m+=rbxFor(Math.round(x.s/x.n*100))}));return Math.min(RBX_CAP,m)}
 function paintRbx(){const m=rbxToday();$('#rbxtext').textContent=`${m} of ${RBX_CAP} minutes`;$('#rbxfill').style.width=(m/RBX_CAP*100)+'%';$('#rbx').classList.toggle('full',m>=RBX_CAP);
   $('#rbxnote').textContent=m>=RBX_CAP?`All ${RBX_CAP} minutes earned today. Show Dad!`:RBX_RULE}
 function paintExtras(){paintRbx();const me=myStars();$('#mstreak').textContent=me.streak;$('#mweek').textContent=me.week;$('#mtotal').textContent=me.total;
@@ -170,6 +170,19 @@ $('#msgform').addEventListener('submit',e=>{e.preventDefault();const text=$('#ms
 const remote=()=>store.get('remote')||{};
 async function loadRemote(){if(typeof SCORE_URL==='undefined'||!SCORE_URL||!navigator.onLine)return;try{const r=await fetch(SCORE_URL,{cache:'no-store'});const j=await r.json();if(j&&Array.isArray(j.settings)){store.set('remote',j);if(!$('#home').hidden)paintHome()}}catch(e){}}
 setTimeout(loadRemote,800);window.addEventListener('online',loadRemote);
+// Dad reset: press and hold the Roblox bar, enter Dad's PIN, and today's Roblox time starts again from 0.
+// Only a SHA-256 hash of the PIN is stored here, never the PIN itself. Tests and history are not touched.
+const PIN_HASH='18211c115ded52558c69c1780ceefe80fe7848258b7537a574482d53dd6531bd';
+async function sha256(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+(()=>{const bar=$('#rbx');let hold=null;const start=()=>{hold=setTimeout(openReset,1200)},stop=()=>clearTimeout(hold);
+  bar.addEventListener('pointerdown',start);['pointerup','pointerleave','pointercancel'].forEach(e=>bar.addEventListener(e,stop));bar.addEventListener('contextmenu',e=>e.preventDefault());
+  const dlg=document.createElement('div');dlg.className='pinwrap';dlg.hidden=true;dlg.innerHTML='<form class="pinbox"><b>Dad reset</b><p>Enter Dad\'s PIN to start today\'s Roblox time again from 0.</p><input type="password" inputmode="numeric" autocomplete="off" maxlength="12" aria-label="PIN"><p class="pinmsg" hidden></p><div class="pinrow"><button type="button" class="ghost pincancel">Cancel</button><button type="submit" class="go">Reset</button></div></form>';
+  document.body.appendChild(dlg);const f=dlg.querySelector('form'),inp=dlg.querySelector('input'),msg=dlg.querySelector('.pinmsg');
+  function openReset(){dlg.hidden=false;inp.value='';msg.hidden=true;setTimeout(()=>inp.focus(),50)}
+  dlg.querySelector('.pincancel').onclick=()=>{dlg.hidden=true};
+  f.addEventListener('submit',async e=>{e.preventDefault();let ok=false;try{ok=(await sha256(inp.value.trim()))===PIN_HASH}catch(err){}
+    if(!ok){msg.hidden=false;msg.textContent='That PIN is not right.';inp.value='';return}
+    store.set('rbxResetAt',Date.now());dlg.hidden=true;paintHome()})})();
 paintHome();
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
