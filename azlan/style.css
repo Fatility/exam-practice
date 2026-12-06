@@ -167,3 +167,4 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .rbxbar i{display:block;height:100%;width:0;background:var(--ok);border-radius:99px;transition:width .5s}
 .rbx p{margin:0;font-size:14px;font-weight:700;color:var(--mute)}
 .rbx.full .rbxtop span{color:var(--ok)}
+.seg button:disabled{opacity:.35;cursor:not-allowed}

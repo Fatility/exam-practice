@@ -16,9 +16,9 @@ function myStars(){const full=[];SUBJECTS.forEach(s=>(store.get('hist-'+s.id)||[
   const days=new Set(full.map(x=>dkey(x.t)));let streak=0,d=new Date();if(!days.has(dkey(d)))d.setDate(d.getDate()-1);while(days.has(dkey(d))){streak++;d.setDate(d.getDate()-1)}
   const wk=Date.now()-7*864e5,st=x=>starsOf(Math.round(x.s/x.n*100));return {streak,week:full.filter(x=>x.t>=wk).reduce((a,x)=>a+st(x),0),total:full.reduce((a,x)=>a+st(x),0)}}
 function daysTo(ymd){const m=String(ymd||'').match(/^(\d{4})-(\d{2})-(\d{2})$/);if(!m)return null;const t=new Date(+m[1],m[2]-1,+m[3]),n=new Date();n.setHours(0,0,0,0);return Math.round((t-n)/864e5)}
-// Roblox time (exam season rules): only full tests taken in Exam mode earn. 80%+ earns 10 minutes, 90%+ 15, 95%+ 20, up to 30 minutes a day.
-const RBX_CAP=30,rbxFor=p=>p>=95?20:p>=90?15:p>=80?10:0,RBX_RULE='Only Exam mode full tests earn time: 80% gives 10 minutes, 90% gives 15, 95% gives 20.';
-function rbxToday(){const today=dkey(Date.now());let m=0;SUBJECTS.forEach(s=>(store.get('hist-'+s.id)||[]).forEach(x=>{if(isFull(x,s.id)&&x.exam&&dkey(x.t)===today)m+=rbxFor(Math.round(x.s/x.n*100))}));return Math.min(RBX_CAP,m)}
+// Roblox time (exam season rules): only full tests taken in Exam mode, at Medium or Hard, with 15 or more questions earn. 80%+ earns 10 minutes, 90%+ 15, 95%+ 20, up to 30 minutes a day.
+const RBX_CAP=30,rbxFor=p=>p>=95?20:p>=90?15:p>=80?10:0,RBX_RULE='Only Exam mode tests at Medium or Hard with 15+ questions earn time: 80% gives 10 minutes, 90% gives 15, 95% gives 20.',rbxOk=x=>!!x.exam&&x.n>=15&&(x.lv??1)>=1;
+function rbxToday(){const today=dkey(Date.now());let m=0;SUBJECTS.forEach(s=>(store.get('hist-'+s.id)||[]).forEach(x=>{if(isFull(x,s.id)&&rbxOk(x)&&dkey(x.t)===today)m+=rbxFor(Math.round(x.s/x.n*100))}));return Math.min(RBX_CAP,m)}
 function paintRbx(){const m=rbxToday();$('#rbxtext').textContent=`${m} of ${RBX_CAP} minutes`;$('#rbxfill').style.width=(m/RBX_CAP*100)+'%';$('#rbx').classList.toggle('full',m>=RBX_CAP);
   $('#rbxnote').textContent=m>=RBX_CAP?`All ${RBX_CAP} minutes earned today. Show Dad!`:RBX_RULE}
 function paintExtras(){paintRbx();const me=myStars();$('#mstreak').textContent=me.streak;$('#mweek').textContent=me.week;$('#mtotal').textContent=me.total;
@@ -36,9 +36,9 @@ function paintExtras(){paintRbx();const me=myStars();$('#mstreak').textContent=m
     g.classList.toggle('done',!!done);$('#gtext').textContent=done?`Target reached: ${avg}% average (target ${set.target}%)!`:st&&st.count?`Target: ${set.target}% average. Now ${avg}%.`:`Target: ${set.target}% average. Take a full test to start.`;$('#gfill').style.width=Math.min(100,avg/set.target*100)+'%'}
   const rw=$('#reward');rw.hidden=!(set&&set.reward);if(set&&set.reward)rw.textContent=`Reward: ${set.reward} for a full test of ${set.rewardAt||0}% or more.`}
 function level(id){const v=store.get('level-'+id);return v===0||v===1||v===2?v:1}
-function paintControls(){const lv=level(S.sub);document.querySelectorAll('#level button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.l===lv));
+function paintControls(){const lv=level(S.sub);document.querySelectorAll('#level button').forEach(b=>{b.setAttribute('aria-pressed',+b.dataset.l===lv);b.disabled=+b.dataset.l<lv});
   document.querySelectorAll('#mode button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===S.pickMode));
-  $('#modenote').textContent=(S.pickMode==='exam'?'Exam: timed, and answers are shown only at the end, like the real paper. ':'Practice: each answer is marked straight away. ')+`Level ${LEVELS[lv]} moves up after a full test of 85% or more, and down after 50% or less.`}
+  $('#modenote').textContent=(S.pickMode==='exam'?'Exam: timed, and answers are shown only at the end, like the real paper. ':'Practice: each answer is marked straight away. ')+`Level ${LEVELS[lv]} moves up after a full test of 85% or more, and down after 50% or less. You can move up yourself, but only a low score moves you down.`}
 function show(id){['home','quiz','done','fixed'].forEach(s=>$('#'+s).hidden=s!==id);window.scrollTo(0,0)}
 function paintHome(){
   const sb=$('#subs');sb.innerHTML='';
@@ -55,7 +55,7 @@ function paintHome(){
 function paintStart(){const c=cur(),full=S.topics[S.sub].size===nT(c.id);$('#start').disabled=!S.topics[S.sub].size;$('#start').textContent=full?`Start full ${c.name} test`:'Start practice';
   $('#mode').textContent=full?'Full test: every topic is included and the score counts toward the average.':'Practice only: some topics are switched off, so this score will not count toward the average.';$('#mode').className='mode '+(full?'on':'off');$('#alltopics').hidden=full}
 document.querySelectorAll('#mode button').forEach(b=>b.onclick=()=>{S.pickMode=b.dataset.m;paintControls()});
-document.querySelectorAll('#level button').forEach(b=>b.onclick=()=>{store.set('level-'+S.sub,+b.dataset.l);paintControls()});
+document.querySelectorAll('#level button').forEach(b=>b.onclick=()=>{if(+b.dataset.l<level(S.sub))return;store.set('level-'+S.sub,+b.dataset.l);paintControls()});
 $('#alltopics').onclick=()=>{S.topics[S.sub]=new Set(Object.keys(cur().topics));paintHome()};
 document.querySelectorAll('#count button').forEach(b=>b.onclick=()=>{S.count=+b.dataset.n;document.querySelectorAll('#count button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
 function build(){const c=cur(),ts=[...S.topics[S.sub]];S.mode='test';S.exam=S.pickMode==='exam';S.timeUp=false;S.levelUsed=level(S.sub);LV=S.levelUsed;S.full=ts.length===nT(c.id);const want=S.full?Math.max(S.count,ts.length):S.count;let list=S.full?boosted(ts,want):[];while(list.length<want)list=list.concat(shuffle(ts));list=shuffle(list.slice(0,want));
@@ -122,8 +122,8 @@ function finish(){stopTimer();const n=S.qs.length,s=score(),pc=Math.round(s/n*10
   $('#rm').textContent=pc>=90?`Brilliant, ${nm}! Ready for the exam.`:pc>=70?`Good work, ${nm}. Fix the mistakes below.`:`Keep going, ${nm}. Go over the mistakes, then try a new test.`;
   $('#rt').textContent=`${S.exam?'Exam · ':''}${LEVELS[S.levelUsed]} · Time: ${mins} minute${mins>1?'s':''}`+(S.timeUp?' (time ran out)':'');
   const ns=counted?starsOf(pc):0;$('#rstars').textContent=S.rushed?'Rushed tests do not earn stars':counted?(ns?'★'.repeat(ns)+'☆'.repeat(3-ns)+`  ${ns} star${ns>1?'s':''}`:'☆☆☆  60% earns a star'):'Practice tests do not earn stars';
-  const earns=counted&&S.exam,before=rbxToday(),after=earns?Math.min(RBX_CAP,before+rbxFor(pc)):before,gain=after-before,rbx=$('#rrbx');
-  rbx.hidden=!counted;if(counted)rbx.textContent=!S.exam?'Practice mode does not earn Roblox time. Take a full test in Exam mode.':gain?`+${gain} minutes of Roblox! Today: ${after} of ${RBX_CAP}.`:before>=RBX_CAP?`Roblox for today is full (${RBX_CAP} minutes).`:'Score 80% or more in Exam mode to earn Roblox time.';
+  const earns=counted&&rbxOk({exam:S.exam,n,lv:S.levelUsed}),before=rbxToday(),after=earns?Math.min(RBX_CAP,before+rbxFor(pc)):before,gain=after-before,rbx=$('#rrbx');
+  rbx.hidden=!counted;if(counted)rbx.textContent=!S.exam?'Practice mode does not earn Roblox time. Take a full test in Exam mode.':S.levelUsed<1?'Easy level does not earn Roblox time. Take the exam at Medium or Hard.':n<15?'Roblox time needs a test of 15 or more questions.':gain?`+${gain} minutes of Roblox! Today: ${after} of ${RBX_CAP}.`:before>=RBX_CAP?`Roblox for today is full (${RBX_CAP} minutes).`:'Score 80% or more in Exam mode to earn Roblox time.';
   const rset=setFor(S.sub),rr=$('#rreward');rr.hidden=!(counted&&rset&&rset.reward&&pc>=(rset.rewardAt||0));if(!rr.hidden)rr.textContent=`You earned: ${rset.reward}! Dad gets an email about it.`;
   if(counted){const lv=S.levelUsed;if(pc>=85&&lv<2){store.set('level-'+S.sub,lv+1);$('#rt').textContent+=` · Level up! Next tests are ${LEVELS[lv+1]}.`}else if(pc<=50&&lv>0){store.set('level-'+S.sub,lv-1);$('#rt').textContent+=` · Next tests drop to ${LEVELS[lv-1]}.`}}
   const by={};S.qs.forEach((q,i)=>{by[q.topic]=by[q.topic]||[0,0];by[q.topic][1]++;if(S.ans[i]===q.a)by[q.topic][0]++});
