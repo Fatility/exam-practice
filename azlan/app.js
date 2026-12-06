@@ -19,22 +19,22 @@ function daysTo(ymd){const m=String(ymd||'').match(/^(\d{4})-(\d{2})-(\d{2})$/);
 // Roblox time (exam season rules): only full tests taken in Exam mode, at Medium or Hard, with 15 or more questions earn. 80%+ earns 10 minutes, 90%+ 15, 95%+ 20, up to 30 minutes a day.
 const RBX_CAP=30,rbxFor=p=>p>=95?20:p>=90?15:p>=80?10:0,RBX_RULE='Only Exam mode tests at Medium or Hard with 15+ questions earn time: 80% gives 10 minutes, 90% gives 15, 95% gives 20.',rbxOk=x=>!!x.exam&&x.n>=15&&(x.lv??1)>=1;
 function rbxToday(){const today=dkey(Date.now());let m=0;SUBJECTS.forEach(s=>(store.get('hist-'+s.id)||[]).forEach(x=>{if(isFull(x,s.id)&&rbxOk(x)&&dkey(x.t)===today)m+=rbxFor(Math.round(x.s/x.n*100))}));return Math.min(RBX_CAP,m)}
-function paintRbx(){const m=rbxToday();$('#rbxtext').textContent=`${m} of ${RBX_CAP}`;$('#rbxfill').style.width=(m/RBX_CAP*100)+'%';$('#rbx').classList.toggle('full',m>=RBX_CAP);
-  $('#rbxnote').textContent=m>=RBX_CAP?'All earned today. Show Dad!':'Exams at Medium or Hard, 15+ questions, 80% or more.'}
+function paintRbx(){const m=rbxToday();$('#rbxtext').textContent=`${m} of ${RBX_CAP} minutes`;$('#rbxfill').style.width=(m/RBX_CAP*100)+'%';$('#rbx').classList.toggle('full',m>=RBX_CAP);
+  $('#rbxnote').textContent=m>=RBX_CAP?`All ${RBX_CAP} minutes earned today. Show Dad!`:RBX_RULE}
 function paintExtras(){paintRbx();const me=myStars();$('#mstreak').textContent=me.streak;$('#mweek').textContent=me.week;$('#mtotal').textContent=me.total;
   // exam countdown with what to revise
   const ex=(remote().settings||[]).filter(x=>x.child===KID.name&&x.examDate).map(x=>({x,d:daysTo(x.examDate)})).filter(o=>o.d!==null&&o.d>=0).sort((a,b)=>a.d-b.d);
-  const bn=$('#banner');bn.innerHTML='';bn.hidden=!ex.length;$('#noexam').hidden=!!ex.length;ex.forEach(({x,d})=>{const sub=SUBJECTS.find(s=>s.name.toLowerCase()===String(x.subject).toLowerCase());
+  const bn=$('#banner');bn.innerHTML='';bn.hidden=!ex.length;ex.forEach(({x,d})=>{const sub=SUBJECTS.find(s=>s.name.toLowerCase()===String(x.subject).toLowerCase());
     const st=sub?stats(sub.id):null,weak=st&&st.by?Object.entries(st.by).filter(([,v])=>v[1]).sort((a,b)=>a[1][0]/a[1][1]-b[1][0]/b[1][1]).slice(0,2).map(([t])=>t):[];
     const div=document.createElement('div');div.innerHTML='<b></b><span></span>';div.firstChild.textContent=d===0?`${x.subject} exam today. Good luck!`:d===1?`${x.subject} exam tomorrow`:`${x.subject} exam in ${d} days`;
     div.lastChild.textContent=!sub?'This subject is not in the app yet.':weak.length?`Revise: ${weak.join(' and ')}.`:'Take a full test to see what to revise.';bn.appendChild(div)});
   // sibling board
-  const b=remote().board,br=$('#brows');br.innerHTML='';if(!b){const p=document.createElement('p');p.className='sub';p.textContent='Shows when the tablet is online.';br.appendChild(p)}if(b)Object.entries(b).sort((a,c)=>c[1].starsWeek-a[1].starsWeek).forEach(([k,v])=>{const row=document.createElement('div');row.className='brow'+(k===KID.name?' me2':'');
-    row.innerHTML='<span class="n"></span><span class="v"><b></b>stars</span><span class="v"><b></b>day streak</span>';row.children[0].textContent=k;row.children[1].firstChild.textContent=v.starsWeek;row.children[2].firstChild.textContent=v.streak;br.appendChild(row)});
+  const b=remote().board,br=$('#brows');$('#board').hidden=!b;br.innerHTML='';if(b)Object.entries(b).sort((a,c)=>c[1].starsWeek-a[1].starsWeek).forEach(([k,v])=>{const row=document.createElement('div');row.className='brow'+(k===KID.name?' me2':'');
+    row.innerHTML='<span></span><span><b></b> stars</span><span><b></b>-day streak</span>';row.children[0].textContent=k;row.children[1].firstChild.textContent=v.starsWeek;row.children[2].firstChild.textContent=v.streak;br.appendChild(row)});
   // target and reward for the open subject
   const set=setFor(S.sub),st=stats(S.sub),g=$('#goal');g.hidden=!(set&&set.target);if(set&&set.target){const avg=st&&st.count?st.avg:0,done=st&&st.count&&avg>=set.target;
     g.classList.toggle('done',!!done);$('#gtext').textContent=done?`Target reached: ${avg}% average (target ${set.target}%)!`:st&&st.count?`Target: ${set.target}% average. Now ${avg}%.`:`Target: ${set.target}% average. Take a full test to start.`;$('#gfill').style.width=Math.min(100,avg/set.target*100)+'%'}
-  const rw=$('#reward');rw.hidden=!(set&&set.reward)||/roblox/i.test(set.reward);if(set&&set.reward)rw.textContent=`Reward: ${set.reward} for a full test of ${set.rewardAt||0}% or more.`}
+  const rw=$('#reward');rw.hidden=!(set&&set.reward);if(set&&set.reward)rw.textContent=`Reward: ${set.reward} for a full test of ${set.rewardAt||0}% or more.`}
 function level(id){const v=store.get('level-'+id);return v===0||v===1||v===2?v:1}
 function paintControls(){const lv=level(S.sub);document.querySelectorAll('#level button').forEach(b=>{b.setAttribute('aria-pressed',+b.dataset.l===lv);b.disabled=+b.dataset.l<lv});
   document.querySelectorAll('#mode button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===S.pickMode));
@@ -42,16 +42,18 @@ function paintControls(){const lv=level(S.sub);document.querySelectorAll('#level
 function show(id){['home','quiz','done','fixed'].forEach(s=>$('#'+s).hidden=s!==id);window.scrollTo(0,0)}
 function paintHome(){
   const sb=$('#subs');sb.innerHTML='';
-  SUBJECTS.forEach(s=>{const b=document.createElement('button');b.className='sub-t';b.setAttribute('aria-pressed',s.id===S.sub);
-    b.innerHTML='<b></b><span class="meta"></span>';b.firstChild.textContent=s.name;
+  SUBJECTS.forEach(s=>{const b=document.createElement('button');b.className='sub';b.setAttribute('aria-pressed',s.id===S.sub);
+    const l=store.get('last-'+s.id);
+    b.innerHTML='<span class="ic"></span><span class="nm"></span><span class="meta"></span>';
+    b.querySelector('.ic').textContent=s.icon||'';b.querySelector('.nm').textContent=s.name;
     const st=stats(s.id);b.querySelector('.meta').textContent=st&&st.count?`Average ${st.avg}% · ${st.count} test${st.count>1?'s':''}`:`${Object.keys(s.topics).length} topics · no tests yet`;
     b.onclick=()=>{S.sub=s.id;try{localStorage.setItem('subject',s.id)}catch(e){}paintHome()};sb.appendChild(b)});
   const c=cur();$('#ptitle').textContent=`${c.name} topics`;$('#pnote').textContent=c.note||'From the midterm syllabus. Tap a topic to leave it out.';
   const ch=$('#chips');ch.innerHTML='';Object.keys(c.topics).forEach(t=>{const b=document.createElement('button');b.className='chip';b.textContent=t;b.setAttribute('aria-pressed',S.topics[S.sub].has(t));
     b.onclick=()=>{const T=S.topics[S.sub];T.has(t)?T.delete(t):T.add(t);b.setAttribute('aria-pressed',T.has(t));paintStart()};ch.appendChild(b)});
-  paintStart();paintControls();paintProgress();paintExtras();paintToday()}
+  paintStart();paintControls();paintProgress();paintExtras()}
 function paintStart(){const c=cur(),full=S.topics[S.sub].size===nT(c.id);$('#start').disabled=!S.topics[S.sub].size;$('#start').textContent=full?`Start full ${c.name} test`:'Start practice';
-  $('#fullnote').textContent=full?'Full test: every topic is included and the score counts toward the average.':'Practice only: some topics are switched off, so this score will not count toward the average.';$('#fullnote').className='mode '+(full?'on':'off');$('#alltopics').hidden=full}
+  $('#mode').textContent=full?'Full test: every topic is included and the score counts toward the average.':'Practice only: some topics are switched off, so this score will not count toward the average.';$('#mode').className='mode '+(full?'on':'off');$('#alltopics').hidden=full}
 document.querySelectorAll('#mode button').forEach(b=>b.onclick=()=>{S.pickMode=b.dataset.m;paintControls()});
 document.querySelectorAll('#level button').forEach(b=>b.onclick=()=>{if(+b.dataset.l<level(S.sub))return;store.set('level-'+S.sub,+b.dataset.l);paintControls()});
 $('#alltopics').onclick=()=>{S.topics[S.sub]=new Set(Object.keys(cur().topics));paintHome()};
@@ -119,7 +121,7 @@ function finish(){stopTimer();const n=S.qs.length,s=score(),pc=Math.round(s/n*10
   $('#rs').textContent=`${s}/${n}`;$('#rp').textContent=pc+'%';
   $('#rm').textContent=pc>=90?`Brilliant, ${nm}! Ready for the exam.`:pc>=70?`Good work, ${nm}. Fix the mistakes below.`:`Keep going, ${nm}. Go over the mistakes, then try a new test.`;
   $('#rt').textContent=`${S.exam?'Exam · ':''}${LEVELS[S.levelUsed]} · Time: ${mins} minute${mins>1?'s':''}`+(S.timeUp?' (time ran out)':'');
-  const ns=counted?starsOf(pc):0;$('#rstars').textContent=S.rushed?'Rushed tests do not earn stars':counted?(ns?`${ns} of 3 stars earned`:'No stars this time. 60% earns one.'):'Practice tests do not earn stars';
+  const ns=counted?starsOf(pc):0;$('#rstars').textContent=S.rushed?'Rushed tests do not earn stars':counted?(ns?'★'.repeat(ns)+'☆'.repeat(3-ns)+`  ${ns} star${ns>1?'s':''}`:'☆☆☆  60% earns a star'):'Practice tests do not earn stars';
   const earns=counted&&rbxOk({exam:S.exam,n,lv:S.levelUsed}),before=rbxToday(),after=earns?Math.min(RBX_CAP,before+rbxFor(pc)):before,gain=after-before,rbx=$('#rrbx');S.rbxGain=gain;
   rbx.hidden=!counted;if(counted)rbx.textContent=!S.exam?'Practice mode does not earn Roblox time. Take a full test in Exam mode.':S.levelUsed<1?'Easy level does not earn Roblox time. Take the exam at Medium or Hard.':n<15?'Roblox time needs a test of 15 or more questions.':gain?`+${gain} minutes of Roblox! Today: ${after} of ${RBX_CAP}.`:before>=RBX_CAP?`Roblox for today is full (${RBX_CAP} minutes).`:'Score 80% or more in Exam mode to earn Roblox time.';
   const rset=setFor(S.sub),rr=$('#rreward');rr.hidden=!(counted&&rset&&rset.reward&&pc>=(rset.rewardAt||0));if(!rr.hidden)rr.textContent=`You earned: ${rset.reward}! Dad gets an email about it.`;
@@ -158,39 +160,16 @@ if(!store.get('resync1')){const box=store.get('outbox')||[],have=new Set(box.map
   box.sort((a,b)=>a.time<b.time?-1:1);store.set('outbox',box.slice(-500));store.set('resync1',true)}
 window.addEventListener('online',flushScores);setTimeout(flushScores,1500);
 // Messages to Dad travel through the same outbox as scores.
-$('#msgopen').onclick=()=>setTab('messages');
-$('#msgcancel').onclick=()=>{$('#msgtext').value='';$('#msgstatus').hidden=true};
+$('#msgopen').onclick=()=>{$('#msgform').hidden=false;$('#msgstatus').hidden=true;$('#msgtext').focus()};
+$('#msgcancel').onclick=()=>{$('#msgform').hidden=true};
 $('#msgform').addEventListener('submit',e=>{e.preventDefault();const text=$('#msgtext').value.trim();if(!text)return;
   queueScore({type:'message',time:new Date().toISOString(),child:KID.name,text});$('#msgtext').value='';
   const st=$('#msgstatus');st.hidden=false;st.textContent=navigator.onLine?'Sent to Dad.':'Saved. It will go to Dad when the internet is back.';
-  setTimeout(()=>{$('#msgstatus').hidden=true},4000)});
+  setTimeout(()=>{$('#msgform').hidden=true},2500)});
 // Settings from Dad's sheet (targets, rewards, exam dates) and this week's sibling board, cached for offline use.
 const remote=()=>store.get('remote')||{};
 async function loadRemote(){if(typeof SCORE_URL==='undefined'||!SCORE_URL||!navigator.onLine)return;try{const r=await fetch(SCORE_URL,{cache:'no-store'});const j=await r.json();if(j&&Array.isArray(j.settings)){store.set('remote',j);if(!$('#home').hidden)paintHome()}}catch(e){}}
 setTimeout(loadRemote,800);window.addEventListener('online',loadRemote);
-// Tabs along the bottom: Home, Practice, Progress, Messages.
-function setTab(name){['home','practice','progress','messages'].forEach(t=>{$('#tab-'+t).hidden=t!==name});
-  document.querySelectorAll('#tabs button').forEach(b=>{if(b.dataset.tab===name)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});window.scrollTo(0,0);if(name==='messages')setTimeout(()=>$('#msgtext').focus(),50)}
-document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
-// One-tap exam: every topic, Exam mode, 15 questions, at the current level (the test that earns Roblox time).
-function quickStart(id){S.sub=id;try{localStorage.setItem('subject',id)}catch(e){}S.topics[id]=new Set(Object.keys(SUBJECTS.find(s=>s.id===id).topics));S.pickMode='exam';S.count=Math.max(S.count,15);
-  document.querySelectorAll('#count button').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.n===S.count));build();show('quiz');showQ()}
-function paintToday(){const h=new Date().getHours(),part=h<12?'Good morning':h<17?'Good afternoon':'Good evening',m=rbxToday(),left=RBX_CAP-m;
-  const ex=(remote().settings||[]).filter(x=>x.child===KID.name&&x.examDate).map(x=>({x,d:daysTo(x.examDate)})).filter(o=>o.d!==null&&o.d>=0).sort((a,b)=>a.d-b.d)[0];
-  $('#greet').textContent=`${part}, ${KID.name}.`;$('#finding').textContent=left>0?`${left} minutes of Roblox left to earn today.`:'All your Roblox time is earned today.';
-  $('#greetsub').textContent=new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})+(ex?` · ${ex.x.subject} exam ${ex.d===0?'today':ex.d===1?'tomorrow':'in '+ex.d+' days'}`:'')+` · Grade ${KID.grade}`;
-  // start rows: one per subject, nearest exam first
-  const order=SUBJECTS.map(s=>{const e=(remote().settings||[]).find(x=>x.child===KID.name&&String(x.subject).toLowerCase()===s.name.toLowerCase()&&daysTo(x.examDate)!==null&&daysTo(x.examDate)>=0);return {s,d:e?daysTo(e.examDate):999}}).sort((a,b)=>a.d-b.d);
-  const sr=$('#startrows');sr.innerHTML='';order.forEach(({s,d},i)=>{const lv=LEVELS[level(s.id)],mins=Math.round(15*(KID.grade<=3?90:75)*[1.3,1,.8][level(s.id)]/60);
-    const row=document.createElement('div');row.className='srow';row.innerHTML='<div class="t"><b></b><span></span></div><button class="btn"></button>';
-    row.querySelector('b').textContent=s.name+(d===0?' · exam today':d===1?' · exam tomorrow':d<999?` · exam in ${d} days`:'');
-    row.querySelector('span').textContent=`${lv} · 15 questions · about ${mins} minutes`;const bt=row.querySelector('button');bt.className='btn '+(i===0?'primary big':'ghost');bt.textContent=`Start ${s.name} exam`;bt.onclick=()=>quickStart(s.id);sr.appendChild(row)});
-  // average tile and weakest topics for the first subject
-  const first=order[0].s,st=stats(first.id);$('#avglab').textContent=`${first.name} average`;$('#havg').textContent=st&&st.count?st.avg+'%':'–';$('#avgcap').textContent=st&&st.count?`${st.count} full test${st.count>1?'s':''}`:'No full tests yet';
-  const wk=$('#weak');wk.innerHTML='';const weak=st&&st.by?Object.entries(st.by).filter(([,v])=>v[1]).sort((a,b)=>a[1][0]/a[1][1]-b[1][0]/b[1][1]).slice(0,3):[];
-  if(!weak.length){const p=document.createElement('p');p.className='sub';p.textContent='Take a full test to find out.';wk.appendChild(p)}
-  weak.forEach(([t,[c,n]])=>{const pc=Math.round(c/n*100),r=document.createElement('div');r.className='wrow';r.innerHTML='<b></b><span></span><span class="mbar"><i></i></span>';r.children[0].textContent=t;r.children[1].textContent=pc+'%';r.querySelector('i').style.width=Math.max(pc,3)+'%';wk.appendChild(r)});
-  $('#practiseweak').hidden=!weak.length;$('#practiseweak').onclick=()=>{S.sub=first.id;S.topics[first.id]=new Set(weak.map(([t])=>t));S.pickMode='practice';paintHome();setTab('practice')}}
 paintHome();
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 }

@@ -2,8 +2,8 @@
 Add a subject: drop a JS file in subjects/<kid>/ and list it in ORDER below, then run this script."""
 import hashlib, json, os, shutil
 ROOT=os.path.dirname(os.path.abspath(__file__))
-KIDS={'falisha':dict(name='Falisha',grade=5,key='f',color='#b8295b',surface='#fbf3f6',letter='F'),
-      'azlan':dict(name='Azlan',grade=3,key='a',color='#1d63c4',surface='#f2f6fc',letter='A')}
+KIDS={'falisha':dict(name='Falisha',grade=5,key='f',color='#d6336c',letter='F'),
+      'azlan':dict(name='Azlan',grade=3,key='a',color='#1c6fd6',letter='A')}
 ORDER=['math','english','science','islamiyat','social-studies','computer','urdu']
 src=lambda p:open(os.path.join(ROOT,'src',p)).read()
 for slug,k in KIDS.items():
@@ -15,11 +15,11 @@ for slug,k in KIDS.items():
         if f not in subs: os.remove(os.path.join(out,'subjects',f))
     for f in ['engine.js','app.js','style.css','score-link.js']: shutil.copy(os.path.join(ROOT,'src',f),os.path.join(out,f))
     html=src('index.tpl.html')
-    for a,b in {'{{NAME}}':k['name'],'{{GRADE}}':str(k['grade']),'{{KEY}}':k['key'],'{{COLOR}}':k['color'],'{{SURFACE}}':k['surface'],
+    for a,b in {'{{NAME}}':k['name'],'{{GRADE}}':str(k['grade']),'{{KEY}}':k['key'],'{{COLOR}}':k['color'],
                 '{{SUBJECT_SCRIPTS}}':'\n'.join(f'<script src="subjects/{f}"></script>' for f in subs)}.items(): html=html.replace(a,b)
     open(os.path.join(out,'index.html'),'w').write(html)
     json.dump({'name':f"{k['name']}'s Exam Practice",'short_name':k['name'],'start_url':'./','scope':'./','display':'standalone',
-               'background_color':'#ffffff','theme_color':k['surface'],
+               'background_color':'#ffffff','theme_color':k['color'],
                'icons':[{'src':'icon-192.png','sizes':'192x192','type':'image/png','purpose':'any maskable'},
                         {'src':'icon-512.png','sizes':'512x512','type':'image/png','purpose':'any maskable'}]},
               open(os.path.join(out,'manifest.json'),'w'),indent=1)

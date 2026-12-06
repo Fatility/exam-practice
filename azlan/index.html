@@ -5,183 +5,100 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Azlan's Exam Practice</title>
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#f2f6fc">
-<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#1c6fd6">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
-<style>:root{--accent:#1d63c4;--k:#1d63c4;--surface:#f2f6fc}</style>
+<style>:root{--k:var(--a)}</style>
 </head>
 <body>
-<!--
-  Grid arithmetic: centred column max 1100px = 12 columns x 77px + 11 gutters x 16px (924 + 176 = 1100).
-  Rows: tiles 3/3/3/3, then 8/4 (start panel + revise), then 6/6 (exams + this week). Every internal edge meets one above it.
-  Below 700px the tiles go 2 x 2 and panels stack; the tab bar stays at the bottom.
--->
 <section id="home">
-  <main class="wrap">
-    <div id="tab-home" class="tab">
-      <header class="hello">
-        <h1 id="greet">Hello, Azlan.</h1>
-        <p class="finding" id="finding"></p>
-        <p class="sub" id="greetsub">Grade 3</p>
-      </header>
-
-      <div class="grid">
-        <div class="tile s3 meter" id="rbx">
-          <span class="lab">Roblox minutes today</span>
-          <span class="val"><b id="rbxtext">0 of 30</b></span>
-          <span class="mbar"><i id="rbxfill"></i></span>
-          <span class="cap" id="rbxnote"></span>
-        </div>
-        <div class="tile s3"><span class="lab">Day streak</span><span class="val"><b id="mstreak">0</b></span><span class="cap">Days in a row with a full test</span></div>
-        <div class="tile s3"><span class="lab">Stars this week</span><span class="val"><b id="mweek">0</b></span><span class="cap"><span id="mtotal">0</span> in total</span></div>
-        <div class="tile s3"><span class="lab" id="avglab">Average</span><span class="val"><b id="havg">–</b></span><span class="cap" id="avgcap">Full tests only</span></div>
-
-        <div class="panel s8 startp">
-          <h2>Ready for an exam?</h2>
-          <p class="sub" id="startsub">Timed, 15 questions, answers at the end. This is the test that earns Roblox time.</p>
-          <div class="startrows" id="startrows"></div>
-          <div class="tiers" aria-label="Roblox minutes for each score"><div><b>80%</b><span>10 minutes</span></div><div><b>90%</b><span>15 minutes</span></div><div><b>95%</b><span>20 minutes</span></div></div>
-        </div>
-        <div class="panel s4">
-          <h2>Revise next</h2>
-          <p class="sub">Your weakest topics in full tests.</p>
-          <div class="weak" id="weak"></div>
-          <button class="btn ghost" id="practiseweak">Practise these</button>
-          <button class="btn ghost" id="msgopen" hidden>Message Dad</button>
-        </div>
-
-        <div class="panel s6">
-          <h2>Exams coming up</h2>
-          <p class="sub">Dates from Dad.</p>
-          <div class="banner" id="banner"></div>
-          <p class="sub" id="noexam">Dad has not set exam dates yet.</p>
-        </div>
-        <div class="panel s6" id="board">
-          <h2>This week</h2>
-          <p class="sub">Stars from full tests: 3 for 90%, 2 for 75%, 1 for 60%.</p>
-          <div class="brows" id="brows"></div>
-        </div>
+  <header class="band top"><div class="wrap">
+    <h1>Azlan's Exam Practice</h1>
+    <p>Grade 3. Pick a subject, then start a test. Every test is new.</p>
+    <div class="me" id="me"><div><b id="mstreak">0</b><span>day streak</span></div><div><b id="mweek">0</b><span>stars this week</span></div><div><b id="mtotal">0</b><span>stars in total</span></div></div>
+    <div class="rbx" id="rbx"><div class="rbxtop"><b>Roblox time today</b><span id="rbxtext">0 of 30 minutes</span></div><div class="rbxbar"><i id="rbxfill"></i></div><p id="rbxnote">Only Exam mode tests at Medium or Hard with 15+ questions earn time: 80% gives 10 minutes, 90% gives 15, 95% gives 20.</p></div>
+    <button class="ghost msgbtn" id="msgopen">Message Dad</button>
+  </div></header>
+  <div class="band"><div class="wrap">
+    <form class="panel msgpanel" id="msgform" hidden>
+      <h2>Message Dad</h2>
+      <p class="note">Dad gets it by email straight away.</p>
+      <textarea id="msgtext" maxlength="500" rows="3" placeholder="Type your message…"></textarea>
+      <div class="row"><button type="button" class="ghost" id="msgcancel">Cancel</button><button type="submit" class="go" id="msgsend">Send</button></div>
+      <p class="note" id="msgstatus" hidden></p>
+    </form>
+    <div class="banner" id="banner" hidden></div>
+    <div class="board panel" id="board" hidden><h2>This week</h2><p class="note">Stars from full tests: 3 for 90% or more, 2 for 75%, 1 for 60%. Each child is tested on their own syllabus.</p><div class="brows" id="brows"></div></div>
+    <div class="subs" id="subs"></div>
+    <div class="panel">
+      <h2 id="ptitle">Topics</h2>
+      <p class="note" id="pnote"></p>
+      <div class="goal" id="goal" hidden><div class="gline"><span id="gtext"></span></div><div class="gbar"><i id="gfill"></i></div></div>
+      <p class="reward" id="reward" hidden></p>
+      <div class="chips" id="chips"></div>
+      <p class="mode" id="mode"></p><button class="ghost" id="alltopics" hidden>Switch all topics back on</button>
+      <div class="row">
+        <div class="seg" id="mode"><span>Mode</span><button data-m="practice" aria-pressed="true">Practice</button><button data-m="exam" aria-pressed="false">Exam</button></div>
+        <div class="seg" id="level"><span>Level</span><button data-l="0" aria-pressed="false">Easy</button><button data-l="1" aria-pressed="true">Medium</button><button data-l="2" aria-pressed="false">Hard</button></div>
+      </div>
+      <p class="note" id="modenote"></p>
+      <div class="row">
+        <div class="seg" id="count"><span>Questions</span><button data-n="10" aria-pressed="false">10</button><button data-n="15" aria-pressed="true">15</button><button data-n="20" aria-pressed="false">20</button></div>
+        <button class="go" id="start">Start test</button>
       </div>
     </div>
-
-    <div id="tab-practice" class="tab" hidden>
-      <header class="hello"><h1>Practice</h1><p class="sub">Choose a subject and the topics you want.</p></header>
-      <div class="subs" id="subs"></div>
-      <div class="panel">
-        <h2 id="ptitle">Topics</h2>
-        <p class="sub" id="pnote"></p>
-        <div class="goal" id="goal" hidden><div class="gline" id="gtext"></div><div class="mbar"><i id="gfill"></i></div></div>
-        <p class="reward" id="reward" hidden></p>
-        <div class="chips" id="chips"></div>
-        <p class="mode" id="fullnote"></p>
-        <button class="btn ghost" id="alltopics" hidden>Switch all topics back on</button>
-        <div class="setrow">
-          <div class="seg" id="mode"><span>Mode</span><button data-m="practice" aria-pressed="true">Practice</button><button data-m="exam" aria-pressed="false">Exam</button></div>
-          <div class="seg" id="level"><span>Level</span><button data-l="0" aria-pressed="false">Easy</button><button data-l="1" aria-pressed="true">Medium</button><button data-l="2" aria-pressed="false">Hard</button></div>
-          <div class="seg" id="count"><span>Questions</span><button data-n="10" aria-pressed="false">10</button><button data-n="15" aria-pressed="true">15</button><button data-n="20" aria-pressed="false">20</button></div>
-        </div>
-        <p class="sub" id="modenote"></p>
-        <button class="btn primary big" id="start">Start test</button>
-      </div>
-    </div>
-
-    <div id="tab-progress" class="tab" hidden>
-      <header class="hello"><h1 id="prtitle">Progress</h1><p class="sub" id="pnotefull"></p></header>
-      <p class="sub" id="prempty">No tests yet. Your scores appear here after the first test.</p>
+    <div class="panel">
+      <h2 id="prtitle">Progress</h2>
+      <p class="note" id="prempty">No tests yet. Scores appear here after the first test.</p>
       <div id="prbody" hidden>
-        <div class="grid">
-          <div class="tile s3"><span class="lab">Average</span><span class="val"><b id="pavg"></b></span></div>
-          <div class="tile s3"><span class="lab">Best</span><span class="val"><b id="pbest"></b></span></div>
-          <div class="tile s3"><span class="lab">Last test</span><span class="val"><b id="plast"></b></span></div>
-          <div class="tile s3"><span class="lab">Full tests</span><span class="val"><b id="pcount"></b></span></div>
-          <div class="panel s7"><h2>Topics, all full tests</h2><p class="sub">Weakest first.</p><div class="tp" id="ptp"></div></div>
-          <div class="panel s5"><h2>Recent tests</h2><ul class="recent" id="precent"></ul></div>
+        <div class="kpis"><div><b id="pavg"></b><span>Average</span></div><div><b id="pbest"></b><span>Best</span></div><div><b id="plast"></b><span>Last test</span></div><div><b id="pcount"></b><span>Tests taken</span></div></div>
+        <div class="prgrid">
+          <div><h3>Topics, all tests</h3><p class="note" id="pnotefull"></p><div class="tp" id="ptp"></div></div>
+          <div><h3>Recent tests</h3><ul class="recent" id="precent"></ul></div>
         </div>
       </div>
     </div>
-
-    <div id="tab-messages" class="tab" hidden>
-      <header class="hello"><h1>Message Dad</h1><p class="sub">Dad gets it by email straight away.</p></header>
-      <form class="panel msgpanel" id="msgform">
-        <label for="msgtext" class="lab">Your message</label>
-        <textarea id="msgtext" maxlength="500" rows="4" placeholder="Type your message"></textarea>
-        <div class="setrow"><button type="button" class="btn ghost" id="msgcancel">Clear</button><button type="submit" class="btn primary" id="msgsend">Send to Dad</button></div>
-        <p class="sub" id="msgstatus" hidden></p>
-      </form>
-    </div>
-  </main>
-
-  <nav class="tabs" id="tabs" aria-label="Sections">
-    <button data-tab="home" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Home</button>
-    <button data-tab="practice"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11l3 3v13H5zM9 10h6M9 14h6"/></svg>Practice</button>
-    <button data-tab="progress"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>Progress</button>
-    <button data-tab="messages"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>Messages</button>
-  </nav>
+  </div></div>
 </section>
 
-<section id="quiz" hidden>
-  <div class="wrap">
-    <div class="qhead">
-      <span class="who" id="qwho"></span>
-      <span id="qn"></span>
-      <span id="timer" hidden></span>
-      <span id="sc"></span>
+<section id="quiz" class="band" hidden><div class="wrap">
+  <div class="qhead"><div class="who"><span class="dot"></span><span id="qwho"></span></div><span id="qn"></span><span id="timer" hidden></span><span id="sc"></span></div>
+  <div class="track"><i id="bar" style="width:0"></i></div>
+  <p class="mode off" id="warn" hidden></p>
+  <div class="card">
+    <span class="tag" id="qt"></span>
+    <div class="qq" id="qq"></div>
+    <div class="qfig" id="qfig" hidden></div>
+    <div class="opts" id="opts"></div>
+    <form class="typed" id="typed" hidden><span class="pre" id="tpre"></span><input id="tin" autocomplete="off" inputmode="decimal" aria-label="Your answer"><span class="unit" id="tunit"></span><button class="go" type="submit" id="tcheck">Check</button></form>
+    <div class="fb" id="fb" hidden><b id="fbh"></b><p id="fbw"></p><div id="fbwork" hidden><p class="howto">How to work it out</p><ol id="fbsteps"></ol><p class="tip" id="fbtip"></p></div></div>
+    <div class="qfoot"><button class="ghost" id="quit">Stop test</button><button class="go" id="next" hidden>Next question</button></div>
+  </div>
+</div></section>
+
+<section id="fixed" class="band" hidden><div class="wrap">
+  <div class="score"><div class="big">★</div><div class="pc" id="fxh">All mistakes fixed!</div><p id="fxm"></p></div>
+  <div class="btns"><button class="go" id="fxagain">New test</button><button class="ghost" id="fxhome">Home</button></div>
+</div></section>
+
+<section id="done" class="band" hidden><div class="wrap">
+  <div class="res">
+    <div>
+      <div class="score"><div class="big" id="rs"></div><div class="pc" id="rp"></div><p id="rm"></p><p id="rt"></p><p id="ravg"></p><p class="rstars" id="rstars"></p><p class="rreward" id="rreward" hidden></p><p class="rreward" id="rrbx" hidden></p></div>
+      <div class="btns"><button class="go" id="replay" hidden>Redo my mistakes</button><button class="go" id="again">New test</button><button class="ghost" id="home2">Change subject</button></div>
     </div>
-    <div class="track"><i id="bar" style="width:0"></i></div>
-    <p class="warn" id="warn" hidden></p>
-    <div class="card">
-      <div class="qleft">
-        <span class="tag" id="qt"></span>
-        <p class="qq" id="qq"></p>
-        <div class="qfig" id="qfig" hidden></div>
-      </div>
-      <div class="qright">
-        <div class="opts" id="opts"></div>
-        <form class="typed" id="typed" hidden><span class="pre" id="tpre"></span><input id="tin" autocomplete="off" inputmode="decimal" aria-label="Your answer"><span class="unit" id="tunit"></span><button class="btn primary" type="submit" id="tcheck">Check</button></form>
-        <div class="fb" id="fb" hidden><b id="fbh"></b><p id="fbw"></p><div id="fbwork" hidden><p class="howto">How to work it out</p><ol id="fbsteps"></ol><p class="tip" id="fbtip"></p></div></div>
-        <div class="qfoot"><button class="btn ghost" id="quit">Stop test</button><button class="btn primary" id="next" hidden>Next question</button></div>
-      </div>
+    <div class="panel" style="margin-top:0">
+      <h2>By topic</h2>
+      <p class="note">Low bars show what to revise.</p>
+      <div class="tp" id="tp"></div>
+      <h2 style="margin-top:24px">Mistakes to go over</h2>
+      <ul class="mist" id="mist"></ul>
     </div>
   </div>
-</section>
-
-<section id="fixed" hidden>
-  <div class="wrap narrow">
-    <div class="score"><div class="big">All mistakes fixed</div><p id="fxm"></p></div>
-    <div class="setrow"><button class="btn primary" id="fxagain">New test</button><button class="btn ghost" id="fxhome">Home</button></div>
-  </div>
-</section>
-
-<section id="done" hidden>
-  <div class="wrap">
-    <div class="grid">
-      <div class="s5">
-        <div class="score">
-          <div class="big" id="rs"></div>
-          <div class="pc" id="rp"></div>
-          <p class="rstars" id="rstars"></p>
-          <p id="rm"></p>
-          <p class="rreward" id="rrbx" hidden></p>
-          <p class="rreward" id="rreward" hidden></p>
-          <p class="small" id="rt"></p>
-          <p class="small" id="ravg"></p>
-        </div>
-        <div class="setrow"><button class="btn primary" id="replay" hidden>Redo my mistakes</button><button class="btn primary" id="again">New test</button><button class="btn ghost" id="home2">Home</button></div>
-      </div>
-      <div class="panel s7">
-        <h2>By topic</h2>
-        <p class="sub">Low bars show what to revise.</p>
-        <div class="tp" id="tp"></div>
-        <h2 class="mt">Mistakes to go over</h2>
-        <ul class="mist" id="mist"></ul>
-      </div>
-    </div>
-  </div>
-</section>
+</div></section>
 
 <script>const KID={name:"Azlan",grade:3};</script>
 <script src="score-link.js"></script>
