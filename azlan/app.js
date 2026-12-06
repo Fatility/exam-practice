@@ -7,6 +7,29 @@ const cur=()=>SUBJECTS.find(s=>s.id===S.sub);
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 try{const l=localStorage.getItem('subject');if(l&&SUBJECTS.some(s=>s.id===l))S.sub=l}catch(e){}
 const LEVELS=['Easy','Medium','Hard'];
+const subName=id=>(SUBJECTS.find(s=>s.id===id)||{}).name||id;
+const setFor=id=>(remote().settings||[]).find(x=>x.child===KID.name&&String(x.subject).toLowerCase()===subName(id).toLowerCase());
+const starsOf=p=>p>=90?3:p>=75?2:p>=60?1:0;
+const dkey=d=>{d=new Date(d);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+// Streak and stars, from this tablet's full tests in every subject.
+function myStars(){const full=[];SUBJECTS.forEach(s=>(store.get('hist-'+s.id)||[]).forEach(x=>{if(isFull(x,s.id))full.push(x)}));
+  const days=new Set(full.map(x=>dkey(x.t)));let streak=0,d=new Date();if(!days.has(dkey(d)))d.setDate(d.getDate()-1);while(days.has(dkey(d))){streak++;d.setDate(d.getDate()-1)}
+  const wk=Date.now()-7*864e5,st=x=>starsOf(Math.round(x.s/x.n*100));return {streak,week:full.filter(x=>x.t>=wk).reduce((a,x)=>a+st(x),0),total:full.reduce((a,x)=>a+st(x),0)}}
+function daysTo(ymd){const m=String(ymd||'').match(/^(\d{4})-(\d{2})-(\d{2})$/);if(!m)return null;const t=new Date(+m[1],m[2]-1,+m[3]),n=new Date();n.setHours(0,0,0,0);return Math.round((t-n)/864e5)}
+function paintExtras(){const me=myStars();$('#mstreak').textContent=me.streak;$('#mweek').textContent=me.week;$('#mtotal').textContent=me.total;
+  // exam countdown with what to revise
+  const ex=(remote().settings||[]).filter(x=>x.child===KID.name&&x.examDate).map(x=>({x,d:daysTo(x.examDate)})).filter(o=>o.d!==null&&o.d>=0).sort((a,b)=>a.d-b.d);
+  const bn=$('#banner');bn.innerHTML='';bn.hidden=!ex.length;ex.forEach(({x,d})=>{const sub=SUBJECTS.find(s=>s.name.toLowerCase()===String(x.subject).toLowerCase());
+    const st=sub?stats(sub.id):null,weak=st&&st.by?Object.entries(st.by).filter(([,v])=>v[1]).sort((a,b)=>a[1][0]/a[1][1]-b[1][0]/b[1][1]).slice(0,2).map(([t])=>t):[];
+    const div=document.createElement('div');div.innerHTML='<b></b><span></span>';div.firstChild.textContent=d===0?`${x.subject} exam today. Good luck!`:d===1?`${x.subject} exam tomorrow`:`${x.subject} exam in ${d} days`;
+    div.lastChild.textContent=!sub?'This subject is not in the app yet.':weak.length?`Revise: ${weak.join(' and ')}.`:'Take a full test to see what to revise.';bn.appendChild(div)});
+  // sibling board
+  const b=remote().board,br=$('#brows');$('#board').hidden=!b;br.innerHTML='';if(b)Object.entries(b).sort((a,c)=>c[1].starsWeek-a[1].starsWeek).forEach(([k,v])=>{const row=document.createElement('div');row.className='brow'+(k===KID.name?' me2':'');
+    row.innerHTML='<span></span><span><b></b> stars</span><span><b></b>-day streak</span>';row.children[0].textContent=k;row.children[1].firstChild.textContent=v.starsWeek;row.children[2].firstChild.textContent=v.streak;br.appendChild(row)});
+  // target and reward for the open subject
+  const set=setFor(S.sub),st=stats(S.sub),g=$('#goal');g.hidden=!(set&&set.target);if(set&&set.target){const avg=st&&st.count?st.avg:0,done=st&&st.count&&avg>=set.target;
+    g.classList.toggle('done',!!done);$('#gtext').textContent=done?`Target reached: ${avg}% average (target ${set.target}%)!`:st&&st.count?`Target: ${set.target}% average. Now ${avg}%.`:`Target: ${set.target}% average. Take a full test to start.`;$('#gfill').style.width=Math.min(100,avg/set.target*100)+'%'}
+  const rw=$('#reward');rw.hidden=!(set&&set.reward);if(set&&set.reward)rw.textContent=`Reward: ${set.reward} for a full test of ${set.rewardAt||0}% or more.`}
 function level(id){const v=store.get('level-'+id);return v===0||v===1||v===2?v:1}
 function paintControls(){const lv=level(S.sub);document.querySelectorAll('#level button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.l===lv));
   document.querySelectorAll('#mode button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===S.pickMode));
@@ -23,7 +46,7 @@ function paintHome(){
   const c=cur();$('#ptitle').textContent=`${c.name} topics`;$('#pnote').textContent=c.note||'From the midterm syllabus. Tap a topic to leave it out.';
   const ch=$('#chips');ch.innerHTML='';Object.keys(c.topics).forEach(t=>{const b=document.createElement('button');b.className='chip';b.textContent=t;b.setAttribute('aria-pressed',S.topics[S.sub].has(t));
     b.onclick=()=>{const T=S.topics[S.sub];T.has(t)?T.delete(t):T.add(t);b.setAttribute('aria-pressed',T.has(t));paintStart()};ch.appendChild(b)});
-  paintStart();paintControls();paintProgress()}
+  paintStart();paintControls();paintProgress();paintExtras()}
 function paintStart(){const c=cur(),full=S.topics[S.sub].size===nT(c.id);$('#start').disabled=!S.topics[S.sub].size;$('#start').textContent=full?`Start full ${c.name} test`:'Start practice';
   $('#mode').textContent=full?'Full test: every topic is included and the score counts toward the average.':'Practice only: some topics are switched off, so this score will not count toward the average.';$('#mode').className='mode '+(full?'on':'off');$('#alltopics').hidden=full}
 document.querySelectorAll('#mode button').forEach(b=>b.onclick=()=>{S.pickMode=b.dataset.m;paintControls()});
@@ -92,6 +115,8 @@ function finish(){stopTimer();const n=S.qs.length,s=score(),pc=Math.round(s/n*10
   $('#rs').textContent=`${s}/${n}`;$('#rp').textContent=pc+'%';
   $('#rm').textContent=pc>=90?`Brilliant, ${nm}! Ready for the exam.`:pc>=70?`Good work, ${nm}. Fix the mistakes below.`:`Keep going, ${nm}. Go over the mistakes, then try a new test.`;
   $('#rt').textContent=`${S.exam?'Exam · ':''}${LEVELS[S.levelUsed]} · Time: ${mins} minute${mins>1?'s':''}`+(S.timeUp?' (time ran out)':'');
+  const ns=counted?starsOf(pc):0;$('#rstars').textContent=counted?(ns?'★'.repeat(ns)+'☆'.repeat(3-ns)+`  ${ns} star${ns>1?'s':''}`:'☆☆☆  60% earns a star'):'Practice tests do not earn stars';
+  const rset=setFor(S.sub),rr=$('#rreward');rr.hidden=!(counted&&rset&&rset.reward&&pc>=(rset.rewardAt||0));if(!rr.hidden)rr.textContent=`You earned: ${rset.reward}! Dad gets an email about it.`;
   if(counted){const lv=S.levelUsed;if(pc>=85&&lv<2){store.set('level-'+S.sub,lv+1);$('#rt').textContent+=` · Level up! Next tests are ${LEVELS[lv+1]}.`}else if(pc<=50&&lv>0){store.set('level-'+S.sub,lv-1);$('#rt').textContent+=` · Next tests drop to ${LEVELS[lv-1]}.`}}
   const by={};S.qs.forEach((q,i)=>{by[q.topic]=by[q.topic]||[0,0];by[q.topic][1]++;if(S.ans[i]===q.a)by[q.topic][0]++});
   hist[hist.length-1].by=by;store.set('hist-'+S.sub,hist.slice(-300));
@@ -114,7 +139,7 @@ window.addEventListener('blur',away);window.addEventListener('focus',back);
 function queueScore(row){const box=store.get('outbox')||[];box.push(row);store.set('outbox',box.slice(-500));flushScores()}
 let flushing=false;
 async function flushScores(){if(flushing||typeof SCORE_URL==='undefined'||!SCORE_URL||!navigator.onLine)return;flushing=true;
-  try{let box=store.get('outbox')||[];while(box.length){await fetch(SCORE_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(box[0])});box.shift();store.set('outbox',box)}}catch(e){}flushing=false}
+  try{let box=store.get('outbox')||[];while(box.length){await fetch(SCORE_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(box[0])});box.shift();store.set('outbox',box)}}catch(e){}flushing=false;setTimeout(()=>typeof loadRemote==='function'&&loadRemote(),2500)}
 window.addEventListener('online',flushScores);setTimeout(flushScores,1500);
 // Messages to Dad travel through the same outbox as scores.
 $('#msgopen').onclick=()=>{$('#msgform').hidden=false;$('#msgstatus').hidden=true;$('#msgtext').focus()};
@@ -123,6 +148,10 @@ $('#msgform').addEventListener('submit',e=>{e.preventDefault();const text=$('#ms
   queueScore({type:'message',time:new Date().toISOString(),child:KID.name,text});$('#msgtext').value='';
   const st=$('#msgstatus');st.hidden=false;st.textContent=navigator.onLine?'Sent to Dad.':'Saved. It will go to Dad when the internet is back.';
   setTimeout(()=>{$('#msgform').hidden=true},2500)});
+// Settings from Dad's sheet (targets, rewards, exam dates) and this week's sibling board, cached for offline use.
+const remote=()=>store.get('remote')||{};
+async function loadRemote(){if(typeof SCORE_URL==='undefined'||!SCORE_URL||!navigator.onLine)return;try{const r=await fetch(SCORE_URL,{cache:'no-store'});const j=await r.json();if(j&&Array.isArray(j.settings)){store.set('remote',j);if(!$('#home').hidden)paintHome()}}catch(e){}}
+setTimeout(loadRemote,800);window.addEventListener('online',loadRemote);
 paintHome();
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 }

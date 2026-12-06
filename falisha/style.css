@@ -136,3 +136,25 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .typed input.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,var(--bg))}
 .typed .pre,.typed .unit{font:800 22px Nunito,sans-serif}
 .lvlup{font-weight:800}
+
+.me{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.me div{background:var(--bg);border-radius:16px;padding:8px 14px;display:flex;align-items:baseline;gap:8px}
+.me b{font:800 28px "Baloo 2",sans-serif;color:var(--k);font-variant-numeric:tabular-nums}
+.me span{font-weight:700;font-size:15px}
+.banner{display:grid;gap:8px;margin-bottom:22px}
+.banner div{background:var(--ink);color:var(--bg);border-radius:18px;padding:14px 18px}
+.banner b{display:block;font:800 24px "Baloo 2",sans-serif}
+.banner span{font-weight:700;font-size:15px;opacity:.9}
+.board{margin:0 0 22px}
+.brows{display:grid;gap:8px}
+.brow{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:14px;align-items:center;padding:10px 14px;border-radius:14px;background:var(--bg);border:1px solid var(--line);font-weight:700}
+.brow.me2{border:2px solid var(--k)}
+.brow b{font:800 22px "Baloo 2",sans-serif;font-variant-numeric:tabular-nums}
+.goal{margin:0 0 14px}
+.gline{font-weight:800;margin-bottom:6px}
+.gbar{height:14px;background:var(--line);border-radius:99px;overflow:hidden}
+.gbar i{display:block;height:100%;background:var(--k);border-radius:99px;transition:width .4s}
+.goal.done .gbar i{background:var(--ok)}
+.reward{margin:0 0 14px;padding:10px 14px;border-radius:12px;background:color-mix(in srgb,var(--sun) 55%,var(--bg));font-weight:700}
+.rstars{font:800 30px "Baloo 2",sans-serif;letter-spacing:.08em}
+.rreward{background:#fff;color:#1d1a2b;border-radius:14px;padding:10px 12px;font-weight:800}
