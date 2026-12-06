@@ -158,3 +158,12 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .reward{margin:0 0 14px;padding:10px 14px;border-radius:12px;background:color-mix(in srgb,var(--sun) 55%,var(--bg));font-weight:700}
 .rstars{font:800 30px "Baloo 2",sans-serif;letter-spacing:.08em}
 .rreward{background:#fff;color:#1d1a2b;border-radius:14px;padding:10px 12px;font-weight:800}
+
+.rbx{margin-top:16px;background:var(--bg);border-radius:18px;padding:12px 16px;max-width:560px}
+.rbxtop{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
+.rbxtop b{font:800 20px "Baloo 2",sans-serif}
+.rbxtop span{font-weight:800;font-variant-numeric:tabular-nums}
+.rbxbar{height:16px;background:var(--line);border-radius:99px;overflow:hidden;margin:8px 0 6px}
+.rbxbar i{display:block;height:100%;width:0;background:var(--ok);border-radius:99px;transition:width .5s}
+.rbx p{margin:0;font-size:14px;font-weight:700;color:var(--mute)}
+.rbx.full .rbxtop span{color:var(--ok)}
