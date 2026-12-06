@@ -92,3 +92,14 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .sub[aria-pressed=false]{background:color-mix(in srgb,var(--k) 22%,var(--bg));color:var(--ink)}
 .sub[aria-pressed=true]{box-shadow:0 0 0 4px var(--bg),0 0 0 8px var(--k)}
 .lastline{margin:14px 0 0;color:var(--mute);font-weight:700;font-size:15px}
+
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:6px 0 20px}
+.kpis div{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.kpis b{display:block;font:800 clamp(28px,4vw,38px)/1 "Baloo 2",sans-serif;color:var(--k);font-variant-numeric:tabular-nums}
+.kpis span{font-size:14px;font-weight:700;color:var(--mute)}
+.prgrid{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:24px}
+.prgrid h3{font-size:20px;font-weight:800}
+.recent{list-style:none;margin:10px 0 0;padding:0}
+.recent li{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
+.recent b{white-space:nowrap;font-variant-numeric:tabular-nums}
+@media(max-width:600px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.prgrid{grid-template-columns:minmax(0,1fr)}}

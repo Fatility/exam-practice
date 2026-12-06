@@ -13,15 +13,26 @@ function paintHome(){
     const l=store.get('last-'+s.id);
     b.innerHTML='<span class="ic"></span><span class="nm"></span><span class="meta"></span>';
     b.querySelector('.ic').textContent=s.icon||'';b.querySelector('.nm').textContent=s.name;
-    b.querySelector('.meta').textContent=`${Object.keys(s.topics).length} topics`+(l?` · Last test ${l.s}/${l.n}`:'');
+    const st=stats(s.id);b.querySelector('.meta').textContent=st?`Average ${st.avg}% · ${st.count} test${st.count>1?'s':''}`:`${Object.keys(s.topics).length} topics · no tests yet`;
     b.onclick=()=>{S.sub=s.id;try{localStorage.setItem('subject',s.id)}catch(e){}paintHome()};sb.appendChild(b)});
   const c=cur();$('#ptitle').textContent=`${c.name} topics`;$('#pnote').textContent=c.note||'From the midterm syllabus. Tap a topic to leave it out.';
   const ch=$('#chips');ch.innerHTML='';Object.keys(c.topics).forEach(t=>{const b=document.createElement('button');b.className='chip';b.textContent=t;b.setAttribute('aria-pressed',S.topics[S.sub].has(t));
     b.onclick=()=>{const T=S.topics[S.sub];T.has(t)?T.delete(t):T.add(t);b.setAttribute('aria-pressed',T.has(t));$('#start').disabled=!T.size};ch.appendChild(b)});
-  $('#start').disabled=!S.topics[S.sub].size;$('#start').textContent=`Start ${c.name} test`}
+  $('#start').disabled=!S.topics[S.sub].size;$('#start').textContent=`Start ${c.name} test`;paintProgress()}
 document.querySelectorAll('#count button').forEach(b=>b.onclick=()=>{S.count=+b.dataset.n;document.querySelectorAll('#count button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
 function build(){const c=cur(),ts=[...S.topics[S.sub]];let list=[];while(list.length<S.count)list=list.concat(shuffle(ts));list=list.slice(0,S.count);
   const seen=new Set();S.qs=list.map(t=>{let q,n=0;do{q=c.topics[t]();n++}while(seen.has(q.q+q.a)&&n<8);seen.add(q.q+q.a);return q});S.i=0;S.ans=[];S.t0=Date.now()}
+function stats(id){const h=store.get('hist-'+id)||[];if(!h.length)return null;const pc=x=>Math.round(x.s/x.n*100),ps=h.map(pc);
+  const by={};h.forEach(x=>Object.entries(x.by||{}).forEach(([t,[c,m]])=>{by[t]=by[t]||[0,0];by[t][0]+=c;by[t][1]+=m}));
+  return {count:h.length,avg:Math.round(ps.reduce((a,b)=>a+b,0)/ps.length),best:Math.max(...ps),last:ps[ps.length-1],recent:h.slice(-8).reverse(),by}}
+function bars(el,by){el.innerHTML='';Object.entries(by).sort((x,y)=>x[1][0]/x[1][1]-y[1][0]/y[1][1]).forEach(([t,[c,m]])=>{const p=c/m,col=p>=.8?'var(--ok)':p>=.5?'var(--k)':'var(--bad)';
+    const a=document.createElement('span');a.textContent=t;const b=document.createElement('span');b.className='b';b.innerHTML=`<i style="width:${Math.max(p*100,3)}%;background:${col}"></i>`;const v=document.createElement('span');v.className='v';v.textContent=`${Math.round(p*100)}%`;el.append(a,b,v)})}
+function paintProgress(){const c=cur(),st=stats(c.id);$('#prtitle').textContent=`${c.name} progress`;$('#prempty').hidden=!!st;$('#prbody').hidden=!st;if(!st)return;
+  $('#pcount').textContent=st.count;$('#pavg').textContent=st.avg+'%';$('#pbest').textContent=st.best+'%';$('#plast').textContent=st.last+'%';
+  bars($('#ptp'),st.by);
+  const ul=$('#precent');ul.innerHTML='';st.recent.forEach(x=>{const li=document.createElement('li'),d=new Date(x.t),pc=Math.round(x.s/x.n*100);
+    li.innerHTML='<span></span><b></b>';li.firstChild.textContent=d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})+', '+d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
+    li.lastChild.textContent=`${x.s}/${x.n} · ${pc}%`;li.lastChild.style.color=pc>=80?'var(--ok)':pc>=50?'var(--ink)':'var(--bad)';ul.appendChild(li)})}
 const score=()=>S.ans.filter((a,i)=>a===S.qs[i].a).length;
 function showQ(){const q=S.qs[S.i];$('#qwho').textContent=cur().name;$('#qn').textContent=`Question ${S.i+1} of ${S.qs.length}`;$('#sc').textContent=`Score ${score()}`;$('#bar').style.width=(S.i/S.qs.length*100)+'%';
   $('#qt').textContent=q.topic;$('#qq').textContent=q.q;const fg=$('#qfig');fg.hidden=!q.svg;fg.innerHTML=q.svg||'';const o=$('#opts');o.innerHTML='';
@@ -38,11 +49,12 @@ $('#home2').onclick=()=>{show('home');paintHome()};
 $('#again').onclick=()=>{build();show('quiz');showQ()};
 document.addEventListener('keydown',e=>{if($('#quiz').hidden||S.locked)return;const i='1234'.indexOf(e.key);if(i>=0&&i<S.qs[S.i].opts.length)answer(i)});
 function finish(){const n=S.qs.length,s=score(),pc=Math.round(s/n*100),mins=Math.max(1,Math.round((Date.now()-S.t0)/60000)),nm=KID.name;
-  store.set('last-'+S.sub,{s,n});
+  const hist=store.get('hist-'+S.sub)||[];hist.push({t:Date.now(),s,n,by:{}});
   $('#rs').textContent=`${s}/${n}`;$('#rp').textContent=pc+'%';
   $('#rm').textContent=pc>=90?`Brilliant, ${nm}! Ready for the exam.`:pc>=70?`Good work, ${nm}. Fix the mistakes below.`:`Keep going, ${nm}. Go over the mistakes, then try a new test.`;
   $('#rt').textContent=`Time: ${mins} minute${mins>1?'s':''}`;
   const by={};S.qs.forEach((q,i)=>{by[q.topic]=by[q.topic]||[0,0];by[q.topic][1]++;if(S.ans[i]===q.a)by[q.topic][0]++});
+  hist[hist.length-1].by=by;store.set('hist-'+S.sub,hist.slice(-300));const st=stats(S.sub);$('#ravg').textContent=st.count>1?`${cur().name} average: ${st.avg}% over ${st.count} tests`:'First test saved. Your average starts here.';
   const tp=$('#tp');tp.innerHTML='';Object.entries(by).sort((x,y)=>x[1][0]/x[1][1]-y[1][0]/y[1][1]).forEach(([t,[c,m]])=>{const p=c/m,col=p>=.8?'var(--ok)':p>=.5?'var(--k)':'var(--bad)';
     const a=document.createElement('span');a.textContent=t;const b=document.createElement('span');b.className='b';b.innerHTML=`<i style="width:${Math.max(p*100,3)}%;background:${col}"></i>`;const v=document.createElement('span');v.className='v';v.textContent=`${c}/${m}`;tp.append(a,b,v)});
   const ml=$('#mist');ml.innerHTML='';const wr=S.qs.map((q,i)=>[q,S.ans[i]]).filter(([q,a])=>a!==q.a);
