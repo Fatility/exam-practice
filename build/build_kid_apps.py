@@ -13,7 +13,7 @@ for slug,k in KIDS.items():
     for f in subs: shutil.copy(os.path.join(sd,f),os.path.join(out,'subjects',f))
     for f in os.listdir(os.path.join(out,'subjects')):
         if f not in subs: os.remove(os.path.join(out,'subjects',f))
-    for f in ['engine.js','app.js','style.css']: shutil.copy(os.path.join(ROOT,'src',f),os.path.join(out,f))
+    for f in ['engine.js','app.js','style.css','score-link.js']: shutil.copy(os.path.join(ROOT,'src',f),os.path.join(out,f))
     html=src('index.tpl.html')
     for a,b in {'{{NAME}}':k['name'],'{{GRADE}}':str(k['grade']),'{{KEY}}':k['key'],'{{COLOR}}':k['color'],
                 '{{SUBJECT_SCRIPTS}}':'\n'.join(f'<script src="subjects/{f}"></script>' for f in subs)}.items(): html=html.replace(a,b)
@@ -23,8 +23,8 @@ for slug,k in KIDS.items():
                'icons':[{'src':'icon-192.png','sizes':'192x192','type':'image/png','purpose':'any maskable'},
                         {'src':'icon-512.png','sizes':'512x512','type':'image/png','purpose':'any maskable'}]},
               open(os.path.join(out,'manifest.json'),'w'),indent=1)
-    files=['./','index.html','style.css','engine.js','app.js','manifest.json','icon-192.png','icon-512.png']+[f'subjects/{f}' for f in subs]
-    h=hashlib.sha1(''.join(open(os.path.join(out,f)).read() for f in ['index.html','style.css','engine.js','app.js']+[f'subjects/{f}' for f in subs]).encode()).hexdigest()[:10]
+    files=['./','index.html','style.css','score-link.js','engine.js','app.js','manifest.json','icon-192.png','icon-512.png']+[f'subjects/{f}' for f in subs]
+    h=hashlib.sha1(''.join(open(os.path.join(out,f)).read() for f in ['index.html','style.css','score-link.js','engine.js','app.js']+[f'subjects/{f}' for f in subs]).encode()).hexdigest()[:10]
     open(os.path.join(out,'sw.js'),'w').write(f"""const C='exam-{slug}-{h}',F={json.dumps(files)};
 self.addEventListener('install',e=>{{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(F)))}});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));

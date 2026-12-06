@@ -60,7 +60,8 @@ function finish(){const n=S.qs.length,s=score(),pc=Math.round(s/n*100),mins=Math
   $('#rm').textContent=pc>=90?`Brilliant, ${nm}! Ready for the exam.`:pc>=70?`Good work, ${nm}. Fix the mistakes below.`:`Keep going, ${nm}. Go over the mistakes, then try a new test.`;
   $('#rt').textContent=`Time: ${mins} minute${mins>1?'s':''}`;
   const by={};S.qs.forEach((q,i)=>{by[q.topic]=by[q.topic]||[0,0];by[q.topic][1]++;if(S.ans[i]===q.a)by[q.topic][0]++});
-  hist[hist.length-1].by=by;store.set('hist-'+S.sub,hist.slice(-300));const st=stats(S.sub);$('#ravg').textContent=S.left?`Left the app ${S.left} time${S.left>1?'s':''} during the test, so it does not count. ${cur().name} average stays ${st.count?st.avg+'%':'empty'}.`:!S.full?`Practice test: not counted. ${cur().name} average stays ${st.count?st.avg+'%':'empty until a full test'}.`:st.count>1?`${cur().name} average: ${st.avg}% over ${st.count} full tests`:'First full test saved. Your average starts here.';
+  hist[hist.length-1].by=by;store.set('hist-'+S.sub,hist.slice(-300));
+  queueScore({time:new Date().toISOString(),child:KID.name,subject:cur().name,score:s,total:n,percent:pc,counted:counted?'yes':'no',left:S.left,topics:Object.entries(by).map(([t,[c,m]])=>`${t}:${c}/${m}`).join('; ')});const st=stats(S.sub);$('#ravg').textContent=S.left?`Left the app ${S.left} time${S.left>1?'s':''} during the test, so it does not count. ${cur().name} average stays ${st.count?st.avg+'%':'empty'}.`:!S.full?`Practice test: not counted. ${cur().name} average stays ${st.count?st.avg+'%':'empty until a full test'}.`:st.count>1?`${cur().name} average: ${st.avg}% over ${st.count} full tests`:'First full test saved. Your average starts here.';
   const tp=$('#tp');tp.innerHTML='';Object.entries(by).sort((x,y)=>x[1][0]/x[1][1]-y[1][0]/y[1][1]).forEach(([t,[c,m]])=>{const p=c/m,col=p>=.8?'var(--ok)':p>=.5?'var(--k)':'var(--bad)';
     const a=document.createElement('span');a.textContent=t;const b=document.createElement('span');b.className='b';b.innerHTML=`<i style="width:${Math.max(p*100,3)}%;background:${col}"></i>`;const v=document.createElement('span');v.className='v';v.textContent=`${c}/${m}`;tp.append(a,b,v)});
   const ml=$('#mist');ml.innerHTML='';const wr=S.qs.map((q,i)=>[q,S.ans[i]]).filter(([q,a])=>a!==q.a);
@@ -74,6 +75,12 @@ function back(){if(!S.awayAt)return;const gone=Date.now()-S.awayAt;S.awayAt=0;if
   const w=$('#warn');w.hidden=false;w.textContent=`You left the app (${S.left} time${S.left>1?'s':''}). This test will not count toward your average.`}
 document.addEventListener('visibilitychange',()=>document.hidden?away():back());
 window.addEventListener('blur',away);window.addEventListener('focus',back);
+// Send finished tests to the parent's scoreboard. Kept in an outbox until sent, so offline tests arrive later.
+function queueScore(row){const box=store.get('outbox')||[];box.push(row);store.set('outbox',box.slice(-500));flushScores()}
+let flushing=false;
+async function flushScores(){if(flushing||typeof SCORE_URL==='undefined'||!SCORE_URL||!navigator.onLine)return;flushing=true;
+  try{let box=store.get('outbox')||[];while(box.length){await fetch(SCORE_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(box[0])});box.shift();store.set('outbox',box)}}catch(e){}flushing=false}
+window.addEventListener('online',flushScores);setTimeout(flushScores,1500);
 paintHome();
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
