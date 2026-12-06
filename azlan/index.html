@@ -18,8 +18,16 @@
   <header class="band top"><div class="wrap">
     <h1>Azlan's Exam Practice</h1>
     <p>Grade 3. Pick a subject, then start a test. Every test is new.</p>
+    <button class="ghost msgbtn" id="msgopen">Message Dad</button>
   </div></header>
   <div class="band"><div class="wrap">
+    <form class="panel msgpanel" id="msgform" hidden>
+      <h2>Message Dad</h2>
+      <p class="note">Dad gets it by email straight away.</p>
+      <textarea id="msgtext" maxlength="500" rows="3" placeholder="Type your message…"></textarea>
+      <div class="row"><button type="button" class="ghost" id="msgcancel">Cancel</button><button type="submit" class="go" id="msgsend">Send</button></div>
+      <p class="note" id="msgstatus" hidden></p>
+    </form>
     <div class="subs" id="subs"></div>
     <div class="panel">
       <h2 id="ptitle">Topics</h2>

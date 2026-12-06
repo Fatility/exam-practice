@@ -109,3 +109,8 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .mode.off{background:color-mix(in srgb,var(--bad) 12%,var(--bg));color:var(--ink)}
 #alltopics{margin-top:10px}
 #warn{max-width:780px;margin:0 auto 16px;font-size:16px}
+
+.msgbtn{margin-top:14px;background:var(--bg);border-color:var(--ink)}
+.msgpanel{margin:0 0 22px}
+.msgpanel textarea{width:100%;font:16px/1.5 Nunito,sans-serif;padding:12px 14px;border:2px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);resize:vertical}
+.msgpanel textarea:focus{outline:none;border-color:var(--k)}

@@ -81,6 +81,13 @@ let flushing=false;
 async function flushScores(){if(flushing||typeof SCORE_URL==='undefined'||!SCORE_URL||!navigator.onLine)return;flushing=true;
   try{let box=store.get('outbox')||[];while(box.length){await fetch(SCORE_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(box[0])});box.shift();store.set('outbox',box)}}catch(e){}flushing=false}
 window.addEventListener('online',flushScores);setTimeout(flushScores,1500);
+// Messages to Dad travel through the same outbox as scores.
+$('#msgopen').onclick=()=>{$('#msgform').hidden=false;$('#msgstatus').hidden=true;$('#msgtext').focus()};
+$('#msgcancel').onclick=()=>{$('#msgform').hidden=true};
+$('#msgform').addEventListener('submit',e=>{e.preventDefault();const text=$('#msgtext').value.trim();if(!text)return;
+  queueScore({type:'message',time:new Date().toISOString(),child:KID.name,text});$('#msgtext').value='';
+  const st=$('#msgstatus');st.hidden=false;st.textContent=navigator.onLine?'Sent to Dad.':'Saved. It will go to Dad when the internet is back.';
+  setTimeout(()=>{$('#msgform').hidden=true},2500)});
 paintHome();
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
