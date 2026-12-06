@@ -59,7 +59,7 @@ document.querySelectorAll('#level button').forEach(b=>b.onclick=()=>{store.set('
 $('#alltopics').onclick=()=>{S.topics[S.sub]=new Set(Object.keys(cur().topics));paintHome()};
 document.querySelectorAll('#count button').forEach(b=>b.onclick=()=>{S.count=+b.dataset.n;document.querySelectorAll('#count button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
 function build(){const c=cur(),ts=[...S.topics[S.sub]];S.mode='test';S.exam=S.pickMode==='exam';S.timeUp=false;S.levelUsed=level(S.sub);LV=S.levelUsed;S.full=ts.length===nT(c.id);const want=S.full?Math.max(S.count,ts.length):S.count;let list=S.full?boosted(ts,want):[];while(list.length<want)list=list.concat(shuffle(ts));list=shuffle(list.slice(0,want));
-  const seen=new Set();S.qs=list.map(t=>{let q,n=0;do{q=c.topics[t]();n++}while(seen.has(q.q+q.a)&&n<8);seen.add(q.q+q.a);return q});S.qs.forEach(q=>{q.typed=canType(q)&&Math.random()<[.2,.35,.5][S.levelUsed]});S.i=0;S.ans=[];S.t0=Date.now();S.left=0;S.awayAt=0;$('#warn').hidden=true;if(S.exam)startTimer();else stopTimer()}
+  const seen=new Set();S.qs=list.map(t=>{let q,n=0;do{q=c.topics[t]();n++}while(seen.has(q.q+q.a)&&n<8);seen.add(q.q+q.a);return q});S.qs.forEach(q=>{q.typed=canType(q)&&Math.random()<[.2,.35,.5][S.levelUsed]});S.i=0;S.ans=[];S.dur=[];S.t0=Date.now();S.left=0;S.awayAt=0;$('#warn').hidden=true;if(S.exam)startTimer();else stopTimer()}
 // Weak-topic boost: every topic once, then the spare questions go mostly to topics with low scores so far.
 function boosted(ts,want){const st=stats(S.sub);if(!st||!st.count)return [];const w=ts.map(t=>{const b=st.by[t];return b&&b[1]?Math.max(.15,1-b[0]/b[1]):.6});
   const list=[...ts];for(let k=ts.length;k<want;k++){let x=Math.random()*w.reduce((a,b)=>a+b,0),i=0;while(x>w[i]&&i<w.length-1){x-=w[i];i++}list.push(ts[i])}return list}
@@ -76,7 +76,7 @@ function paintProgress(){const c=cur(),st=stats(c.id);$('#prtitle').textContent=
   bars($('#ptp'),st.by);
   const ul=$('#precent');ul.innerHTML='';st.recent.forEach(x=>{const li=document.createElement('li'),d=new Date(x.t),pc=Math.round(x.s/x.n*100);
     li.innerHTML='<span></span><b></b>';li.firstChild.textContent=d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})+', '+d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
-    li.lastChild.textContent=(x.left?'Left app · ':isFull(x,c.id)?'':'Practice · ')+(x.exam?'Exam · ':'')+(x.lv!==undefined?LEVELS[x.lv]+' · ':'')+`${x.s}/${x.n} · ${pc}%`;li.lastChild.style.color=pc>=80?'var(--ok)':pc>=50?'var(--ink)':'var(--bad)';ul.appendChild(li)})}
+    li.lastChild.textContent=(x.rushed?'Rushed · ':x.left?'Left app · ':isFull(x,c.id)?'':'Practice · ')+(x.exam?'Exam · ':'')+(x.lv!==undefined?LEVELS[x.lv]+' · ':'')+`${x.s}/${x.n} · ${pc}%`;li.lastChild.style.color=pc>=80?'var(--ok)':pc>=50?'var(--ink)':'var(--bad)';ul.appendChild(li)})}
 // Split an explanation into numbered steps (one sentence each, keeping decimals like 0.5 intact).
 const steps=w=>String(w||'').split(/(?<=[.!?])\s+(?=[A-Z0-9(])/).map(x=>x.trim()).filter(Boolean);
 const regen=t=>{const c=cur();LV=S.levelUsed??level(S.sub);let q,n=0;do{q=c.topics[t]();n++}while(S.qs.some(o=>o.q===q.q&&o.a===q.a)&&n<8);return q};
@@ -91,10 +91,10 @@ function showQ(){const q=S.qs[S.i];$('#qwho').textContent=cur().name+(S.mode==='
   if(q.typed){const pre=/^Rs/.test(q.a)?'Rs':'',m=String(q.a).match(/(°C|°|cm²|cm|minutes?|mL|kg|km|m|g|L)\s*$/);$('#tpre').textContent=pre;$('#tunit').textContent=m?m[1]:'';
     tin.value=S.ans[S.i]&&S.exam?S.ans[S.i]:'';tin.className='';tin.disabled=false;$('#tcheck').hidden=S.exam;setTimeout(()=>tin.focus(),50)}
   else q.opts.forEach((t,j)=>{const b=document.createElement('button');b.className='opt'+(S.exam&&S.ans[S.i]===t?' chosen':'');b.innerHTML=`<span class="key">${j+1}</span><span></span>`;b.lastChild.textContent=t;b.onclick=()=>answer(j);o.appendChild(b)});
-  $('#fb').hidden=true;const n=$('#next');n.hidden=!S.exam;n.textContent=S.i===S.qs.length-1?'Finish exam':'Next question';S.locked=false}
+  S.qStart=Date.now();$('#fb').hidden=true;const n=$('#next');n.hidden=!S.exam;n.textContent=S.i===S.qs.length-1?'Finish exam':'Next question';S.locked=false}
 $('#typed').addEventListener('submit',e=>{e.preventDefault();if(S.exam){$('#next').click();return}const v=$('#tin').value.trim();if(!v)return;submit(typedVal(S.qs[S.i],v))});
 function answer(j){const q=S.qs[S.i];if(S.exam){S.ans[S.i]=q.opts[j];[...$('#opts').children].forEach((b,k)=>b.classList.toggle('chosen',k===j));return}submit(q.opts[j],j)}
-function submit(p,j){if(S.locked)return;S.locked=true;const q=S.qs[S.i],ok=p===q.a;S.ans[S.i]=p;
+function submit(p,j){if(S.locked)return;S.locked=true;const q=S.qs[S.i],ok=p===q.a;S.ans[S.i]=p;S.dur[S.i]=Date.now()-S.qStart;
   if(q.typed){const tin=$('#tin');tin.disabled=true;tin.className=ok?'ok':'no';$('#tcheck').hidden=true}
   else [...$('#opts').children].forEach((b,k)=>{b.disabled=true;if(q.opts[k]===q.a)b.classList.add('right');else if(k===j)b.classList.add('wrong')});
   const fb=$('#fb');fb.hidden=false;fb.className='fb '+(ok?'good':'bad');$('#fbh').textContent=ok?pick(PRAISE):`Not quite. The answer is ${q.a}.`;$('#fbw').textContent=ok?q.why:'';$('#fbw').hidden=!ok;$('#fbwork').hidden=ok;if(!ok){const ol=$('#fbsteps');ol.innerHTML='';steps(q.why).forEach(x=>{const li=document.createElement('li');li.textContent=x;ol.appendChild(li)});const tp=(cur().tips||{})[q.topic];$('#fbtip').hidden=!tp;$('#fbtip').textContent=tp||'';if(S.mode==='replay')S.qs.push(regen(q.topic))}
@@ -103,7 +103,7 @@ function submit(p,j){if(S.locked)return;S.locked=true;const q=S.qs[S.i],ok=p===q
 let tick=null;function stopTimer(){clearInterval(tick);tick=null;$('#timer').hidden=true}
 function startTimer(){stopTimer();const per=(KID.grade<=3?90:75)*[1.3,1,.8][S.levelUsed];S.deadline=Date.now()+Math.round(S.qs.length*per)*1000;const el=$('#timer');el.hidden=false;
   const upd=()=>{const left=Math.max(0,Math.round((S.deadline-Date.now())/1000));el.textContent=`${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}`;el.classList.toggle('low',left<=60);if(!left&&!$('#quiz').hidden){if(S.qs[S.i].typed)S.ans[S.i]=typedVal(S.qs[S.i],$('#tin').value);S.timeUp=true;finish()}};upd();tick=setInterval(upd,1000)}
-$('#next').onclick=()=>{if(S.exam&&S.qs[S.i].typed)S.ans[S.i]=typedVal(S.qs[S.i],$('#tin').value);if(S.i<S.qs.length-1){S.i++;showQ()}else if(S.mode==='replay')finishReplay();else finish()};
+$('#next').onclick=()=>{if(S.exam){if(S.qs[S.i].typed)S.ans[S.i]=typedVal(S.qs[S.i],$('#tin').value);S.dur[S.i]=(S.dur[S.i]||0)+Date.now()-S.qStart}if(S.i<S.qs.length-1){S.i++;showQ()}else if(S.mode==='replay')finishReplay();else finish()};
 // Mistake replay: a fresh question on each topic that went wrong; a wrong answer adds another, until each is right. Not counted.
 function startReplay(){const wrong=S.last||[];if(!wrong.length)return;S.mode='replay';S.exam=false;stopTimer();LV=S.levelUsed??LV;S.qs=[];shuffle(wrong).forEach(t=>S.qs.push(regen(t)));S.i=0;S.ans=[];S.left=0;S.awayAt=0;$('#warn').hidden=true;show('quiz');showQ()}
 function finishReplay(){const tries=S.qs.length,fixed=(S.last||[]).length;$('#fxm').textContent=`${KID.name} fixed ${fixed} mistake${fixed>1?'s':''} in ${tries} question${tries>1?'s':''}. Practice like this is not counted in the average.`;show('fixed')}
@@ -116,18 +116,19 @@ $('#home2').onclick=()=>{show('home');paintHome()};
 $('#again').onclick=()=>{build();show('quiz');showQ()};
 document.addEventListener('keydown',e=>{if($('#quiz').hidden||S.locked||S.qs[S.i].typed)return;const i='1234'.indexOf(e.key);if(i>=0&&i<S.qs[S.i].opts.length)answer(i)});
 function finish(){stopTimer();const n=S.qs.length,s=score(),pc=Math.round(s/n*100),mins=Math.max(1,Math.round((Date.now()-S.t0)/60000)),nm=KID.name;
-  const hist=store.get('hist-'+S.sub)||[];const counted=S.full&&!S.left;hist.push({t:Date.now(),s,n,by:{},full:counted,left:S.left,exam:S.exam,lv:S.levelUsed});
+  const hist=store.get('hist-'+S.sub)||[];const fast=S.qs.filter((q,i)=>(S.dur[i]??1e9)<3000).length,rushed=!S.timeUp&&fast>=Math.max(3,Math.ceil(n*.3));S.rushed=rushed;
+  const counted=S.full&&!S.left&&!rushed;hist.push({t:Date.now(),s,n,by:{},full:counted,left:S.left,exam:S.exam,lv:S.levelUsed,rushed});
   $('#rs').textContent=`${s}/${n}`;$('#rp').textContent=pc+'%';
   $('#rm').textContent=pc>=90?`Brilliant, ${nm}! Ready for the exam.`:pc>=70?`Good work, ${nm}. Fix the mistakes below.`:`Keep going, ${nm}. Go over the mistakes, then try a new test.`;
   $('#rt').textContent=`${S.exam?'Exam · ':''}${LEVELS[S.levelUsed]} · Time: ${mins} minute${mins>1?'s':''}`+(S.timeUp?' (time ran out)':'');
-  const ns=counted?starsOf(pc):0;$('#rstars').textContent=counted?(ns?'★'.repeat(ns)+'☆'.repeat(3-ns)+`  ${ns} star${ns>1?'s':''}`:'☆☆☆  60% earns a star'):'Practice tests do not earn stars';
+  const ns=counted?starsOf(pc):0;$('#rstars').textContent=S.rushed?'Rushed tests do not earn stars':counted?(ns?'★'.repeat(ns)+'☆'.repeat(3-ns)+`  ${ns} star${ns>1?'s':''}`:'☆☆☆  60% earns a star'):'Practice tests do not earn stars';
   const earns=counted&&S.exam,before=rbxToday(),after=earns?Math.min(RBX_CAP,before+rbxFor(pc)):before,gain=after-before,rbx=$('#rrbx');
   rbx.hidden=!counted;if(counted)rbx.textContent=!S.exam?'Practice mode does not earn Roblox time. Take a full test in Exam mode.':gain?`+${gain} minutes of Roblox! Today: ${after} of ${RBX_CAP}.`:before>=RBX_CAP?`Roblox for today is full (${RBX_CAP} minutes).`:'Score 80% or more in Exam mode to earn Roblox time.';
   const rset=setFor(S.sub),rr=$('#rreward');rr.hidden=!(counted&&rset&&rset.reward&&pc>=(rset.rewardAt||0));if(!rr.hidden)rr.textContent=`You earned: ${rset.reward}! Dad gets an email about it.`;
   if(counted){const lv=S.levelUsed;if(pc>=85&&lv<2){store.set('level-'+S.sub,lv+1);$('#rt').textContent+=` · Level up! Next tests are ${LEVELS[lv+1]}.`}else if(pc<=50&&lv>0){store.set('level-'+S.sub,lv-1);$('#rt').textContent+=` · Next tests drop to ${LEVELS[lv-1]}.`}}
   const by={};S.qs.forEach((q,i)=>{by[q.topic]=by[q.topic]||[0,0];by[q.topic][1]++;if(S.ans[i]===q.a)by[q.topic][0]++});
   hist[hist.length-1].by=by;store.set('hist-'+S.sub,hist.slice(-300));
-  queueScore({time:new Date().toISOString(),child:KID.name,subject:cur().name,score:s,total:n,percent:pc,counted:counted?'yes':'no',left:S.left,topics:Object.entries(by).map(([t,[c,m]])=>`${t}:${c}/${m}`).join('; ')});const st=stats(S.sub);$('#ravg').textContent=S.left?`Left the app ${S.left} time${S.left>1?'s':''} during the test, so it does not count. ${cur().name} average stays ${st.count?st.avg+'%':'empty'}.`:!S.full?`Practice test: not counted. ${cur().name} average stays ${st.count?st.avg+'%':'empty until a full test'}.`:st.count>1?`${cur().name} average: ${st.avg}% over ${st.count} full tests`:'First full test saved. Your average starts here.';
+  queueScore({time:new Date().toISOString(),child:KID.name,subject:cur().name,score:s,total:n,percent:pc,counted:counted?'yes':rushed?'rushed':'no',left:S.left,topics:Object.entries(by).map(([t,[c,m]])=>`${t}:${c}/${m}`).join('; ')});const st=stats(S.sub);$('#ravg').textContent=S.rushed?`Rushed: ${fast} answers came in under 3 seconds, so this test does not count. Read each question properly.`:S.left?`Left the app ${S.left} time${S.left>1?'s':''} during the test, so it does not count. ${cur().name} average stays ${st.count?st.avg+'%':'empty'}.`:!S.full?`Practice test: not counted. ${cur().name} average stays ${st.count?st.avg+'%':'empty until a full test'}.`:st.count>1?`${cur().name} average: ${st.avg}% over ${st.count} full tests`:'First full test saved. Your average starts here.';
   const tp=$('#tp');tp.innerHTML='';Object.entries(by).sort((x,y)=>x[1][0]/x[1][1]-y[1][0]/y[1][1]).forEach(([t,[c,m]])=>{const p=c/m,col=p>=.8?'var(--ok)':p>=.5?'var(--k)':'var(--bad)';
     const a=document.createElement('span');a.textContent=t;const b=document.createElement('span');b.className='b';b.innerHTML=`<i style="width:${Math.max(p*100,3)}%;background:${col}"></i>`;const v=document.createElement('span');v.className='v';v.textContent=`${c}/${m}`;tp.append(a,b,v)});
   const ml=$('#mist');ml.innerHTML='';const wr=S.qs.map((q,i)=>[q,S.ans[i]]).filter(([q,a])=>a!==q.a);
