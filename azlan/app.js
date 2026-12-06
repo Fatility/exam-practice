@@ -6,7 +6,7 @@ SUBJECTS.forEach(s=>S.topics[s.id]=new Set(Object.keys(s.topics)));
 const cur=()=>SUBJECTS.find(s=>s.id===S.sub);
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 try{const l=localStorage.getItem('subject');if(l&&SUBJECTS.some(s=>s.id===l))S.sub=l}catch(e){}
-function show(id){['home','quiz','done'].forEach(s=>$('#'+s).hidden=s!==id);window.scrollTo(0,0)}
+function show(id){['home','quiz','done','fixed'].forEach(s=>$('#'+s).hidden=s!==id);window.scrollTo(0,0)}
 function paintHome(){
   const sb=$('#subs');sb.innerHTML='';
   SUBJECTS.forEach(s=>{const b=document.createElement('button');b.className='sub';b.setAttribute('aria-pressed',s.id===S.sub);
@@ -23,8 +23,11 @@ function paintStart(){const c=cur(),full=S.topics[S.sub].size===nT(c.id);$('#sta
   $('#mode').textContent=full?'Full test: every topic is included and the score counts toward the average.':'Practice only: some topics are switched off, so this score will not count toward the average.';$('#mode').className='mode '+(full?'on':'off');$('#alltopics').hidden=full}
 $('#alltopics').onclick=()=>{S.topics[S.sub]=new Set(Object.keys(cur().topics));paintHome()};
 document.querySelectorAll('#count button').forEach(b=>b.onclick=()=>{S.count=+b.dataset.n;document.querySelectorAll('#count button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
-function build(){const c=cur(),ts=[...S.topics[S.sub]];S.full=ts.length===nT(c.id);const want=S.full?Math.max(S.count,ts.length):S.count;let list=[];while(list.length<want)list=list.concat(shuffle(ts));list=list.slice(0,want);
+function build(){const c=cur(),ts=[...S.topics[S.sub]];S.mode='test';S.full=ts.length===nT(c.id);const want=S.full?Math.max(S.count,ts.length):S.count;let list=S.full?boosted(ts,want):[];while(list.length<want)list=list.concat(shuffle(ts));list=shuffle(list.slice(0,want));
   const seen=new Set();S.qs=list.map(t=>{let q,n=0;do{q=c.topics[t]();n++}while(seen.has(q.q+q.a)&&n<8);seen.add(q.q+q.a);return q});S.i=0;S.ans=[];S.t0=Date.now();S.left=0;S.awayAt=0;$('#warn').hidden=true}
+// Weak-topic boost: every topic once, then the spare questions go mostly to topics with low scores so far.
+function boosted(ts,want){const st=stats(S.sub);if(!st||!st.count)return [];const w=ts.map(t=>{const b=st.by[t];return b&&b[1]?Math.max(.15,1-b[0]/b[1]):.6});
+  const list=[...ts];for(let k=ts.length;k<want;k++){let x=Math.random()*w.reduce((a,b)=>a+b,0),i=0;while(x>w[i]&&i<w.length-1){x-=w[i];i++}list.push(ts[i])}return list}
 const nT=id=>Object.keys(SUBJECTS.find(s=>s.id===id).topics).length;
 const isFull=(x,id)=>x.full!==undefined?x.full:Object.keys(x.by||{}).length>=nT(id);
 function stats(id){const all=store.get('hist-'+id)||[],h=all.filter(x=>isFull(x,id));if(!all.length)return null;if(!h.length)return {count:0,avg:0,best:0,last:0,recent:all.slice(-8).reverse(),by:{},practice:all.length};const pc=x=>Math.round(x.s/x.n*100),ps=h.map(pc);
@@ -39,16 +42,25 @@ function paintProgress(){const c=cur(),st=stats(c.id);$('#prtitle').textContent=
   const ul=$('#precent');ul.innerHTML='';st.recent.forEach(x=>{const li=document.createElement('li'),d=new Date(x.t),pc=Math.round(x.s/x.n*100);
     li.innerHTML='<span></span><b></b>';li.firstChild.textContent=d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})+', '+d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
     li.lastChild.textContent=(x.left?'Left app · ':isFull(x,c.id)?'':'Practice · ')+`${x.s}/${x.n} · ${pc}%`;li.lastChild.style.color=pc>=80?'var(--ok)':pc>=50?'var(--ink)':'var(--bad)';ul.appendChild(li)})}
+// Split an explanation into numbered steps (one sentence each, keeping decimals like 0.5 intact).
+const steps=w=>String(w||'').split(/(?<=[.!?])\s+(?=[A-Z0-9(])/).map(x=>x.trim()).filter(Boolean);
+const regen=t=>{const c=cur();let q,n=0;do{q=c.topics[t]();n++}while(S.qs.some(o=>o.q===q.q&&o.a===q.a)&&n<8);return q};
 const score=()=>S.ans.filter((a,i)=>a===S.qs[i].a).length;
-function showQ(){const q=S.qs[S.i];$('#qwho').textContent=cur().name;$('#qn').textContent=`Question ${S.i+1} of ${S.qs.length}`;$('#sc').textContent=`Score ${score()}`;$('#bar').style.width=(S.i/S.qs.length*100)+'%';
+function showQ(){const q=S.qs[S.i];$('#qwho').textContent=cur().name+(S.mode==='replay'?' · fixing mistakes':'');$('#qn').textContent=`Question ${S.i+1} of ${S.qs.length}`;$('#sc').textContent=`Score ${score()}`;$('#bar').style.width=(S.i/S.qs.length*100)+'%';
   $('#qt').textContent=q.topic;$('#qq').textContent=q.q;const fg=$('#qfig');fg.hidden=!q.svg;fg.innerHTML=q.svg||'';const o=$('#opts');o.innerHTML='';
   q.opts.forEach((t,j)=>{const b=document.createElement('button');b.className='opt';b.innerHTML=`<span class="key">${j+1}</span><span></span>`;b.lastChild.textContent=t;b.onclick=()=>answer(j);o.appendChild(b)});
   $('#fb').hidden=true;$('#next').hidden=true;S.locked=false}
 function answer(j){if(S.locked)return;S.locked=true;const q=S.qs[S.i],p=q.opts[j],ok=p===q.a;S.ans[S.i]=p;
   [...$('#opts').children].forEach((b,k)=>{b.disabled=true;if(q.opts[k]===q.a)b.classList.add('right');else if(k===j)b.classList.add('wrong')});
-  const fb=$('#fb');fb.hidden=false;fb.className='fb '+(ok?'good':'bad');$('#fbh').textContent=ok?pick(PRAISE):`Not quite. The answer is ${q.a}.`;$('#fbw').textContent=q.why;
+  const fb=$('#fb');fb.hidden=false;fb.className='fb '+(ok?'good':'bad');$('#fbh').textContent=ok?pick(PRAISE):`Not quite. The answer is ${q.a}.`;$('#fbw').textContent=ok?q.why:'';$('#fbw').hidden=!ok;$('#fbwork').hidden=ok;if(!ok){const ol=$('#fbsteps');ol.innerHTML='';steps(q.why).forEach(x=>{const li=document.createElement('li');li.textContent=x;ol.appendChild(li)});const tp=(cur().tips||{})[q.topic];$('#fbtip').hidden=!tp;$('#fbtip').textContent=tp||'';if(S.mode==='replay')S.qs.push(regen(q.topic))}
   $('#sc').textContent=`Score ${score()}`;$('#bar').style.width=((S.i+1)/S.qs.length*100)+'%';const n=$('#next');n.hidden=false;n.textContent=S.i===S.qs.length-1?'See my score':'Next question';n.focus()}
-$('#next').onclick=()=>{if(S.i<S.qs.length-1){S.i++;showQ()}else finish()};
+$('#next').onclick=()=>{if(S.i<S.qs.length-1){S.i++;showQ()}else if(S.mode==='replay')finishReplay();else finish()};
+// Mistake replay: a fresh question on each topic that went wrong; a wrong answer adds another, until each is right. Not counted.
+function startReplay(){const wrong=S.last||[];if(!wrong.length)return;S.mode='replay';S.qs=[];shuffle(wrong).forEach(t=>S.qs.push(regen(t)));S.i=0;S.ans=[];S.left=0;S.awayAt=0;$('#warn').hidden=true;show('quiz');showQ()}
+function finishReplay(){const tries=S.qs.length,fixed=(S.last||[]).length;$('#fxm').textContent=`${KID.name} fixed ${fixed} mistake${fixed>1?'s':''} in ${tries} question${tries>1?'s':''}. Practice like this is not counted in the average.`;show('fixed')}
+$('#replay').onclick=startReplay;
+$('#fxagain').onclick=()=>{build();show('quiz');showQ()};
+$('#fxhome').onclick=()=>{show('home');paintHome()};
 $('#start').onclick=()=>{build();show('quiz');showQ()};
 $('#quit').onclick=()=>{show('home');paintHome()};
 $('#home2').onclick=()=>{show('home');paintHome()};
@@ -65,8 +77,9 @@ function finish(){const n=S.qs.length,s=score(),pc=Math.round(s/n*100),mins=Math
   const tp=$('#tp');tp.innerHTML='';Object.entries(by).sort((x,y)=>x[1][0]/x[1][1]-y[1][0]/y[1][1]).forEach(([t,[c,m]])=>{const p=c/m,col=p>=.8?'var(--ok)':p>=.5?'var(--k)':'var(--bad)';
     const a=document.createElement('span');a.textContent=t;const b=document.createElement('span');b.className='b';b.innerHTML=`<i style="width:${Math.max(p*100,3)}%;background:${col}"></i>`;const v=document.createElement('span');v.className='v';v.textContent=`${c}/${m}`;tp.append(a,b,v)});
   const ml=$('#mist');ml.innerHTML='';const wr=S.qs.map((q,i)=>[q,S.ans[i]]).filter(([q,a])=>a!==q.a);
+  S.last=wr.map(([q])=>q.topic);const rb=$('#replay');rb.hidden=!wr.length;rb.textContent=`Redo my mistakes (${wr.length})`;
   if(!wr.length){const li=document.createElement('li');li.textContent='No mistakes. Every answer was right.';ml.appendChild(li)}
-  wr.forEach(([q,a])=>{const li=document.createElement('li');li.innerHTML='<div class="q"></div><div>Your answer: <span class="ya"></span> · Correct: <span class="ca"></span></div><div class="w"></div>';li.querySelector('.q').textContent=q.q;if(q.svg)li.querySelector('.q').insertAdjacentHTML('afterend',q.svg);li.querySelector('.ya').textContent=a;li.querySelector('.ca').textContent=q.a;li.querySelector('.w').textContent=q.why;ml.appendChild(li)});
+  wr.forEach(([q,a])=>{const li=document.createElement('li');li.innerHTML='<div class="q"></div><div>Your answer: <span class="ya"></span> · Correct: <span class="ca"></span></div><div class="w"></div>';li.querySelector('.q').textContent=q.q;if(q.svg)li.querySelector('.q').insertAdjacentHTML('afterend',q.svg);li.querySelector('.ya').textContent=a;li.querySelector('.ca').textContent=q.a;li.querySelector('.w').textContent=q.why;const tp=(cur().tips||{})[q.topic];if(tp){const d=document.createElement('div');d.className='tipline';d.textContent='Remember: '+tp;li.appendChild(d)}ml.appendChild(li)});
   show('done')}
 // Leaving the app during a test (switching window, split screen, another app) voids the test.
 const inTest=()=>!$('#quiz').hidden;

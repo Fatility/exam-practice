@@ -162,4 +162,33 @@ const G3={
 
 // Question bank helper for fixed questions: [question, answer, [wrong answers], explanation]
 function bank(topic,items){let pool=[];return()=>{if(!pool.length)pool=shuffle(items);const [q,a,w,why]=pool.pop();return mk(topic,q,a,shuffle(w),why)}}
+
+// "Remember" tips shown with the worked steps after a wrong answer.
+const TIPS5={
+ 'Types of angles':'Acute is less than 90°. Right is exactly 90°. Obtuse is between 90° and 180°. Straight is 180°. Reflex is between 180° and 360°. Full is 360°.',
+ 'Measuring angles':'First decide: is it smaller than a right angle (acute) or bigger (obtuse)? Then read the protractor scale that starts at 0° on the flat arm.',
+ 'Angles on a line':'Angles on a straight line add up to 180°. Around a point they add up to 360°. A right angle is 90°. Take away the angles you know.',
+ 'Number sequences':'Find the gap between two terms next to each other. That gap is the rule. Use it to go forwards or backwards.',
+ 'Square and triangular numbers':'Square numbers: 1, 4, 9, 16, 25, 36, 49, 64, 81, 100. Triangular numbers: 1, 3, 6, 10, 15, 21, 28, 36, 45, 55.',
+ 'Place value':'Each place is 10 times the place to its right: ones, tens, hundreds, thousands, ten thousands. After the decimal point come tenths, then hundredths.',
+ 'Rounding':'Look at the digit just to the right of the place you are rounding to. 0 to 4 rounds down. 5 to 9 rounds up.',
+ 'Estimation':'Round each number first, then do the easy sum. An estimate is close, not exact.',
+ 'Types of numbers':'Even numbers end in 0, 2, 4, 6 or 8. A prime has exactly 2 factors. A composite has more than 2. The number 1 is neither.',
+ 'Venn and Carroll diagrams':'Check each label one at a time: yes or no? Both yes goes in the overlap (Venn) or top-left box (Carroll). Both no goes outside the circles or in the bottom-right box.',
+ 'Tables (2 to 12)':'Use a fact you know: 7 × 8 is 7 × 4 doubled. Division is the times table backwards.',
+ 'Mental maths':'Use friendly numbers: to add 29, add 30 and take 1 away. To double, add the number to itself.',
+ 'Word problems':'Find the numbers and what the question asks. Decide: add, subtract, multiply or divide? Then check the answer makes sense.'
+};
+const TIPS3={
+ 'Multiplication and division':'Multiplication is equal groups. Division is sharing equally: the times table backwards.',
+ '2, 4 and 8 times tables':'Double the 2 times table to get the 4 times table. Double the 4 times table to get the 8 times table.',
+ '3, 6 and 9 times tables':'Double the 3 times table to get the 6 times table. The 9 times table is three lots of the 3 times table.',
+ 'Fractions of shapes':'The bottom number is how many equal parts there are. The top number is how many parts you count.',
+ 'Equivalent fractions':'Multiply the top and the bottom by the same number and the fraction stays the same size.',
+ 'Proper and improper fractions':'Proper: top number smaller than the bottom (less than one whole). Improper: top number bigger than or equal to the bottom (one whole or more).',
+ 'Time':'The short hand shows hours, the long hand shows minutes. Each number on the clock is 5 minutes. 60 minutes make 1 hour.',
+ 'Tables (1 to 10)':'Count up the times table to the number you need. For division, ask: which number times this one makes the total?',
+ 'Mental maths':'Make tens: count on to the next ten, then on to the answer. To add 19, add 20 and take 1 away.',
+ 'Word problems':'Read it twice. Groups with the same number in each means multiply. Shared equally means divide.'
+};
 const SUBJECTS=[];

@@ -114,3 +114,12 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .msgpanel{margin:0 0 22px}
 .msgpanel textarea{width:100%;font:16px/1.5 Nunito,sans-serif;padding:12px 14px;border:2px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);resize:vertical}
 .msgpanel textarea:focus{outline:none;border-color:var(--k)}
+
+.howto{font-weight:800;margin:12px 0 4px}
+#fbsteps{margin:0;padding-left:22px}
+#fbsteps li{margin:2px 0}
+.tip{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--sun) 55%,var(--bg));font-weight:700}
+.tip::before{content:"Remember: ";font-weight:800}
+.mist .tipline{margin-top:6px;font-size:15px;font-weight:700}
+.replaytag{background:var(--ink)!important}
+#fixed .score{max-width:520px}
