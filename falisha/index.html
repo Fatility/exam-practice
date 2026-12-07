@@ -9,7 +9,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <style>:root{--k:var(--f)}</style>
 </head>
@@ -70,11 +70,11 @@
   <p class="mode off" id="warn" hidden></p>
   <div class="card">
     <span class="tag" id="qt"></span>
-    <div class="qq" id="qq"></div>
+    <div class="qq" id="qq" dir="auto"></div>
     <div class="qfig" id="qfig" hidden></div>
     <div class="opts" id="opts"></div>
     <form class="typed" id="typed" hidden><span class="pre" id="tpre"></span><input id="tin" autocomplete="off" inputmode="decimal" aria-label="Your answer"><span class="unit" id="tunit"></span><button class="go" type="submit" id="tcheck">Check</button></form>
-    <div class="fb" id="fb" hidden><b id="fbh"></b><p id="fbw"></p><div id="fbwork" hidden><p class="howto">How to work it out</p><ol id="fbsteps"></ol><p class="tip" id="fbtip"></p></div></div>
+    <div class="fb" id="fb" hidden><b id="fbh" dir="auto"></b><p id="fbw" dir="auto"></p><div id="fbwork" hidden><p class="howto">How to work it out</p><ol id="fbsteps" dir="auto"></ol><p class="tip" id="fbtip" dir="auto"></p></div></div>
     <div class="qfoot"><button class="ghost" id="quit">Stop test</button><button class="go" id="next" hidden>Next question</button></div>
   </div>
 </div></section>
@@ -105,6 +105,7 @@
 <script src="engine.js"></script>
 <script src="subjects/math.js"></script>
 <script src="subjects/english.js"></script>
+<script src="subjects/urdu.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

@@ -176,3 +176,9 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .pinbox input{font:800 26px Nunito,sans-serif;letter-spacing:.2em;padding:10px 14px;border:2px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink)}
 .pinmsg{color:var(--bad);font-weight:700;margin:0}
 .pinrow{display:flex;justify-content:space-between;gap:10px}
+
+/* Urdu questions: Nastaliq needs room above and below the line */
+.card.rtl .qq,.card.rtl .opt,.card.rtl .fb,.card.rtl #fbsteps,.card.rtl .tip{font-family:"Noto Nastaliq Urdu","Baloo 2",Nunito,serif;line-height:2.1}
+.card.rtl .qq{font-weight:700;font-size:clamp(24px,3.6vw,34px)}
+.card.rtl .opt{font-size:21px;font-weight:700;padding-block:6px}
+.mist [dir=auto],.mist .q,.mist .w,.mist .tipline{unicode-bidi:plaintext}
