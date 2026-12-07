@@ -11,6 +11,85 @@ const alpha=()=>{const v=r(0,2);let ws;
     return mk('Alphabetical order','Which list is in alphabetical order?',ord,[...wr],same?'They all start with the same letter, so look at the second letter (and the third if needed).':`Look at the first letters: ${sorted.map(w=>w[0]).join(', ')}. That is the order of the alphabet.`)}
   const first=v===0||Math.random()<.5,ans=first?sorted[0]:sorted[3];
   return mk('Alphabetical order',`Which word comes ${first?'first':'last'} in alphabetical order? ${ws.join(', ')}`,ans,ws.filter(w=>w!==ans),same?`All start with "${ws[0][0]}", so compare the second letters: ${sorted.join(', ')}.`:`In ABC order they go: ${sorted.join(', ')}.`)};
+const H={
+ 'Synonyms':[
+  ["Which word means the same as 'enormous'?","gigantic",["tiny","narrow","short"],"Enormous and gigantic both mean very, very big."],
+  ["Which word means the same as 'whisper'?","murmur",["scream","shout","sing"],"Whisper and murmur both mean speak very quietly."],
+  ["Which word means the same as 'brave'?","courageous",["afraid","shy","weak"],"Brave and courageous mean the same."],
+  ["Which word means the same as 'clever'?","smart",["silly","slow","lazy"],"Clever and smart mean the same."],
+  ["Which word means the same as 'quiet'?","silent",["noisy","loud","busy"],"Quiet and silent mean the same."],
+  ["Which word means the same as 'fix'?","repair",["break","lose","drop"],"Fix and repair mean the same."],
+  ["Which word means the same as 'strange'?","odd",["normal","plain","usual"],"Strange and odd mean the same."],
+  ["Which word means the same as 'grab'?","snatch",["drop","give","throw"],"Grab and snatch both mean take hold of quickly."],
+  ["Which word is NOT a synonym of 'happy'?","miserable",["cheerful","joyful","glad"],"Miserable means very sad, the opposite of happy."],
+  ["Which word is NOT a synonym of 'big'?","little",["huge","large","giant"],"Little means small, the opposite of big."],
+  ["Choose a synonym for the word in capitals: 'Theseus was a BRAVE hero.'","fearless",["frightened","lazy","tiny"],"Brave and fearless mean the same."],
+  ["Choose a synonym for the word in capitals: 'The maze was very DARK.'","gloomy",["bright","sunny","colourful"],"Dark and gloomy mean the same."]
+ ],
+ 'Irregular verbs':[
+  ["What is the past tense of 'catch'?","caught",["catched","cought","catches"],"Catch is irregular: catch → caught."],
+  ["What is the past tense of 'think'?","thought",["thinked","thank","thinks"],"Think is irregular: think → thought."],
+  ["What is the past tense of 'bring'?","brought",["bringed","brang","brings"],"Bring is irregular: bring → brought."],
+  ["What is the past tense of 'teach'?","taught",["teached","taughted","teaches"],"Teach is irregular: teach → taught."],
+  ["What is the past tense of 'sleep'?","slept",["sleeped","slep","sleeps"],"Sleep is irregular: sleep → slept."],
+  ["What is the past tense of 'draw'?","drew",["drawed","drawn","draws"],"Draw is irregular: draw → drew."],
+  ["What is the past tense of 'grow'?","grew",["growed","grown","grows"],"Grow is irregular: grow → grew."],
+  ["What is the past tense of 'throw'?","threw",["throwed","thrown","throws"],"Throw is irregular: throw → threw."],
+  ["What is the past tense of 'keep'?","kept",["keeped","kepped","keeps"],"Keep is irregular: keep → kept."],
+  ["What is the past tense of 'break'?","broke",["breaked","broken","breaks"],"Break is irregular: break → broke."],
+  ["Which sentence is correct?","Theseus fought the Minotaur.",["Theseus fighted the Minotaur.","Theseus fight the Minotaur yesterday.","Theseus fought'd the Minotaur."],"Fight is irregular: fight → fought."],
+  ["Which sentence has a mistake?","The spider spinned a web.",["The spider spun a web.","The spider made a web.","The spider wove a web."],"Spin is irregular: spin → spun, not spinned."]
+ ],
+ 'Plural nouns':[
+  ["What is the plural of 'wolf'?","wolves",["wolfs","wolfes","wolvs"],"Wolf → wolves (f changes to v, add -es)."],
+  ["What is the plural of 'half'?","halves",["halfs","halfes","halvs"],"Half → halves."],
+  ["What is the plural of 'city'?","cities",["citys","cityes","citis"],"Consonant + y: change y to i and add -es: cities."],
+  ["What is the plural of 'monkey'?","monkeys",["monkies","monkeyes","monkeis"],"Vowel + y: just add s: monkeys."],
+  ["What is the plural of 'woman'?","women",["womans","womens","womanes"],"Woman → women."],
+  ["What is the plural of 'fish'?","fish",["fishs","fishies","fishen"],"Fish usually stays the same: one fish, many fish."],
+  ["What is the plural of 'church'?","churches",["churchs","churchies","church"],"Words ending in ch add -es: churches."],
+  ["What is the plural of 'person'?","people",["persons'","peoples","personen"],"Person → people."],
+  ["What is the plural of 'deer'?","deer",["deers","dear","deeres"],"Deer stays the same: one deer, two deer."],
+  ["What is the plural of 'potato'?","potatoes",["potatos","potatoies","potato"],"Potato → potatoes (add -es)."],
+  ["Which plural is spelled correctly?","berries",["berrys","berryes","berris"],"Berry → berries."],
+  ["Which plural is spelled wrongly?","foxs",["foxes","boxes","buses"],"Fox ends in x, so it needs -es: foxes."]
+ ],
+ 'Singular and plural':[
+  ["Choose the right word: 'The children ___ in the garden.'","are",["is","am","was"],"Children is plural, so we use are."],
+  ["Choose the right word: 'My teeth ___ clean.'","are",["is","am","was"],"Teeth is plural, so we use are."],
+  ["Choose the right word: 'The mice ___ cheese.'","love",["loves","loving","lovies"],"Mice is plural, so love (no s)."],
+  ["Choose the right word: 'One sheep ___ in the field.'","is",["are","were","be"],"One sheep is singular, so we use is."],
+  ["Which sentence is correct?","The geese were flying south.",["The geese was flying south.","The goose were flying south.","The gooses were flying south."],"Geese is plural, so were."],
+  ["Change to plural: 'The man has a knife.'","The men have knives.",["The mans have knifes.","The men has knives.","The man have knives."],"Man → men, has → have, knife → knives."],
+  ["Change to singular: 'The babies are crying.'","The baby is crying.",["The babys is crying.","The baby are crying.","The babies is crying."],"Babies → baby, are → is."],
+  ["Which word is plural?","people",["person","child","mouse"],"People is the plural of person."]
+ ],
+ 'Poems':[
+  ["What is the pattern of rhyme called when lines 1 and 2 rhyme, then lines 3 and 4 rhyme?","rhyming couplets",["a list","a title","a full stop"],"Two lines next to each other that rhyme are called a couplet."],
+  ["Why do poets use repetition?","to make the poem memorable and fun to read aloud",["to make it longer for no reason","to hide the meaning","to stop it rhyming"],"Repeated words and lines help us remember the poem and enjoy its rhythm."],
+  ["What is rhythm in a poem?","the beat you can hear when you read it aloud",["the colour of the page","the number of pages","the poet's name"],"Rhythm is the beat, like music."],
+  ["In 'There Was an Old Lady', what happens to each new animal?","It is bigger than the one before.",["It is smaller than the one before.","It is the same size.","It runs away."],"Each animal is bigger, which makes the story more and more silly."],
+  ["Which word rhymes with 'night'?","bright",["dark","moon","sleep"],"Night and bright end with the same sound: -ight."],
+  ["Which word rhymes with 'quarrel'?","barrel",["argue","fight","sister"],"Quarrel and barrel end with the same sound."],
+  ["How do the children feel at the end of 'The Quarrel'?","happy and friends again",["still very angry","scared","bored"],"They make up, so they are happy again."]
+ ],
+ 'Myths and legends':[
+  ["Why did Theseus go to Crete?","to stop the Minotaur and save the young people of Athens",["to buy a ship","to visit his grandmother","to learn to swim"],"Young people from Athens were sent to the Minotaur, so Theseus went to stop it."],
+  ["Which word best describes the labyrinth?","confusing",["small","sunny","short"],"A labyrinth is a maze, so it is confusing and easy to get lost in."],
+  ["What would happen if Theseus did not have the thread?","He might get lost in the maze.",["He would win faster.","The Minotaur would help him.","The maze would disappear."],"The thread showed the way out of the confusing maze."],
+  ["In the myth of the first spider, why was Arachne turned into a spider?","She was too proud and boasted that she was better than a goddess.",["She was kind to everyone.","She was lazy.","She was afraid of weaving."],"Being too proud got her into trouble: a lesson the myth teaches."],
+  ["How is a myth different from a fact report?","A myth is an old made-up story; a report gives true facts.",["A myth is always about cars.","A report always has dragons.","They are exactly the same."],"Myths are imaginative stories. Reports give facts."],
+  ["Which of these could be the start of a legend?","Long ago, a brave hero set out to save his kingdom.",["Spiders have eight legs.","Mix the flour and the eggs.","Dear Grandma, how are you?"],"Legends tell of heroes and brave adventures long ago."]
+ ],
+ 'Reading':[
+  ["Read: 'Usman looked at his empty plate and then at the kitchen. His tummy rumbled.' What does Usman want?","more food",["to sleep","to play outside","to wash the plate"],"An empty plate and a rumbling tummy show he is still hungry."],
+  ["Read: 'The leaves turned orange and red and began to fall from the trees.' What season is it?","autumn",["summer","winter","spring"],"Leaves turning orange and falling happens in autumn."],
+  ["Read: 'Hira tiptoed past her sleeping baby brother.' Why did she tiptoe?","so she would not wake him",["because her feet hurt","to dance","because she was late"],"Tiptoeing keeps things quiet so the baby stays asleep."],
+  ["Read: 'The sky turned black and the wind howled. Everyone ran inside.' What is happening?","A storm is coming.",["It is a sunny picnic.","It is a birthday party.","It is snowing gently."],"Black sky, howling wind and running inside show a storm."],
+  ["Read: 'Ali practised the piano every day for a month. At the concert, he did not make one mistake.' Why did Ali play well?","He practised every day.",["He was lucky.","The piano was new.","The concert was short."],"The first sentence gives the reason: daily practice."],
+  ["Read: 'Fatima's face went red and she looked at the floor when the teacher read her poem aloud.' How did Fatima feel?","shy",["angry","bored","sleepy"],"A red face and looking down show she felt shy or embarrassed."]
+ ]
+};
 const E={
  'Alphabetical order':alpha,
  'Synonyms':bank('Synonyms',[
@@ -32,7 +111,7 @@ const E={
   ["Which pair of words are synonyms?","shut and close",["fast and slow","day and night","old and new"],"Shut and close mean the same; the others are opposites."],
   ["Choose a synonym for the word in capitals: 'The giant was HUGE.'","enormous",["tiny","short","weak"],"Huge and enormous both mean very big."],
   ["Choose a synonym for the word in capitals: 'The rabbit was QUICK.'","fast",["slow","sleepy","quiet"],"Quick and fast mean the same."]
- ]),
+ ],H['Synonyms']),
  'Irregular verbs':bank('Irregular verbs',[
   ["What is the past tense of 'go'?","went",["goed","gone","goes"],"Go is irregular: go → went."],
   ["What is the past tense of 'eat'?","ate",["eated","eaten","eats"],"Eat is irregular: eat → ate."],
@@ -51,7 +130,7 @@ const E={
   ["Choose the right word: 'Yesterday I ___ to the park.'","went",["go","goed","going"],"Yesterday = past, so go becomes went."],
   ["Choose the right word: 'Last night we ___ a film.'","saw",["see","seed","seeing"],"Last night = past, so see becomes saw."],
   ["Which verb is irregular?","run",["jump","play","walk"],"Run → ran. Jump, play and walk just add -ed."]
- ]),
+ ],H['Irregular verbs']),
  'Plural nouns':bank('Plural nouns',[
   ["What is the plural of 'box'?","boxes",["boxs","boxies","box"],"Words ending in x add -es: box → boxes."],
   ["What is the plural of 'baby'?","babies",["babys","babyes","babies'"],"Consonant + y: change y to i and add -es: babies."],
@@ -69,7 +148,7 @@ const E={
   ["What is the plural of 'toy'?","toys",["toies","toyes","toy"],"Vowel + y: just add s: toys."],
   ["What is the plural of 'watch'?","watches",["watchs","watchies","watch"],"Words ending in ch add -es: watches."],
   ["What is the plural of 'goose'?","geese",["gooses","geeses","goose"],"Goose is special: goose → geese."]
- ]),
+ ],H['Plural nouns']),
  'Singular and plural':bank('Singular and plural',[
   ["Is 'cats' singular or plural?","plural",["singular","neither","both"],"Cats means more than one cat: plural."],
   ["Is 'pencil' singular or plural?","singular",["plural","neither","both"],"Pencil means just one: singular."],
@@ -84,7 +163,7 @@ const E={
   ["Which word is singular?","tooth",["teeth","feet","mice"],"Tooth means one. Teeth, feet and mice are plural."],
   ["Which sentence is correct?","The boys are playing.",["The boys is playing.","The boy are playing.","The boys am playing."],"Plural 'boys' goes with 'are'."],
   ["Change to plural: 'one fox'","two foxes",["two foxs","two foxies","two fox"],"Words ending in x add -es."]
- ]),
+ ],H['Singular and plural']),
  'Poems':bank('Poems',[
   ["What is a poem from a different culture?","a poem from another country or people, with their own ideas and words",["a poem with no words","a story with chapters","a list of instructions"],"These poems show how people in other places live, celebrate and think."],
   ["What is a verse (stanza) in a poem?","a group of lines together",["one single word","the title","the poet's name"],"Poems are split into verses, groups of lines, like paragraphs in a story."],
@@ -99,7 +178,7 @@ const E={
   ["In 'The Quarrel', what happens between the two children?","They argue and then make up.",["They win a prize.","They go on holiday.","They never speak again."],"The poem is about a quarrel (an argument) and making friends again."],
   ["What is a quarrel?","an argument",["a party","a holiday","a song"],"To quarrel means to argue."],
   ["What is the message of 'The Quarrel'?","Saying sorry and making up is better than staying angry.",["Always win every argument.","Never talk to your family.","Shouting is the best way."],"The children feel better once one says sorry and they are friends again."]
- ]),
+ ],H['Poems']),
  'Myths and legends':bank('Myths and legends',[
   ["What is a myth?","an old story that often explains how something began, with gods or magic",["a true news report","a recipe","a list of facts"],"Myths are very old stories, often explaining something in nature, with gods and magic."],
   ["What is a legend?","an old story about a hero, which may be partly true",["a shopping list","a poem about the weather","a joke"],"Legends tell of heroes and brave deeds; some may be based on real people."],
@@ -112,7 +191,7 @@ const E={
   ["'The First Spider' explains how spiders came to be. What kind of story is that?","a myth",["a news report","an instruction text","a diary"],"A story explaining how something began, often with gods or magic, is a myth."],
   ["In the Greek myth of the first spider, what was Arachne very good at?","weaving",["running","singing","cooking"],"Arachne was a wonderful weaver, which is why spiders weave webs."],
   ["What lesson do many myths teach?","not to be too proud or boastful",["always eat sweets","never go to school","be lazy"],"In many myths, being too proud gets a character into trouble."]
- ]),
+ ],H['Myths and legends']),
  'Reading':bank('Reading',[
   ["Read: 'Sara put on her coat and took her umbrella. Dark clouds filled the sky.' What was the weather probably like?","rainy",["sunny and hot","snowy","windless and clear"],"Dark clouds and an umbrella tell us rain was coming."],
   ["Read: 'Ali yawned and rubbed his eyes. The clock said ten o'clock at night.' How did Ali feel?","sleepy",["excited","hungry","angry"],"Yawning, rubbing his eyes and a late time show he was sleepy."],
@@ -124,7 +203,7 @@ const E={
   ["Read: 'Zain dropped his ice cream and started to cry.' Why did Zain cry?","He dropped his ice cream.",["He won a race.","He was laughing.","He was sleepy."],"The first part of the sentence tells us why: he dropped his ice cream."],
   ["What does 'unseen comprehension' mean?","reading a new passage and answering questions about it",["copying from the book","writing a poem","learning spellings"],"Unseen means you have not read it before. Read slowly and look for clues in the text."],
   ["When answering a reading question, what should you do first?","read the passage carefully",["guess quickly","skip to the last line","copy the title"],"Read the whole passage, then find the answer in the text."]
- ])
+ ],H['Reading'])
 };
 const T={
  'Alphabetical order':'Look at the first letter of each word. If two words start with the same letter, look at the second letter.',
