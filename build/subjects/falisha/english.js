@@ -183,7 +183,15 @@ const E={
   ["Which of these is a feature of a fable?","It is short and ends with a lesson.",["It has a contents page and an index.","It has diagrams and labels.","It gives instructions in steps."],"Fables are short and have a moral."],
   ["Where do fables often come from?","They were told aloud for many years before being written down.",["They are written by scientists.","They come from newspapers.","They are copied from dictionaries."],"Fables are traditional stories, passed on by telling them."],
   ["What does a character in a fable usually show?","one main quality, like pride, greed or kindness",["many hidden secrets","a real address","a scientific fact"],"Fable characters usually stand for one quality so the lesson is clear."],
-  ["'Slow and steady wins the race' is the moral of which kind of story?","a fable",["a report","a recipe","a biography"],"It is the moral of the fable of the tortoise and the hare."]
+  ["'Slow and steady wins the race' is the moral of which kind of story?","a fable",["a report","a recipe","a biography"],"It is the moral of the fable of the tortoise and the hare."],
+  ["In 'The Elephant Who Lost His Patience', who teases the elephant?","an ant",["a tiger","a monkey","a giraffe"],"A small ant keeps mocking the big, patient elephant."],
+  ["What does the ant make fun of?","the elephant's size, long nose, big ears and slowness",["the elephant's singing","the elephant's house","the elephant's food"],"The ant mocks how big, slow and big-eared the elephant is."],
+  ["Where does the ant climb to keep whispering insults?","into the elephant's ear",["onto a tree","under a rock","into the river"],"The ant climbs into the elephant's ear and won't stop whispering."],
+  ["How do the other animals treat the ant after he teases them too?","They stop being friends with him.",["They give him a prize.","They make him king.","They tease the elephant too."],"The tiger, giraffe, monkey and bird get tired of him and cut him off."],
+  ["What does the elephant do when he finally loses his patience?","He walks deep into the river.",["He stamps on the ant.","He runs away.","He cries."],"He says he can swim and marches into the deep water."],
+  ["What happens to the ant at the end?","The river washes him out of the ear and away.",["He becomes the elephant's best friend.","He wins a race.","He learns to fly."],"The ant cannot swim, and the current carries him away."],
+  ["What is the moral of 'The Elephant Who Lost His Patience'?","Never tease others.",["Always swim every day.","Big animals are always angry.","Ants are the bravest animals."],"The story warns that teasing others can come back to hurt you."],
+  ["Which word best describes the elephant at the start of the story?","patient",["rude","boastful","lazy"],"He is calm and kind, and puts up with the teasing for a long time."]
  ]),
  'Information and explanation texts':bank('Information and explanation texts',[
   ["What is the main purpose of an information text?","to give facts about a topic",["to tell a made-up story","to persuade you to buy something","to make you laugh"],"Information texts tell us facts."],
@@ -243,7 +251,7 @@ const T={
  'Figures of speech':'Simile: like/as. Metaphor: says it IS something. Personification: a thing acts like a person. Onomatopoeia: sound words. Imagery: pictures with the senses.',
  'Active and passive voice':'Active: doer first (Ali kicked the ball). Passive: object first + was/were + verb + by (The ball was kicked by Ali). Only verbs with an object can be passive.',
  'Fact and opinion':'A fact can be checked or proved. An opinion is what someone thinks or feels; look for words like best, worst, beautiful, boring.',
- 'Fables':'A fable is a short story, often with animals acting like people, that ends with a lesson called the moral.',
+ 'Fables':'A fable is a short story, often with animals acting like people, that ends with a moral. The Elephant Who Lost His Patience: the ant teases, the elephant walks into the river, the ant is washed away. Moral: never tease others.',
  'Information and explanation texts':'Information texts give facts, with headings, captions, diagrams and a glossary. Explanation texts explain how or why, using words like because and so.',
  'Vocabulary':'Read the whole sentence and try each word in the gap. The right word makes sense with the other words around it.',
  'Bridge to Terabithia':'Chapter 3: Leslie beats Jess in the race. Chapter 4: they become friends and create Terabithia, swinging over the creek on a rope.'
