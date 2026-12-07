@@ -190,7 +190,13 @@ const E={
   ["What kind of character is Theseus?","a brave hero",["a lazy king","a scary monster","a funny clown"],"Theseus is the hero who faces the Minotaur."],
   ["'The First Spider' explains how spiders came to be. What kind of story is that?","a myth",["a news report","an instruction text","a diary"],"A story explaining how something began, often with gods or magic, is a myth."],
   ["In the Greek myth of the first spider, what was Arachne very good at?","weaving",["running","singing","cooking"],"Arachne was a wonderful weaver, which is why spiders weave webs."],
-  ["What lesson do many myths teach?","not to be too proud or boastful",["always eat sweets","never go to school","be lazy"],"In many myths, being too proud gets a character into trouble."]
+  ["What lesson do many myths teach?","not to be too proud or boastful",["always eat sweets","never go to school","be lazy"],"In many myths, being too proud gets a character into trouble."],
+  ["In the Greek myth of King Midas, why did the god Apollo give Midas donkey's ears?","Midas said another player's music was better than Apollo's.",["Midas was kind to animals.","Midas was too short.","Midas lost his crown."],"Midas chose Pan's piping over Apollo's music, so Apollo gave him donkey's ears."],
+  ["How did King Midas hide his donkey's ears?","He covered them with a hat or turban.",["He cut them off.","He painted them gold.","He never went outside."],"He covered his ears so no one would see them."],
+  ["Who found out King Midas's secret?","the man who cut his hair",["his horse","the god Pan","a little girl"],"Only the person who cut his hair saw the ears."],
+  ["What did the man do with the secret?","He whispered it into a hole in the ground.",["He wrote it in a book.","He told the whole town loudly.","He forgot it."],"He could not keep it in, so he whispered it into a hole and covered it up."],
+  ["What grew where the secret was whispered, and what did they do?","Reeds grew and whispered the secret in the wind.",["Flowers grew and sang songs.","A tree grew and fell down.","Grass grew and stayed silent."],"The reeds whispered 'Midas has donkey's ears' whenever the wind blew."],
+  ["What lesson does the story of the donkey's ears teach?","Secrets are hard to keep, and it is wise to be humble.",["Always wear a hat.","Donkeys are clever.","Music is boring."],"Midas was punished for his foolish judgement, and the secret came out anyway."]
  ],H['Myths and legends']),
  'Reading':bank('Reading',[
   ["Read: 'Sara put on her coat and took her umbrella. Dark clouds filled the sky.' What was the weather probably like?","rainy",["sunny and hot","snowy","windless and clear"],"Dark clouds and an umbrella tell us rain was coming."],
