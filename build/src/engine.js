@@ -163,7 +163,11 @@ const G3={
 };
 
 // Question bank helper for fixed questions: [question, answer, [wrong answers], explanation]
-function bank(topic,items){let pool=[];return()=>{if(!pool.length)pool=shuffle(items);const [q,a,w,why]=pool.pop();return mk(topic,q,a,shuffle(w),why)}}
+// Fixed questions. Easy uses the basic set, Medium mixes in the harder set, Hard is mostly the harder set.
+// Word answers in spelling topics (past tenses, plurals, short forms) can be typed instead of picked.
+const TEXT_TYPED=['Apostrophes','Regular and irregular verbs','Irregular verbs','Plural nouns'];
+function bank(topic,items,hard){hard=hard||[];let pool=[],lv=-1;return()=>{if(!pool.length||lv!==LV){lv=LV;pool=shuffle(!hard.length||LV===0?items:LV===1?items.concat(hard):hard.concat(hard,items))}
+  const [q,a,w,why]=pool.pop();const o=mk(topic,q,a,shuffle(w),why);o.textType=TEXT_TYPED.includes(topic)&&!/^(Which|Choose)/.test(q)&&!/usually/.test(q)&&/^[A-Za-z' ]{1,24}$/.test(a);return o}}
 
 // "Remember" tips shown with the worked steps after a wrong answer.
 const TIPS5={

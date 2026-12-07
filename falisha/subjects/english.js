@@ -1,6 +1,94 @@
 // Falisha, Grade 5 English: midterm syllabus (Grammar Booklet, Cambridge Primary English 5 Units 1 and 4,
 // Bridge to Terabithia chapters 3 and 4 with the word list). Each item: [question, answer, [wrong answers], explanation].
 (()=>{
+const H={
+ 'Apostrophes':[
+  ["What is the short form of 'would not'?","wouldn't",["would'nt","wouldnt","woudn't"],"The apostrophe replaces the o in not: would not → wouldn't."],
+  ["What is the short form of 'shall not'?","shan't",["shalln't","sha'nt","shant"],"'Shall not' is special: it becomes shan't."],
+  ["What is the short form of 'they have'?","they've",["theyve","they'ave","their've"],"The apostrophe replaces 'ha': they have → they've."],
+  ["What is the short form of 'it has'?","it's",["its","it'as","its'"],"It has → it's (the same short form as 'it is')."],
+  ["What is the short form of 'we would'?","we'd",["wed","we'ld","w'ed"],"We would → we'd."],
+  ["What is the short form of 'who is'?","who's",["whose","whos","who'is"],"Who is → who's. 'Whose' means belonging to whom."],
+  ["Choose the correct word: 'The bird fed ___ chicks.'","its",["it's","its'","it is"],"Belonging to the bird: its (no apostrophe)."],
+  ["Choose the correct word: '___ going to rain later.'","It's",["Its","Its'","It"],"It is going to rain → It's."],
+  ["Choose the correct word: '___ coming to the party tonight.' (they are)","They're",["Their","There","Theyre"],"They are → they're."],
+  ["Which sentence has the apostrophe in the right place?","We couldn't find the key.",["We could'nt find the key.","We couldnt' find the key.","We co'uldnt find the key."],"The apostrophe goes where the o of not is missing: couldn't."]
+ ],
+ 'Regular and irregular verbs':[
+  ["What is the past tense of 'freeze'?","froze",["freezed","frozen","froozed"],"Freeze is irregular: freeze → froze."],
+  ["What is the past tense of 'choose'?","chose",["choosed","chosen","choosen"],"Choose is irregular: choose → chose."],
+  ["What is the past tense of 'begin'?","began",["beginned","begun","begined"],"Begin is irregular: begin → began."],
+  ["What is the past tense of 'hide'?","hid",["hided","hidden","hode"],"Hide is irregular: hide → hid."],
+  ["What is the past tense of 'shake'?","shook",["shaked","shaken","shooked"],"Shake is irregular: shake → shook."],
+  ["What is the past tense of 'forgive'?","forgave",["forgived","forgiven","forgove"],"Forgive is irregular: forgive → forgave."],
+  ["What is the past tense of 'lead'?","led",["leaded","lead","lode"],"Lead is irregular: lead → led."],
+  ["What is the past tense of 'mean'?","meant",["meaned","ment","meanted"],"Mean is irregular: mean → meant."],
+  ["What is the past tense of 'hurry'?","hurried",["hurryed","hurred","hurrid"],"Consonant + y: change y to i and add -ed: hurried."],
+  ["What is the past tense of 'plan'?","planned",["planed","plannd","plann"],"Short vowel + one consonant: double it and add -ed: planned."],
+  ["Which sentence uses the correct past tense?","Leslie swam across the creek.",["Leslie swimmed across the creek.","Leslie swum across the creek.","Leslie swimming across the creek."],"Swim → swam."],
+  ["Which list has only irregular verbs?","go, eat, catch",["walk, go, play","jump, eat, look","catch, open, help"],"Go → went, eat → ate, catch → caught. Walk, play, jump, look, open and help add -ed."]
+ ],
+ 'Present and past tense':[
+  ["Change to past tense: 'The children are building a fort.'","The children were building a fort.",["The children was building a fort.","The children are built a fort.","The children builded a fort."],"Are → were; keep 'building'."],
+  ["Change to past tense: 'Jess is drawing an animal.'","Jess was drawing an animal.",["Jess were drawing an animal.","Jess drawed an animal.","Jess is drew an animal."],"Is → was; keep 'drawing'."],
+  ["Change to present tense: 'Leslie wrote a story about the sea.'","Leslie writes a story about the sea.",["Leslie writed a story about the sea.","Leslie written a story about the sea.","Leslie wrote a story about the sea."],"Wrote → writes (present tense, she form)."],
+  ["'When the bell rang, we run outside.' Which word is in the wrong tense?","run",["rang","bell","outside"],"The sentence is in the past, so 'run' should be 'ran'."],
+  ["Choose the correct verb: 'Last summer Jess ___ every morning.'","practised",["practises","practise","practising"],"'Last summer' is past: practised."],
+  ["Choose the correct verb: 'Every day the sun ___ in the east.'","rises",["rose","risen","rised"],"'Every day' is present: rises."],
+  ["Which sentence mixes tenses wrongly?","Yesterday I go to the market and bought apples.",["Yesterday I went to the market and bought apples.","Today I go to the market and buy apples.","I went to the market and bought apples."],"'Yesterday' needs 'went', not 'go'."],
+  ["Change to past tense: 'She doesn't like rain.'","She didn't like rain.",["She don't like rain.","She doesn't liked rain.","She did not likes rain."],"Doesn't → didn't, and 'like' stays the same."]
+ ],
+ 'Figures of speech':[
+  ["'Her voice was music to his ears.' What is this?","metaphor",["simile","onomatopoeia","personification"],"It says her voice WAS music (no like/as): metaphor."],
+  ["'The leaves danced in the wind.' What is this?","personification",["simile","metaphor","onomatopoeia"],"Leaves cannot really dance like people: personification."],
+  ["Which sentence has NO figure of speech?","The cat sat on the mat.",["The cat was as quiet as a shadow.","The cat was a ninja.","Purr went the cat."],"It just tells what happened. The others use a simile, a metaphor and onomatopoeia."],
+  ["'The sour, sharp taste of lemon made her face scrunch.' Which sense does this imagery use most?","taste",["hearing","sight","touch"],"Sour and sharp describe taste."],
+  ["'He was as brave as a lion, and his heart was a drum.' What does this sentence have?","a simile and a metaphor",["two similes","personification only","onomatopoeia only"],"'As brave as a lion' is a simile; 'his heart was a drum' is a metaphor."],
+  ["'Time flies when you are having fun.' What is this?","personification",["simile","onomatopoeia","fact"],"Time cannot really fly: it is given a living action."],
+  ["Which is a metaphor?","The snow was a white blanket.",["The snow was like a blanket.","The snow fell softly.","Crunch went the snow."],"It says the snow WAS a blanket: metaphor."],
+  ["Which is a simile?","The stars shone like diamonds.",["The stars were diamonds.","The stars winked at us.","Twinkle, twinkle."],"It uses 'like': simile."],
+  ["Which word is onomatopoeia?","sizzle",["quiet","bright","slowly"],"Sizzle sounds like the noise it describes."]
+ ],
+ 'Active and passive voice':[
+  ["Change to passive: 'The dog is chasing the cat.'","The cat is being chased by the dog.",["The cat was chased by the dog.","The dog is being chased by the cat.","The cat is chasing the dog."],"Present continuous passive: is being + chased."],
+  ["Change to passive: 'The storm will destroy the bridge.'","The bridge will be destroyed by the storm.",["The bridge was destroyed by the storm.","The storm will be destroyed by the bridge.","The bridge will destroy the storm."],"Future passive: will be + destroyed."],
+  ["Change to active: 'The letters were written by Leslie.'","Leslie wrote the letters.",["The letters wrote Leslie.","Leslie was written the letters.","Leslie writes the letters by."],"Doer first: Leslie wrote the letters."],
+  ["Change to passive: 'Someone stole my bike.'","My bike was stolen.",["My bike stole someone.","Someone was stolen by my bike.","My bike is stealing."],"When we do not know the doer, the passive can leave 'by …' out."],
+  ["'The race was won easily.' Active or passive?","passive voice",["active voice","neither","both"],"Was won: the passive, even without 'by …'."],
+  ["Which verb is intransitive (it has no object)?","The children laughed.",["The children kicked the ball.","The children ate lunch.","The children painted the fence."],"'Laughed' has no object, so it cannot be made passive."],
+  ["Change to passive: 'Mrs Myers marks our tests.'","Our tests are marked by Mrs Myers.",["Our tests were marked by Mrs Myers.","Mrs Myers is marked by our tests.","Our tests mark Mrs Myers."],"Present simple passive: are + marked."],
+  ["Change to active: 'The cake will be baked by Mum.'","Mum will bake the cake.",["The cake will bake Mum.","Mum baked the cake.","Mum will be baked by the cake."],"Future active: will bake."]
+ ],
+ 'Fact and opinion':[
+  ["Which sentence has both a fact and an opinion?","Lahore is in Punjab, and it is the most exciting city.",["Lahore is in Punjab.","Lahore is the most exciting city.","Lahore has many roads."],"'Lahore is in Punjab' is a fact; 'most exciting' is an opinion."],
+  ["'The book has 128 pages, and it is far too short.' Which part is the opinion?","it is far too short",["The book has 128 pages","the book","128"],"How long a book feels is what someone thinks: opinion."],
+  ["'Scientists say the Earth is about 4.5 billion years old.' Fact or opinion?","fact",["opinion","both","neither"],"It is based on evidence that can be checked: fact."],
+  ["Which sentence is an opinion?","Everyone should read before bed.",["Some people read before bed.","Reading uses our eyes.","Libraries lend books."],"'Should' tells us what the writer thinks: opinion."],
+  ["Which word turns a fact into an opinion? 'The river is ___.'","beautiful",["long","wet","flowing"],"Beautiful is a judgement; long, wet and flowing can be checked."],
+  ["'Leslie Burke was the fastest runner in the race.' Fact or opinion?","fact",["opinion","both","neither"],"She won the race, which can be checked: fact."]
+ ],
+ 'Vocabulary':[
+  ["Choose the best word: 'After losing, Gary ___ in the corner and refused to talk.'","sulked",["smirked","swooshed","glanced"],"Quiet and grumpy because he was upset: sulked."],
+  ["Choose the best word: 'Our plan failed, so we had to ___ it.'","reassess",["postpone","retreat","glance"],"Think about it again: reassess."],
+  ["Choose the best word: 'The soldiers made the castle their ___.'","stronghold",["retreat","glance","mumble"],"A strong, safe, protected place: stronghold."],
+  ["Choose the best word: 'When the enemy came closer, the army had to ___.'","retreat",["reassess","smirk","postpone"],"Move back: retreat."],
+  ["Which word is the opposite of 'postponed'?","brought forward",["delayed","put off","cancelled"],"Postponed means moved later; brought forward means moved earlier."],
+  ["Which word means almost the same as 'glanced'?","peeked",["stared","shouted","stomped"],"A quick look: peeked or glanced."],
+  ["Which word means almost the same as 'affluent'?","wealthy",["poor","lazy","clever"],"Affluent and wealthy both mean rich."],
+  ["'The skateboard ___ past us down the hill.' Which word fits best?","swooshed",["sulked","mumbled","reassessed"],"Fast with a rushing sound: swooshed."],
+  ["Which sentence uses 'mumbling' correctly?","He was mumbling so quietly that nobody understood him.",["He was mumbling so loudly that the whole school heard.","She mumbling the ball across the field.","The mumbling castle stood on the hill."],"Mumbling means speaking quietly and unclearly."],
+  ["Which sentence uses 'smirked' correctly?","The bully smirked when Jess dropped his lunch.",["Jess smirked across the creek on the rope.","The rain smirked all night.","She smirked the door shut."],"Smirk: an unkind, pleased smile."]
+ ],
+ 'Bridge to Terabithia':[
+  ["Why did Jess practise running all summer?","He wanted to be the best at something and make his father proud.",["He wanted to join the army.","His teacher told him to.","He was training for a marathon."],"Jess wanted to be the fastest so that his family, especially his dad, would notice him."],
+  ["Why were the boys unhappy when Leslie asked to race?","They thought a girl should not race with the boys.",["She was too slow.","She did not have shoes.","The teacher said no."],"The boys did not want a girl in their race, and then she beat them."],
+  ["What does creating Terabithia show about Leslie?","She is imaginative and creative.",["She is lazy.","She is unkind.","She dislikes stories."],"Leslie invents a whole kingdom from her imagination."],
+  ["How does Jess change after meeting Leslie?","He becomes braver and more imaginative.",["He stops going to school.","He becomes a bully.","He stops drawing."],"Leslie helps Jess see the world in new ways and be braver."],
+  ["Why do Jess and Leslie keep Terabithia a secret?","So it belongs only to them, away from bullies and problems.",["Because it is dangerous to tell anyone.","Because they forgot to tell people.","Because their teacher told them to."],"A secret place makes it special and safe, just for the two of them."],
+  ["Which word best describes how Jess feels when Leslie wins the race?","embarrassed and disappointed",["proud and excited","bored and sleepy","scared and lost"],"He had trained hard and lost to the new girl in front of everyone."],
+  ["What does the rope swing over the creek stand for?","crossing from real life into their imaginary world",["going to school","running a race","a punishment"],"Swinging across takes them out of everyday life into Terabithia."]
+ ]
+};
 const E={
  'Apostrophes':bank('Apostrophes',[
   ["What is the short form of 'do not'?","don't",["dont","do'nt","don't'"],"The apostrophe goes where the letter o is left out: do not → don't."],
@@ -16,7 +104,7 @@ const E={
   ["What does 'shouldn't' stand for?","should not",["should have","shall not","should never"],"shouldn't = should not; the apostrophe replaces the o."],
   ["What does 'he'd' usually stand for?","he would",["he did","he does","he will"],"He'd is short for he would (or he had)."],
   ["Which word is written correctly?","let's",["lets'","le'ts","lets's"],"let's = let us; the apostrophe replaces the u."]
- ]),
+ ],H['Apostrophes']),
  'Regular and irregular verbs':bank('Regular and irregular verbs',[
   ["What is the past tense of 'go'?","went",["goed","gone","goes"],"'Go' is irregular: go → went."],
   ["What is the past tense of 'run'?","ran",["runned","run","runs"],"'Run' is irregular: run → ran."],
@@ -31,7 +119,7 @@ const E={
   ["Which verb is irregular?","teach",["help","clean","open"],"Teach → taught. The others add -ed."],
   ["What is the past tense of 'think'?","thought",["thinked","thank","thunk"],"'Think' is irregular: think → thought."],
   ["What is the past tense of 'bring'?","brought",["bringed","brang","brung"],"'Bring' is irregular: bring → brought."]
- ]),
+ ],H['Regular and irregular verbs']),
  'Present and past tense':bank('Present and past tense',[
   ["Which tense is this? 'Leslie runs faster than the boys.'","present tense",["past tense","future tense","no tense"],"'Runs' is happening now, so it is present tense."],
   ["Which tense is this? 'Jess painted a picture.'","past tense",["present tense","future tense","no tense"],"'Painted' already happened, so it is past tense."],
@@ -44,7 +132,7 @@ const E={
   ["Choose the correct verb: 'Every morning she ___ the bus.'","catches",["caught","catched","catch"],"'Every morning' means present tense, and with 'she' we add -es: catches."],
   ["Change to past tense: 'They are happy.'","They were happy.",["They was happy.","They is happy.","They be happy."],"Are → were (past tense of 'to be' with they)."],
   ["Change to past tense: 'He has a new bike.'","He had a new bike.",["He haved a new bike.","He has a new bike.","He having a new bike."],"Has → had."]
- ]),
+ ],H['Present and past tense']),
  'Figures of speech':bank('Figures of speech',[
   ["'Leslie ran as fast as a cheetah.' What is this?","simile",["metaphor","personification","onomatopoeia"],"It compares using 'as … as', so it is a simile."],
   ["'The classroom was a zoo.' What is this?","metaphor",["simile","onomatopoeia","imagery"],"It says the classroom IS a zoo (no 'like' or 'as'), so it is a metaphor."],
@@ -59,7 +147,7 @@ const E={
   ["Which sentence has personification?","The old door groaned when we opened it.",["The door was as old as a castle.","The door was a giant.","Bang! The door shut."],"A door cannot groan like a person: personification."],
   ["What is the difference between a simile and a metaphor?","A simile uses 'like' or 'as'; a metaphor says one thing is another.",["A simile is about sounds; a metaphor is about colours.","A metaphor uses 'like' or 'as'; a simile does not.","There is no difference."],"Simile: 'as brave as a lion'. Metaphor: 'he is a lion'."],
   ["'Sizzle, pop, hiss went the pan.' What figure of speech is this?","onomatopoeia",["personification","metaphor","simile"],"Sizzle, pop and hiss all sound like what they describe."]
- ]),
+ ],H['Figures of speech']),
  'Active and passive voice':bank('Active and passive voice',[
   ["'The cat chased the mouse.' Active or passive?","active voice",["passive voice","neither","both"],"The doer (the cat) comes first and does the action: active voice."],
   ["'The mouse was chased by the cat.' Active or passive?","passive voice",["active voice","neither","both"],"The thing the action happens to comes first, with 'was … by': passive voice."],
@@ -72,7 +160,7 @@ const E={
   ["Which sentence CANNOT be made passive?","The baby slept.",["The baby drank the milk.","The baby threw the toy.","The baby held the spoon."],"'Slept' has no object (intransitive), so it cannot be made passive."],
   ["In 'The window was broken by the storm', who did the action?","the storm",["the window","nobody","the house"],"In the passive, the doer comes after 'by': the storm."],
   ["Change to passive: 'The children built a fort.'","A fort was built by the children.",["The children were built by a fort.","A fort built the children.","The children was built a fort."],"Object (a fort) + was built + by + the children."]
- ]),
+ ],H['Active and passive voice']),
  'Fact and opinion':bank('Fact and opinion',[
   ["'Water boils at 100 °C.' Fact or opinion?","fact",["opinion","both","neither"],"It can be checked and proved, so it is a fact."],
   ["'Pizza is the best food in the world.' Fact or opinion?","opinion",["fact","both","neither"],"'Best' is what someone thinks or feels. Not everyone agrees: opinion."],
@@ -85,7 +173,7 @@ const E={
   ["'Bridge to Terabithia is a wonderful book.' Fact or opinion?","opinion",["fact","both","neither"],"'Wonderful' is what the speaker thinks: opinion."],
   ["'Bridge to Terabithia was written by Katherine Paterson.' Fact or opinion?","fact",["opinion","both","neither"],"It can be checked: fact."],
   ["How can you tell a fact?","It can be checked or proved true.",["Most people like it.","It uses the word 'I'.","It is a long sentence."],"Facts can be proved. Opinions are what someone thinks or feels."]
- ]),
+ ],H['Fact and opinion']),
  'Fables':bank('Fables',[
   ["What is a fable?","A short story that teaches a lesson, often with animals as characters.",["A true story about a famous person.","A poem that rhymes.","A report with facts and headings."],"Fables are short stories with a moral, and the characters are often animals."],
   ["What do we call the lesson at the end of a fable?","the moral",["the title","the setting","the glossary"],"The moral is the lesson the story teaches."],
@@ -130,7 +218,7 @@ const E={
   ["Choose the best word: 'She ___ in her room after losing the game.'","sulked",["swooshed","smirked","reassessed"],"Grumpy and quiet after being upset: sulked."],
   ["Choose the best word: 'The bully ___ when the teacher was not looking.'","smirked",["postponed","retreated","glanced"],"An unkind, smug smile: smirked."],
   ["Which word means the opposite of 'affluent'?","poor",["rich","wealthy","comfortable"],"Affluent means rich, so the opposite is poor."]
- ]),
+ ],H['Vocabulary']),
  'Bridge to Terabithia':bank('Bridge to Terabithia',[
   ["Who wrote Bridge to Terabithia?","Katherine Paterson",["Roald Dahl","J. K. Rowling","C. S. Lewis"],"The novel was written by Katherine Paterson."],
   ["In chapter 3, what does Jess want to be at school?","the fastest runner in the fifth grade",["the class monitor","the best singer","the tallest boy"],"Jess has practised all summer to be the fastest kid in the fifth grade."],
@@ -146,7 +234,7 @@ const E={
   ["Which is a main theme of chapters 3 and 4?","friendship and imagination",["sports rules","cooking","space travel"],"Jess and Leslie become friends and build an imaginary world together."],
   ["What does Terabithia give Jess and Leslie?","a safe place where they can be brave and use their imagination",["money","new school uniforms","a car"],"It is their safe, private world away from troubles."],
   ["What changes between Jess and Leslie in chapter 4?","They become close friends.",["They become enemies.","They move away.","They stop talking."],"After the race, they grow into close friends."]
- ])
+ ],H['Bridge to Terabithia'])
 };
 const T={
  'Apostrophes':'In a contraction the apostrophe goes exactly where letters are left out: do not → don’t. It’s = it is; its = belonging to it.',

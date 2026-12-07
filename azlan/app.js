@@ -83,13 +83,14 @@ const regen=t=>{const c=cur();LV=S.levelUsed??level(S.sub);let q,n=0;do{q=c.topi
 const score=()=>S.ans.filter((a,i)=>a===S.qs[i].a).length;
 // Typed answers: number answers (with Rs or a unit) can be typed instead of picked.
 const numVal=x=>{const t=String(x??'').replace(/−/g,'-').replace(/^\s*Rs\.?\s*/i,'').replace(/\s*(°C|°|cm²|cm|minutes?|mL|kg|km|m|g|L)\s*$/,'').replace(/,/g,'').trim();return /^-?\d+(\.\d+)?$/.test(t)?Number(t):NaN};
-const canType=q=>q.topic!=='Measuring angles'&&!/[\/:×]/.test(q.a)&&!/^[−-]/.test(q.a)&&!Number.isNaN(numVal(q.a));
-const typedVal=(q,v)=>{v=String(v||'').trim();return !v?undefined:numVal(v)===numVal(q.a)?q.a:v};
+const normW=x=>String(x??'').toLowerCase().replace(/[‘’`]/g,"'").replace(/\s+/g,' ').trim();
+const canType=q=>q.textType||(q.topic!=='Measuring angles'&&!/[\/:×]/.test(q.a)&&!/^[−-]/.test(q.a)&&!Number.isNaN(numVal(q.a)));
+const typedVal=(q,v)=>{v=String(v||'').trim();return !v?undefined:q.textType?(normW(v)===normW(q.a)?q.a:v):numVal(v)===numVal(q.a)?q.a:v};
 function showQ(){const q=S.qs[S.i];$('#qwho').textContent=cur().name+(S.mode==='replay'?' · fixing mistakes':S.exam?' · exam':'');$('#qn').textContent=`Question ${S.i+1} of ${S.qs.length}`;$('#sc').textContent=S.exam?'':`Score ${score()}`;$('#bar').style.width=(S.i/S.qs.length*100)+'%';
   $('#qt').textContent=q.topic;$('#qq').textContent=q.q;const fg=$('#qfig');fg.hidden=!q.svg;fg.innerHTML=q.svg||'';const o=$('#opts');o.innerHTML='';
   const tf=$('#typed'),tin=$('#tin');tf.hidden=!q.typed;o.hidden=!!q.typed;
-  if(q.typed){const pre=/^Rs/.test(q.a)?'Rs':'',m=String(q.a).match(/(°C|°|cm²|cm|minutes?|mL|kg|km|m|g|L)\s*$/);$('#tpre').textContent=pre;$('#tunit').textContent=m?m[1]:'';
-    tin.value=S.ans[S.i]&&S.exam?S.ans[S.i]:'';tin.className='';tin.disabled=false;$('#tcheck').hidden=S.exam;setTimeout(()=>tin.focus(),50)}
+  if(q.typed){const pre=!q.textType&&/^Rs/.test(q.a)?'Rs':'',m=q.textType?null:String(q.a).match(/(°C|°|cm²|cm|minutes?|mL|kg|km|m|g|L)\s*$/);$('#tpre').textContent=pre;$('#tunit').textContent=m?m[1]:'';
+    tin.inputMode=q.textType?'text':'decimal';tin.setAttribute('autocapitalize','off');tin.setAttribute('spellcheck','false');tin.value=S.ans[S.i]&&S.exam?S.ans[S.i]:'';tin.className='';tin.disabled=false;$('#tcheck').hidden=S.exam;setTimeout(()=>tin.focus(),50)}
   else q.opts.forEach((t,j)=>{const b=document.createElement('button');b.className='opt'+(S.exam&&S.ans[S.i]===t?' chosen':'');b.innerHTML=`<span class="key">${j+1}</span><span></span>`;b.lastChild.textContent=t;b.onclick=()=>answer(j);o.appendChild(b)});
   S.qStart=Date.now();$('#fb').hidden=true;const n=$('#next');n.hidden=!S.exam;n.textContent=S.i===S.qs.length-1?'Finish exam':'Next question';S.locked=false}
 $('#typed').addEventListener('submit',e=>{e.preventDefault();if(S.exam){$('#next').click();return}const v=$('#tin').value.trim();if(!v)return;submit(typedVal(S.qs[S.i],v))});
