@@ -1,7 +1,8 @@
 // Exam Practice receiver: saves tests and messages, emails messages, rewards and a daily summary,
 // and gives the kids' apps their settings (targets, rewards, exam dates) and this week's sibling board.
-const SHEET_ID = '1WaNk-cNnYXZuuDe2P8MoYeHRqe9Tqmxt2JtFdtCXp8Q';     // Exam Practice Scores
-const SETTINGS_ID = '17oIZVzKN2dEqsPak6kUkHx8eWXpfacdgPO_c_SAoDxg';  // Exam Practice Settings
+const SHEET_ID = '1aKTpf3VYtSarYqlhTZn_QISrC3yoyQpmpcdyyWDDu9I';     // Exam Practice Scores (hilms37)
+const SETTINGS_ID = '1-KBS_yGvSoeJmGgk-1JxHWEDgaO1VcaIDITB5W5wVJM';  // Exam Practice Settings (hilms37)
+const NOTIFY_EMAIL = 'hilms37@gmail.com';
 const TZ = 'Asia/Karachi';
 const KIDS = ['Falisha', 'Azlan'];
 
@@ -86,7 +87,7 @@ function dailySummary() {
   mail('Exam practice summary ' + today, body);
 }
 
-function mail(subject, body) { MailApp.sendEmail(Session.getEffectiveUser().getEmail(), subject, body); }
+function mail(subject, body) { MailApp.sendEmail(NOTIFY_EMAIL, subject, body); }
 
 function ensureTrigger() {
   try {
@@ -94,4 +95,13 @@ function ensureTrigger() {
       ScriptApp.newTrigger('dailySummary').timeBased().atHour(20).everyDays(1).inTimezone(TZ).create();
     }
   } catch (err) {}
+}
+
+// Run once from the editor: grants permissions, checks both sheets, creates the 8 pm trigger and sends a test email.
+function setupAndTest() {
+  const scores = SpreadsheetApp.openById(SHEET_ID).getName();
+  const settings = SpreadsheetApp.openById(SETTINGS_ID).getName();
+  ensureTrigger();
+  mail('Exam Practice setup test', 'The script is working.\nScores sheet: ' + scores + '\nSettings sheet: ' + settings);
+  Logger.log('OK: ' + scores + ' / ' + settings);
 }
