@@ -25,7 +25,7 @@ function paintRbx(){const m=rbxToday();$('#rbxtext').textContent=`${m} of ${RBX_
   $('#rbxnote').textContent=m>=RBX_CAP?`All ${RBX_CAP} minutes earned today. Show Dad!`:onlyNow()?`Only ${onlyNow().name} exams earn Roblox time until the ${onlyNow().name} exam is over. `+RBX_RULE:RBX_RULE}
 function paintExtras(){paintRbx();const me=myStars();$('#mstreak').textContent=me.streak;$('#mweek').textContent=me.week;$('#mtotal').textContent=me.total;
   // exam countdown with what to revise
-  const ex=(remote().settings||[]).filter(x=>x.child===KID.name&&x.examDate).map(x=>({x,d:daysTo(x.examDate)})).filter(o=>o.d!==null&&o.d>=0).sort((a,b)=>a.d-b.d);
+  const exSet=(remote().settings||[]).filter(x=>x.child===KID.name&&x.examDate),ex=exSet.concat((RULES.exams||[]).filter(r=>(r.child==='*'||r.child===KID.name)&&!exSet.some(x=>String(x.subject).toLowerCase()===r.subject.toLowerCase())).map(r=>({...r,child:KID.name}))).map(x=>({x,d:daysTo(x.examDate)})).filter(o=>o.d!==null&&o.d>=0).sort((a,b)=>a.d-b.d);
   const bn=$('#banner');bn.innerHTML='';bn.hidden=!ex.length;ex.forEach(({x,d})=>{const sub=SUBJECTS.find(s=>s.name.toLowerCase()===String(x.subject).toLowerCase());
     const st=sub?stats(sub.id):null,weak=st&&st.by?Object.entries(st.by).filter(([,v])=>v[1]).sort((a,b)=>a[1][0]/a[1][1]-b[1][0]/b[1][1]).slice(0,2).map(([t])=>t):[];
     const div=document.createElement('div');div.innerHTML='<b></b><span></span>';div.firstChild.textContent=d===0?`${x.subject} exam today. Good luck!`:d===1?`${x.subject} exam tomorrow`:`${x.subject} exam in ${d} days`;
