@@ -30,7 +30,7 @@ build/
   src/                          Shared app source (engine, UI, styles, HTML template, rules, score link)
   subjects/<kid>/<subject>.js   Question generators per child and subject
   score-sheet-apps-script.gs    Google Apps Script backend (copy kept for reference)
-  make_icons.js                 Fallback drawn icons (do not run; it overwrites the photo icons)
+  make_icons.js                 Draws the app icons (run from build/ with Node and Playwright)
 falisha/, azlan/                Built apps served by GitHub Pages (generated; do not edit by hand)
 index.html                      Landing page
 ```
