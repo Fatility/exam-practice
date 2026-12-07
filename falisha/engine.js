@@ -166,8 +166,14 @@ const G3={
 // Fixed questions. Easy uses the basic set, Medium mixes in the harder set, Hard is mostly the harder set.
 // Word answers in spelling topics (past tenses, plurals, short forms) can be typed instead of picked.
 const TEXT_TYPED=['Apostrophes','Regular and irregular verbs','Irregular verbs','Plural nouns'];
-function bank(topic,items,hard){hard=hard||[];let pool=[],lv=-1;return()=>{if(!pool.length||lv!==LV){lv=LV;pool=shuffle(!hard.length||LV===0?items:LV===1?items.concat(hard):hard.concat(hard,items))}
-  const [q,a,w,why]=pool.pop();const o=mk(topic,q,a,shuffle(w),why);o.textType=TEXT_TYPED.includes(topic)&&!/^(Which|Choose)/.test(q)&&!/usually/.test(q)&&/^[A-Za-z' ]{1,24}$/.test(a);return o}}
+// Question banks: each question is asked once before any repeats, across tests and app restarts.
+// Recently asked questions are remembered on the tablet; on Medium and Hard the hard questions come first.
+function bank(topic,items,hard){hard=hard||[];let pool=[],lv=-1;const key='seen-'+KID.name+'-'+topic;
+  const seen=()=>{try{return JSON.parse(localStorage.getItem(key))||[]}catch(e){return[]}},
+  mark=q=>{try{const list=seen().filter(x=>x!==q);list.push(q);const all=LV===0||!hard.length?items.length:items.length+hard.length;localStorage.setItem(key,JSON.stringify(list.slice(-Math.max(1,all-2))))}catch(e){}};
+  const id=x=>x[0]+'|'+x[1],order=list=>{const sn=seen(),fresh=shuffle(list.filter(x=>!sn.includes(id(x)))),old=list.filter(x=>sn.includes(id(x))).sort((x,y)=>sn.indexOf(id(y))-sn.indexOf(id(x)));return old.concat(fresh)};
+  return()=>{if(!pool.length||lv!==LV){lv=LV;pool=!hard.length||LV===0?order(items):LV===1?order(items.concat(hard)):order(items).concat(order(hard))}
+  const [q,a,w,why]=pool.pop();mark(q+'|'+a);const o=mk(topic,q,a,shuffle(w),why);o.textType=TEXT_TYPED.includes(topic)&&!/^(Which|Choose)/.test(q)&&!/usually/.test(q)&&/^[A-Za-z' ]{1,24}$/.test(a);return o}}
 
 // "Remember" tips shown with the worked steps after a wrong answer.
 const TIPS5={
