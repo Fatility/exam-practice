@@ -18,8 +18,9 @@ function myStars(){const full=[];SUBJECTS.forEach(s=>(store.get('hist-'+s.id)||[
 function daysTo(ymd){const m=String(ymd||'').match(/^(\d{4})-(\d{2})-(\d{2})$/);if(!m)return null;const t=new Date(+m[1],m[2]-1,+m[3]),n=new Date();n.setHours(0,0,0,0);return Math.round((t-n)/864e5)}
 // Roblox time (exam season rules): only full tests taken in Exam mode, at Medium or Hard, with 15 or more questions earn. 80%+ earns 10 minutes, 90%+ 15, 95%+ 20, up to 30 minutes a day.
 const RBX_CAP=30,rbxFor=p=>p>=95?20:p>=90?15:p>=80?10:0,RBX_RULE='Only Exam mode tests at Medium or Hard with 15+ questions earn time: 80% gives 10 minutes, 90% gives 15, 95% gives 20.',rbxOk=x=>!!x.exam&&x.n>=15&&(x.lv??1)>=1;
-const onlyNow=()=>typeof RULES!=='undefined'&&RULES.only&&Date.now()<RULES.only.until?RULES.only:null;
-const rbxSubOk=(sid,t)=>!(typeof RULES!=='undefined'&&RULES.only&&t<RULES.only.until&&sid!==RULES.only.subject);
+const onlyAt=t=>typeof RULES==='undefined'||!RULES.only?null:[].concat(RULES.only).find(w=>t>=(w.from||0)&&t<w.until)||null;
+const onlyNow=()=>onlyAt(Date.now());
+const rbxSubOk=(sid,t)=>{const w=onlyAt(t);return !w||sid===w.subject};
 function rbxToday(){const today=dkey(Date.now()),from=Math.max(store.get('rbxResetAt')||0,typeof RULES!=='undefined'&&RULES.rbxResetAt||0);let m=0;SUBJECTS.forEach(s=>(store.get('hist-'+s.id)||[]).forEach(x=>{if(isFull(x,s.id)&&rbxOk(x)&&rbxSubOk(s.id,x.t)&&dkey(x.t)===today&&x.t>from)m+=rbxFor(Math.round(x.s/x.n*100))}));return Math.min(RBX_CAP,m)}
 function paintRbx(){const m=rbxToday();$('#rbxtext').textContent=`${m} of ${RBX_CAP} minutes`;$('#rbxfill').style.width=(m/RBX_CAP*100)+'%';$('#rbx').classList.toggle('full',m>=RBX_CAP);
   $('#rbxnote').textContent=m>=RBX_CAP?`All ${RBX_CAP} minutes earned today. Show Dad!`:onlyNow()?`Only ${onlyNow().name} exams earn Roblox time until the ${onlyNow().name} exam is over. `+RBX_RULE:RBX_RULE}
