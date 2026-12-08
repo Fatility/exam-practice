@@ -7,6 +7,7 @@ const RULES={
   exams:[{child:'*',subject:'Urdu',examDate:'2026-12-08'},{child:'*',subject:'English',examDate:'2026-12-09'},{child:'*',subject:'Science',examDate:'2026-12-10'}],
   only:[
     {subject:'urdu',name:'Urdu',until:Date.parse('2026-12-08T08:45:00Z')},
-    {subject:'english',name:'English',from:Date.parse('2026-12-08T08:45:00Z'),until:Date.parse('2026-12-09T09:00:00Z')}
+    {subject:'english',name:'English',from:Date.parse('2026-12-08T08:45:00Z'),until:Date.parse('2026-12-08T19:00:00Z')},
+    {subject:'science',name:'Science',from:Date.parse('2026-12-08T19:00:00Z'),until:Date.parse('2026-12-10T09:00:00Z')}
   ]
 };
