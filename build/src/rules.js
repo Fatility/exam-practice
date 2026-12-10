@@ -8,6 +8,7 @@ const RULES={
   only:[
     {subject:'urdu',name:'Urdu',until:Date.parse('2026-12-08T08:45:00Z')},
     {subject:'english',name:'English',from:Date.parse('2026-12-08T08:45:00Z'),until:Date.parse('2026-12-08T19:00:00Z')},
-    {subject:'science',name:'Science',from:Date.parse('2026-12-08T19:00:00Z'),until:Date.parse('2026-12-10T09:00:00Z')}
+    {subject:'science',name:'Science',from:Date.parse('2026-12-08T19:00:00Z'),until:Date.parse('2026-12-10T09:00:00Z')},
+    {subject:'social-studies',name:'Social Studies',from:Date.parse('2026-12-10T09:00:00Z'),until:Date.parse('2026-12-11T09:00:00Z')}
   ]
 };
