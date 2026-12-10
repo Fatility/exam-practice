@@ -4,7 +4,7 @@
 const RULES={
   rbxResetAt:Date.parse('2026-12-07T10:14:00Z'),
   // Exam dates (Pakistan dates). Used when the settings sheet has no date for that subject.
-  exams:[{child:'*',subject:'Urdu',examDate:'2026-12-08'},{child:'*',subject:'English',examDate:'2026-12-09'},{child:'*',subject:'Science',examDate:'2026-12-10'}],
+  exams:[{child:'*',subject:'Urdu',examDate:'2026-12-08'},{child:'*',subject:'English',examDate:'2026-12-09'},{child:'*',subject:'Science',examDate:'2026-12-10'},{child:'*',subject:'Social Studies',examDate:'2026-12-11'}],
   only:[
     {subject:'urdu',name:'Urdu',until:Date.parse('2026-12-08T08:45:00Z')},
     {subject:'english',name:'English',from:Date.parse('2026-12-08T08:45:00Z'),until:Date.parse('2026-12-08T19:00:00Z')},
