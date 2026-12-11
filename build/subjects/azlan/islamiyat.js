@@ -38,7 +38,7 @@ const S={
   ["What is the number of Surah Nasr in the Quran?","110",["112","1","100"],"Surah Nasr is the 110th Surah."],
   ["Where was Surah Nasr revealed?","Madinah",["Makkah","Taif","Jerusalem"],"It is a Madani Surah."],
   ["What does Surah Nasr say people would do?","enter Allah's religion in crowds",["leave Makkah","stop praying","go to war"],"People came to Islam in large groups."],
-  ["Surah Nasr tells us to praise Allah and ask for His ______.","forgiveness",["money","food","punishment"],"\"Glorify the praise of your Lord and ask His forgiveness.\""],
+  ["Surah Nasr tells us to praise Allah and ask for His ______.","forgiveness",["money","food","punishment"],"\"Glorify with the praise of your Lord and ask His forgiveness.\""],
   ["Allah accepts our tauba (saying sorry). So Allah is:","Tawwab (the One who accepts repentance)",["Raheem only","Khaliq","Malik"],"The last word of the Surah is Tawwaba."],
   ["Which victory is Surah Nasr about?","the victory of Makkah",["the Battle of Badr","the Battle of Uhud","the Battle of the Trench"],"After Makkah was won, people entered Islam in crowds."],
   ["Fill in the blank: إِذَا جَاءَ نَصْرُ اللَّهِ وَ______","الْفَتْحُ",["الْقَمَرُ","النَّاسُ","الْعَصْرُ"],"Iza jaa'a nasrullahi wal fat-h: when the help of Allah and the victory come."],
@@ -52,12 +52,12 @@ const S={
   ["What does رَبِّكَ (Rabbika) mean?", "your Lord", ["your friend", "your house", "your book"], "Bi hamdi Rabbika: with the praise of your Lord."],
   ["What does سَبِّحْ (sabbih) mean?", "glorify (say Subhanallah)", ["forgive", "help", "enter"], "Fa sabbih: so glorify your Lord."],
   ["What should we do when Allah gives us success?", "thank Allah, praise Him and ask His forgiveness", ["show off", "forget Allah", "become proud"], "Surah Nasr teaches us to praise Allah and ask forgiveness when we win."],
-  ["Fill in the blank: فَسَبِّحْ بِحَمْدِ ______ وَاسْتَغْفِرْهُ", "رَبِّكَ", ["اللَّهِ", "النَّاسِ", "الْفَتْحِ"], "Fa sabbih bi hamdi Rabbika wastaghfirh: glorify the praise of your Lord and ask His forgiveness."],
+  ["Fill in the blank: فَسَبِّحْ بِحَمْدِ ______ وَاسْتَغْفِرْهُ", "رَبِّكَ", ["اللَّهِ", "النَّاسِ", "الْفَتْحِ"], "Fa sabbih bi hamdi Rabbika wastaghfirh: glorify with the praise of your Lord and ask His forgiveness."],
   ["Fill in the blank: وَرَأَيْتَ ______ يَدْخُلُونَ فِي دِينِ اللَّهِ أَفْوَاجًا", "النَّاسَ", ["الْفَتْحَ", "رَبَّكَ", "تَوَّابًا"], "Wa ra'aytan nasa yadkhuloona fee deenillahi afwaja: and you see the people entering Allah's religion in crowds."]
  ],[
   ["Which Surah comes just before Surah Nasr?", "Surah Al-Kafirun", ["Surah Al-Ikhlas", "Surah Al-Fatiha", "Surah Al-Lahab"], "Surah Al-Kafirun is Surah 109. Surah Nasr is 110."],
   ["Which Surah comes just after Surah Nasr?", "Surah Al-Lahab", ["Surah Al-Ikhlas", "Surah Al-Kafirun", "Surah Al-Falaq"], "Surah Al-Lahab (also called Al-Masad) is Surah 111."],
-  ["Surah Nasr was revealed near the ______ of the Holy Prophet's ﷺ life.", "end", ["start", "middle", "childhood"], "It was one of the last Surahs to be revealed."],
+  ["Surah Nasr was revealed near the ______ of the life of the Holy Prophet ﷺ.", "end", ["start", "middle", "childhood"], "It was one of the last Surahs to be revealed."],
   ["Fill in the blank: فَسَبِّحْ بِحَمْدِ رَبِّكَ وَ______", "اسْتَغْفِرْهُ", ["تَوَّابًا", "أَفْوَاجًا", "الْفَتْحُ"], "Wastaghfirh: and ask His forgiveness."]
  ]),
  'Prophet Nuh (A.S)':bank('Prophet Nuh (A.S)',[
@@ -78,10 +78,10 @@ const S={
   ["Did Nuh (A.S) give up when his people did not listen?", "no, he kept calling them day and night", ["yes, after one day", "yes, he moved away at once", "yes, he stopped talking to them"], "He called them openly and secretly, by day and by night."],
   ["During the flood, water came down from the sky and also burst out of the ______.", "ground", ["trees", "mountains", "houses"], "Allah opened the sky with rain and made springs burst out of the earth."],
   ["Which Surah of the Quran is named after Prophet Nuh (A.S)?", "Surah Nuh", ["Surah Al-Fil", "Surah An-Nas", "Surah Al-Kahf"], "Surah Nuh tells how he called his people to Allah."],
-  ["What did Nuh (A.S) say to his son before the flood?", "Come with us on the ark", ["Go away", "Climb a tree", "Build your own boat"], "He called: O my son, come on board with us and do not be with the disbelievers."],
+  ["What did Nuh (A.S) say to his son as the flood waters rose?", "Come with us on the ark", ["Go away", "Climb a tree", "Build your own boat"], "He called: O my son, come on board with us and do not be with the disbelievers."],
   ["What do we learn from the people of Nuh (A.S)?", "it is wrong to make fun of good advice", ["laughing at others is fine", "we should never listen to anyone", "idols can help us"], "They laughed at Nuh (A.S) and did not listen, so they were punished."],
   ["What is an ark?", "a big boat (ship)", ["a house", "a mountain", "a tower"], "The ark of Nuh (A.S) carried the believers and the animals."],
-  ["When the people laughed at him, what did Nuh (A.S) do?", "kept building the ark and trusted Allah", ["stopped building", "laughed back at them", "ran away"], "He knew Allah's promise was true."]
+  ["When the people laughed at him, what did Nuh (A.S) do?", "kept building the ark and trusted Allah", ["stopped building", "broke the ark", "ran away"], "He knew Allah's promise was true."]
  ],[
   ["What did the son of Nuh (A.S) say he would do to be safe?", "climb a mountain", ["swim across the sea", "hide in a house", "build a boat"], "He said a mountain would save him from the water, but he drowned."],
   ["After the flood, Allah told the earth to swallow its water and the sky to ______.", "stop the rain", ["rain more", "turn dark", "fall down"], "Then the water went down and the ark came to rest on Mount Judi."],
