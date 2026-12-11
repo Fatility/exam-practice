@@ -17,11 +17,24 @@ const S={
   ["Which son of Prophet Dawood (A.S) was also a prophet and king?","Sulaiman (A.S)",["Yusuf (A.S)","Ismail (A.S)","Yahya (A.S)"],"Sulaiman (A.S) was given the kingdom after his father."],
   ["Which masjid did Prophet Dawood (A.S) start rebuilding?","Masjid al-Aqsa",["Masjid al-Haram","Masjid an-Nabawi","Masjid Quba"],"He began rebuilding Masjid al-Aqsa in Jerusalem."],
   ["Who completed the rebuilding of Masjid al-Aqsa?","Prophet Sulaiman (A.S)",["Prophet Musa (A.S)","Talut","Prophet Isa (A.S)"],"Dawood (A.S) started the work and his son Sulaiman (A.S) completed it."],
-  ["Masjid al-Aqsa was the first ______ of the Muslims.","Qibla",["Kaaba","minaret","Hajj"],"Muslims first prayed facing Masjid al-Aqsa, before the Qibla was changed to the Kaaba."]
+  ["Masjid al-Aqsa was the first ______ of the Muslims.","Qibla",["Kaaba","minaret","Hajj"],"Muslims first prayed facing Masjid al-Aqsa, before the Qibla was changed to the Kaaba."],
+  ["Prophet Dawood (A.S) was a prophet of which people?", "Bani Israel", ["Quraish", "Aad", "Thamud"], "Dawood (A.S) was sent to the Bani Israel, the children of Prophet Yaqub (A.S)."],
+  ["On the way to fight Jalut, Talut's army came to a river. What were the soldiers told?", "not to drink from it, except a handful", ["to swim across it quickly", "to drink as much as they liked", "to build a bridge over it"], "It was a test of obedience. Most soldiers drank too much and only a few passed the test."],
+  ["What did the faithful soldiers pray for before fighting Jalut?", "patience, firm feet and victory", ["gold and silver", "a bigger army than Jalut's", "a long holiday"], "They prayed: Our Lord, give us patience, make our feet firm and help us against the disbelievers."],
+  ["After Jalut was killed, what happened to his army?", "it was defeated by Allah's permission", ["it won the war", "it made Jalut's son king of Bani Israel", "it captured Talut"], "The Quran says they defeated Jalut's army by the permission of Allah."],
+  ["Prophet Dawood (A.S) was famous for his beautiful ______.", "voice", ["handwriting", "palace", "horse"], "When he recited the Zabur and praised Allah, his voice was very sweet."],
+  ["In which city is Masjid al-Aqsa?", "Jerusalem (Bait-ul-Maqdis)", ["Makkah", "Madinah", "Damascus"], "Masjid al-Aqsa is in Jerusalem, where Dawood (A.S) ruled as king."],
+  ["To which masjid did the Holy Prophet ﷺ travel on the night of Miraj?", "Masjid al-Aqsa", ["Masjid Quba", "Masjid an-Nabawi", "Faisal Masjid"], "On that night he went from Masjid al-Haram to Masjid al-Aqsa, and then up to the heavens."],
+  ["Masjid al-Aqsa is the ______ holiest masjid in Islam.", "third", ["first", "second", "fifth"], "The holiest is Masjid al-Haram, then Masjid an-Nabawi, then Masjid al-Aqsa."],
+  ["Who was the father of Prophet Sulaiman (A.S)?", "Prophet Dawood (A.S)", ["Prophet Ibrahim (A.S)", "Prophet Musa (A.S)", "Talut"], "Sulaiman (A.S) was the son of Dawood (A.S). Both were prophets and kings."]
  ],[
   ["Which fast did the Holy Prophet ﷺ call the most loved by Allah?","the fast of Dawood (A.S): fasting one day and leaving the next",["fasting every single day","fasting only on Fridays","fasting only in winter"],"Dawood (A.S) fasted on alternate days. He also prayed for part of the night."],
   ["Which TWO blessings were given to Dawood (A.S) together with the kingdom?","wisdom and knowledge",["gold and silver","a big army and horses","palaces and gardens"],"Allah gave him the kingdom, wisdom and knowledge, and taught him what He willed."],
-  ["Why is Dawood (A.S) remembered as a just king?","he judged fairly between people",["he never met his people","he took everyone's land","he punished people without a reason"],"Allah made him a ruler (khalifa) on earth and told him to judge with justice."]
+  ["Why is Dawood (A.S) remembered as a just king?","he judged fairly between people",["he never met his people","he took everyone's land","he punished people without a reason"],"Allah made him a ruler (khalifa) on earth and told him to judge with justice."],
+  ["What did the soldiers who drank too much from the river say?", "We have no strength today against Jalut and his army", ["We will surely win today", "Jalut is our friend", "Let us cross the river again"], "They were afraid. Only the few who obeyed Allah went on to fight."],
+  ["Complete the words of the Quran from this story: \"How many a small group has overcome a ______ group by Allah's permission.\"", "large", ["small", "lazy", "weak"], "A small army with faith in Allah can beat a large army, by Allah's permission."],
+  ["Allah said: \"O Dawood, We have made you a ______ on the earth.\"", "khalifa (ruler)", ["servant", "traveller", "guard"], "Allah made him a ruler and told him to judge between people with justice."],
+  ["Which of these was NOT a blessing given to Prophet Dawood (A.S)?", "a staff that turned into a snake", ["soft iron in his hands", "a beautiful voice", "wisdom and knowledge"], "The staff that turned into a snake was a miracle of Prophet Musa (A.S)."]
  ]),
  'Kindness towards animals':bank('Kindness towards animals',[
   ["Before Islam, how did some Arabs treat animals?","cruelly, for example tying them up as targets and overloading them",["kindly, like pets","they never kept animals","they only kept animals in zoos"],"Before Islam animals were often hurt for fun, overloaded and starved."],
@@ -33,7 +46,28 @@ const S={
   ["Complete the saying of the Holy Prophet ﷺ: \"Whoever is not merciful ______\"","will not be shown mercy",["will become rich","will become famous","will be loved by everyone"],"Allah is merciful to those who are merciful to others, including animals."],
   ["Which of these is kindness to animals?","giving water and food on time",["beating a donkey to make it walk faster","throwing stones at cats","keeping a bird in a tiny cage without water"],"Animals need food, water, rest and gentle care."],
   ["How should we slaughter an animal for food, as taught in Islam?","with a sharp knife, quickly and gently, not in front of other animals",["slowly with a blunt knife","in front of its young","after making it run for hours"],"Islam teaches us to cause the least pain possible."],
-  ["Why should we be kind to animals?","they are Allah's creation and feel pain",["they can pay us back","it is only for rich people","so that we can sell them"],"Animals feel hunger, thirst and pain just like us."]
+  ["Why should we be kind to animals?","they are Allah's creation and feel pain",["they can pay us back","it is only for rich people","so that we can sell them"],"Animals feel hunger, thirst and pain just like us."],
+  ["The Holy Prophet ﷺ forbade using a living animal as a ______.", "target for shooting", ["helper on the farm", "pet at home", "source of milk"], "Before Islam people tied up animals and shot at them. The Holy Prophet ﷺ stopped this cruelty."],
+  ["The Holy Prophet ﷺ saw a very thin, hungry camel. What did he say?", "Fear Allah about these animals that cannot speak", ["Sell it quickly", "Leave it in the desert", "Give it more work"], "He told people to feed their animals well and ride them only when they are healthy."],
+  ["Why must we be extra careful with animals?", "they cannot speak to tell us their pain", ["they are always dangerous", "they can look after themselves", "they do not feel anything"], "Animals depend on us. We must notice when they are hungry, thirsty or hurt."],
+  ["The Holy Prophet ﷺ said there is a reward for kindness to every ______.", "living being", ["rich person", "king", "grown-up"], "The Companions asked if there is a reward for kindness to animals. He said yes, for every living thing."],
+  ["What did the Holy Prophet ﷺ say about hitting or branding an animal on its face?", "he forbade it", ["he allowed it", "he said it was good", "he said nothing about it"], "The face is soft and easily hurt, so he forbade hitting or marking it."],
+  ["Which of these is UNKIND to animals?", "keeping a pet without food or water", ["giving a cat some milk", "putting water out for birds", "letting a tired horse rest"], "Every pet needs food, water and care every day."],
+  ["How can we be kind to birds in hot weather?", "put out a bowl of water for them", ["throw stones at them", "catch them in cages", "chase them away"], "Birds get very thirsty in summer. A little water helps them."],
+  ["The man who helped the thirsty dog climbed down into a ______ to get water.", "well", ["river", "lake", "pond"], "He filled his shoe with water from the well and gave it to the dog."],
+  ["What do the stories of the thirsty dog and the locked-up cat teach us?", "kindness to animals pleases Allah and cruelty angers Him", ["animals do not matter", "only big animals matter", "we should stay away from all animals"], "One person was forgiven for kindness, and the other was punished for cruelty."],
+  ["How should we use an animal for work?", "give it rest, food and only a load it can carry", ["make it work day and night", "never feed it while it works", "beat it when it is slow"], "Islam teaches us not to give animals more work than they can bear."],
+  ["Complete the saying: \"Be merciful to those on the earth, and ______ will be merciful to you.\"", "the One above the heavens (Allah)", ["the kings", "your friends", "the animals"], "If we show mercy to people and animals, Allah shows mercy to us."],
+  ["You see a hurt kitten on the road. What should you do?", "help it or ask an adult who can care for it", ["kick it away", "laugh at it", "walk past and forget it"], "Helping a hurt animal is an act of kindness that Allah rewards."],
+  ["Which word means being kind and gentle to everyone?", "mercy (rahmah)", ["anger", "pride", "greed"], "Allah is the Most Merciful and loves those who show mercy."],
+  ["Who created all the animals?", "Allah", ["people", "kings", "the animals themselves"], "Animals are Allah's creation, so we must treat them well."]
+ ],[
+  ["Some people burnt an anthill. What did the Holy Prophet ﷺ say?", "only Allah may punish with fire", ["burn more anthills", "ants are useless", "it was a good deed"], "He did not allow anyone to burn a living creature with fire."],
+  ["In the story of the thirsty dog, why did the man go down the well a second time?", "to bring water for the thirsty dog", ["to drink again himself", "to hide from the sun", "to look for gold"], "He remembered how thirsty he had been, so he felt sorry for the dog."],
+  ["The Holy Prophet ﷺ told of a woman who had done many wrong deeds. Why did Allah forgive her?", "she gave water to a thirsty dog", ["she built a big house", "she gave a party", "she bought a camel"], "One kind deed to an animal brought her Allah's forgiveness."],
+  ["Which bird did the Holy Prophet ﷺ tell us not to curse, because it wakes people for prayer?", "the rooster", ["the crow", "the pigeon", "the parrot"], "He said: do not curse the rooster, for it wakes you up for prayer."],
+  ["What does cruelty mean?", "causing pain or suffering on purpose", ["helping someone in need", "waiting patiently", "sharing food"], "Cruelty to animals is a sin in Islam."],
+  ["The Holy Prophet ﷺ told people not to sit on their animals' backs while standing still and chatting, as if the animals were ______.", "chairs", ["beds", "boats", "tables"], "Riders should get down when they stop, so the animal can rest."]
  ]),
  'Zakat':bank('Zakat',[
   ["What is the meaning of the word Zakat?","purification",["prayer","fasting","pilgrimage"],"Zakat purifies our wealth and our heart. It also means growth."],
@@ -49,11 +83,25 @@ const S={
   ["How many types of people can receive Zakat, as told in the Quran?","eight",["five","three","ten"],"Surah At-Tawbah (verse 60) names eight types of recipients."],
   ["Which of these people CAN receive Zakat?","the poor and the needy",["one's own parents","one's own children","a rich businessman"],"Zakat cannot be given to our parents, children or husband/wife, because we already must look after them."],
   ["Which of these is also a recipient of Zakat?","a traveller who has run out of money",["a person with a lot of gold","a shopkeeper with high profits","a rich neighbour"],"Travellers in need, debtors and the poor can receive Zakat."],
-  ["What is a main purpose of Zakat?","to help the poor and reduce greed",["to make the rich richer","to pay for parties","to replace prayer"],"Zakat makes wealth move from the rich to the poor and keeps the heart free of greed."]
+  ["What is a main purpose of Zakat?","to help the poor and reduce greed",["to make the rich richer","to pay for parties","to replace prayer"],"Zakat makes wealth move from the rich to the poor and keeps the heart free of greed."],
+  ["The Zakat rate of 2.5% is the same as which fraction?", "one fortieth (1/40)", ["one tenth (1/10)", "one quarter (1/4)", "one half (1/2)"], "2.5 out of 100 is the same as 1 out of 40. So divide by 40."],
+  ["Sara has kept Rs 40,000 above the nisab for a full year. How much Zakat must she pay?", "Rs 1,000", ["Rs 4,000", "Rs 100", "Rs 400"], "40,000 ÷ 40 = 1,000."],
+  ["Bilal has kept Rs 200,000 above the nisab for a full year. How much Zakat must he pay?", "Rs 5,000", ["Rs 50,000", "Rs 500", "Rs 20,000"], "200,000 ÷ 40 = 5,000."],
+  ["Zakat purifies our wealth and also our ______.", "heart", ["clothes", "house", "food"], "Giving Zakat cleans the heart from greed and love of money."],
+  ["For a Muslim whose wealth is above the nisab for a year, Zakat is:", "compulsory (fard)", ["only a choice", "only for kings", "only paid in Ramadan"], "Zakat is a pillar of Islam, so it must be paid."],
+  ["Which charity can be given at any time, in any amount, by anyone?", "Sadaqah", ["Zakat", "Hajj", "Sawm"], "Sadaqah is voluntary charity. Zakat is compulsory and has a fixed rate."],
+  ["Our livelihood and the wealth we pay Zakat on should be earned in a ______ way.", "halal (lawful)", ["haram", "secret", "lazy"], "Allah accepts only what is pure, so we must earn our living honestly."],
+  ["Which of these is surplus wealth?", "savings left over after paying for food, rent and school", ["money for this month's food", "the rent for the house", "school fees that are due today"], "Surplus is what is left after our needs. Zakat is paid on surplus savings."],
+  ["Zakat helps to build a society where ______.", "the rich and the poor care for each other", ["only the rich get richer", "no one shares anything", "people stop working"], "Zakat brings love between rich and poor and reduces poverty."],
+  ["Should we show off when we give Zakat?", "no, we give it only to please Allah", ["yes, to become famous", "yes, so that people praise us", "yes, to embarrass the poor"], "Showing off spoils the reward. Zakat is given for Allah alone."]
  ],[
   ["Which of these is NOT one of the eight recipients of Zakat?","a person's own parents",["the poor","people in debt","those who collect Zakat"],"We must support our parents from our own money, not from Zakat."],
   ["In which city was Zakat made compulsory?","Madinah",["Makkah","Taif","Jerusalem"],"Zakat became compulsory after the Hijrah, in Madinah."],
-  ["The Quran often mentions Zakat together with which act of worship?","Salah (prayer)",["Hajj","Umrah","Itikaf"],"\"Establish prayer and give Zakat\" comes many times in the Quran."]
+  ["The Quran often mentions Zakat together with which act of worship?","Salah (prayer)",["Hajj","Umrah","Itikaf"],"\"Establish prayer and give Zakat\" comes many times in the Quran."],
+  ["Which Surah of the Quran lists the eight recipients of Zakat?", "Surah At-Tawbah", ["Surah Al-Fatiha", "Surah Al-Ikhlas", "Surah Yaseen"], "Surah At-Tawbah, verse 60, names the eight groups who can receive Zakat."],
+  ["One recipient of Zakat is \"fi sabilillah\". What does this mean?", "in the way of Allah", ["for stranded travellers", "for rich people", "for one's own parents"], "Fi sabilillah means in the way of Allah, for good causes that serve Allah's religion."],
+  ["Suppose the nisab is Rs 150,000. Hina has kept Rs 30,000 for a year. How much Zakat must she pay?", "nothing, because her savings are below the nisab", ["Rs 750", "Rs 3,000", "Rs 300"], "Zakat is compulsory only when wealth reaches the nisab."],
+  ["Can people whose job is to collect and share out Zakat be paid from Zakat?", "yes, they are one of the eight recipients", ["no, never", "only if they are rich", "only in Makkah"], "The Quran names the Zakat collectors among the eight recipients."]
  ]),
  'Treaty with the Jews':bank('Treaty with the Jews',[
   ["Where did the Holy Prophet ﷺ make a peace treaty with the Jews?","Madinah",["Makkah","Taif","Hudaibiyah"],"After the Hijrah, the Holy Prophet ﷺ made a written agreement with the Jewish tribes of Madinah."],
@@ -66,10 +114,27 @@ const S={
   ["Why did the relations with the Jews get worse?","some tribes broke the treaty and secretly helped the enemy",["the Muslims broke the treaty","the Jews left Madinah peacefully","there was no treaty"],"Some tribes became jealous and broke their promises."],
   ["Which Jewish tribe was first to break the treaty, by insulting a Muslim woman in the market?","Banu Qainuqa",["Banu Nadir","Banu Qurayza","Banu Hashim"],"This happened in 2 AH, after the Battle of Badr. They were sent out of Madinah."],
   ["Banu Nadir plotted to drop a heavy stone on the Holy Prophet ﷺ. What happened to them?","they were sent out of Madinah",["they were made leaders","they were rewarded","nothing happened"],"This happened in 4 AH. Allah informed the Holy Prophet ﷺ of the plot."],
-  ["Which tribe broke the treaty during the Battle of the Trench (5 AH)?","Banu Qurayza",["Banu Qainuqa","Banu Nadir","Banu Hashim"],"They joined the enemy while Madinah was under attack."]
+  ["Which tribe broke the treaty during the Battle of the Trench (5 AH)?","Banu Qurayza",["Banu Qainuqa","Banu Nadir","Banu Hashim"],"They joined the enemy while Madinah was under attack."],
+  ["The Charter of Madinah was made soon after which event?", "the Hijrah to Madinah", ["the Battle of Badr", "the Conquest of Makkah", "the Farewell Hajj"], "After migrating to Madinah, the Holy Prophet ﷺ made agreements so that everyone could live in peace."],
+  ["What was the old name of Madinah?", "Yathrib", ["Taif", "Jeddah", "Makkah"], "After the Hijrah, Yathrib became known as Madinat-un-Nabi, the City of the Prophet."],
+  ["Which were the three main Jewish tribes of Madinah?", "Banu Qainuqa, Banu Nadir and Banu Qurayza", ["Banu Hashim, Banu Umayyah and Quraish", "Aus, Khazraj and Quraish", "Banu Bakr, Banu Asad and Banu Taghlib"], "These three tribes lived in and around Madinah."],
+  ["Under the treaty, who would share the costs of defending Madinah?", "both the Muslims and the Jews", ["only the Muslims", "only the Jews", "the Quraish of Makkah"], "Both sides would pay their share while fighting together to defend the city."],
+  ["Under the treaty, Madinah became a ______ place where its people would not fight each other.", "sacred and peaceful", ["dangerous", "empty", "forbidden"], "The treaty made Madinah a safe and sacred place for everyone who agreed to it."],
+  ["According to the treaty, who would be helped?", "anyone who was wronged (treated unfairly)", ["only the rich", "only the strong", "only the Quraish"], "The treaty promised justice and help for anyone who was treated unfairly."],
+  ["What did the treaty show about the Holy Prophet ﷺ?", "he was a wise leader who brought people together", ["he wanted war", "he did not respect other religions", "he wanted to rule only Makkah"], "He united different tribes and religions in one peaceful city."],
+  ["Which two Arab tribes of Madinah had fought each other for many years before the Hijrah?", "Aus and Khazraj", ["Quraish and Thaqif", "Banu Nadir and Banu Hashim", "Aus and Quraish"], "Islam and the treaty brought the Aus and Khazraj together as brothers."],
+  ["Banu Qainuqa broke the treaty after which battle?", "the Battle of Badr", ["the Battle of Uhud", "the Battle of the Trench", "the Battle of Khaibar"], "After the Muslims won at Badr in 2 AH, Banu Qainuqa became jealous and broke the treaty."],
+  ["In which year of Hijrah were Banu Nadir sent out of Madinah?", "4 AH", ["2 AH", "5 AH", "8 AH"], "Banu Nadir plotted to kill the Holy Prophet ﷺ, so they were sent out in 4 AH."],
+  ["In which year was the Battle of the Trench (Ghazwa-e-Khandaq)?", "5 AH", ["2 AH", "3 AH", "8 AH"], "The Battle of the Trench was in 5 AH. Banu Qurayza broke the treaty during it."],
+  ["What lesson does the treaty teach us?", "keep our promises and live in peace with people of other faiths", ["break promises when it suits us", "never talk to other people", "fight everyone who is different"], "Islam teaches us to keep agreements and treat others fairly."]
  ],[
   ["Why were some Jews jealous of the Holy Prophet ﷺ?","they expected the last prophet to come from their own people",["he was very rich","he lived in Makkah","he did not know them"],"The last prophet came from the Arabs, the children of Ismail (A.S)."],
-  ["What is the treaty with the Jews of Madinah also called?","the Charter of Madinah (Mithaq-e-Madinah)",["the Treaty of Hudaibiyah","the Pledge of Aqabah","the Farewell Sermon"],"It is known as the first written constitution of an Islamic state."]
+  ["What is the treaty with the Jews of Madinah also called?","the Charter of Madinah (Mithaq-e-Madinah)",["the Treaty of Hudaibiyah","the Pledge of Aqabah","the Farewell Sermon"],"It is known as the first written constitution of an Islamic state."],
+  ["Where did most of Banu Nadir go after leaving Madinah?", "Khaibar", ["Makkah", "Taif", "Yemen"], "Most of them settled in Khaibar, north of Madinah."],
+  ["How did the Holy Prophet ﷺ learn about Banu Nadir's plan to kill him?", "Allah told him through Angel Jibreel", ["a child told him", "he found a letter", "the Quraish told him"], "He got up and left before the stone could be dropped on him."],
+  ["During the Battle of the Trench, whom did Banu Qurayza secretly help?", "the enemy army of the Quraish and their allies", ["the Muslims of Madinah", "the Romans", "nobody at all"], "They broke their promise to defend Madinah while the city was under attack."],
+  ["Under the Charter, the Muhajireen and the Ansar became:", "one community (ummah)", ["two enemy groups", "servants of the Jews", "two separate cities"], "The Charter joined the Muslims of Makkah and Madinah into one community."],
+  ["Which Surah of the Quran tells about Banu Nadir being sent out of Madinah?", "Surah Al-Hashr", ["Surah Al-Fil", "Surah An-Nasr", "Surah Al-Kahf"], "Surah Al-Hashr (The Gathering) describes how Banu Nadir left their homes."]
  ]),
  'Ayat-ul-Kursi':bank('Ayat-ul-Kursi',[
   ["In which Surah is Ayat-ul-Kursi?","Surah Al-Baqarah",["Surah Al-Fatiha","Surah Yaseen","Surah Al-Ikhlas"],"It is verse 255 of Surah Al-Baqarah."],
@@ -87,12 +152,22 @@ const S={
   ["The last words of Ayat-ul-Kursi call Allah:","the Most High, the Most Great",["the Most Kind, the Most Loving","the First and the Last","the Seer and the Hearer"],"Al-Aliyy Al-Azeem: the Most High, the Most Great."],
   ["Fill in the blank: الله لا إله إلا هو الحي ______","القيوم",["العظيم","العلي","الرحيم"],"Allahu la ilaha illa Huwal Hayyul Qayyum."],
   ["Fill in the blank: لا تأخذه سنة ولا ______","نوم",["علم","ملك","كرسي"],"La ta'khudhuhu sinatun wa la nawm: neither drowsiness nor sleep overtakes Him."],
-  ["Fill in the blank: وهو العلي ______","العظيم",["القيوم","الحي","الكريم"],"Wa Huwal Aliyyul Azeem: and He is the Most High, the Most Great."]
+  ["Fill in the blank: وهو العلي ______","العظيم",["القيوم","الحي","الكريم"],"Wa Huwal Aliyyul Azeem: and He is the Most High, the Most Great."],
+  ["What does لا إله إلا هو mean?", "there is no god except Him", ["He is the Most Great", "He never sleeps", "He knows everything"], "La ilaha illa Huwa: there is no god but Allah."],
+  ["What does له ما في السماوات وما في الأرض mean?", "to Him belongs whatever is in the heavens and the earth", ["He knows what is before them", "His Kursi covers the heavens", "He is the Ever-Living"], "Lahu ma fis samawati wa ma fil ard: everything belongs to Allah."],
+  ["What does سنة mean in Ayat-ul-Kursi?", "drowsiness (light sleep)", ["deep sleep", "a dream", "a year"], "Sinah is drowsiness. Nawm is sleep. Neither ever overtakes Allah."],
+  ["What does نوم mean?", "sleep", ["food", "light", "throne"], "La ta'khudhuhu sinatun wa la nawm: neither drowsiness nor sleep overtakes Him."],
+  ["What does reciting Ayat-ul-Kursi before sleeping bring, as the Holy Prophet ﷺ taught?", "Allah's protection through the night", ["a new toy", "no need to pray Fajr", "bad dreams"], "A guard from Allah stays with the one who recites it at bedtime, until morning."],
+  ["After which prayers is it good to recite Ayat-ul-Kursi every day?", "after each fard prayer", ["only on Eid", "only in Ramadan", "only once in a lifetime"], "The Holy Prophet ﷺ taught us to recite it after every fard prayer."],
+  ["What does ولا يحيطون بشيء من علمه إلا بما شاء mean?", "they cannot know anything of His knowledge except what He wills", ["they know everything that He knows", "He learns from them", "they can hide things from Him"], "People know only what Allah allows them to know."]
  ],[
   ["Fill in the blank: وسع كرسيه السماوات و______","الأرض",["القمر","الجبال","البحر"],"Wasi'a kursiyyuhus samawati wal ard: His Kursi extends over the heavens and the earth."],
   ["Fill in the blank: يعلم ما بين أيديهم وما ______","خلفهم",["فوقهم","عندهم","لهم"],"Ya'lamu ma baina aidihim wa ma khalfahum: He knows what is before them and behind them."],
   ["Fill in the blank: من ذا الذي يشفع عنده إلا ______","بإذنه",["بعلمه","بحمده","بأمره"],"Man dhalladhi yashfa'u indahu illa bi-idhnih: who can intercede with Him except by His permission?"],
-  ["Fill in the blank: ولا يئوده ______","حفظهما",["علمهما","نومهما","خلقهما"],"Wa la ya'uduhu hifzuhuma: guarding them does not tire Him."]
+  ["Fill in the blank: ولا يئوده ______","حفظهما",["علمهما","نومهما","خلقهما"],"Wa la ya'uduhu hifzuhuma: guarding them does not tire Him."],
+  ["Fill in the blank: ولا يحيطون بشيء من ______ إلا بما شاء", "علمه", ["كرسيه", "حفظهما", "نوم"], "Wa la yuhituna bi shai'im min ilmihi illa bima sha': they cannot know anything of His knowledge except what He wills."],
+  ["Fill in the blank: الله لا إله إلا ______ الحي القيوم", "هو", ["الله", "له", "نوم"], "Allahu la ilaha illa Huwal Hayyul Qayyum."],
+  ["What does يشفع (yashfa'u) mean?", "to intercede (speak up for someone)", ["to sleep", "to guard", "to know"], "No one can intercede with Allah except by His permission."]
  ])
 };
 const T={

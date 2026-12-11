@@ -168,12 +168,21 @@ const G3={
 const TEXT_TYPED=['Apostrophes','Regular and irregular verbs','Irregular verbs','Plural nouns'];
 // Question banks: each question is asked once before any repeats, across tests and app restarts.
 // Recently asked questions are remembered on the tablet; on Medium and Hard the hard questions come first.
-function bank(topic,items,hard){hard=hard||[];let pool=[],lv=-1;const key='seen-'+KID.name+'-'+topic;
+// Missed questions (miss-<kid>-<topic>, set in finish) come back once per test while REASK.on; build() turns it on, mistake replay turns it off.
+let REASK={on:false};
+function bank(topic,items,hard){hard=hard||[];let pool=[],lv=-1;const key='seen-'+KID.name+'-'+topic,mkey='miss-'+KID.name+'-'+topic;
+  const miss=()=>{try{return JSON.parse(localStorage.getItem(mkey))||[]}catch(e){return[]}};
   const seen=()=>{try{return JSON.parse(localStorage.getItem(key))||[]}catch(e){return[]}},
   mark=q=>{try{const list=seen().filter(x=>x!==q);list.push(q);const all=LV===0||!hard.length?items.length:items.length+hard.length;localStorage.setItem(key,JSON.stringify(list.slice(-Math.max(1,all-2))))}catch(e){}};
-  const id=x=>x[0]+'|'+x[1],order=list=>{const sn=seen(),fresh=shuffle(list.filter(x=>!sn.includes(id(x)))),old=list.filter(x=>sn.includes(id(x))).sort((x,y)=>sn.indexOf(id(y))-sn.indexOf(id(x)));return old.concat(fresh)};
-  return()=>{if(!pool.length||lv!==LV){lv=LV;pool=!hard.length||LV===0?order(items):LV===1?order(items.concat(hard)):order(items).concat(order(hard))}
-  const [q,a,w,why]=pool.pop();mark(q+'|'+a);const o=mk(topic,q,a,shuffle(w),why);o.textType=TEXT_TYPED.includes(topic)&&!/^(Which|Choose)/.test(q)&&!/usually/.test(q)&&/^[A-Za-z' ]{1,24}$/.test(a);return o}}
+  const id=x=>x[0]+'|'+x[1],order=list=>{const sn=seen(),fresh=shuffle(list.filter(x=>!sn.includes(id(x)))),old=list.filter(x=>sn.includes(id(x))).sort((x,y)=>sn.indexOf(id(y))-sn.indexOf(id(x)));return old.concat(fresh)},
+  // Hard: unseen hard questions first, then unseen basic ones, and only then the ones asked before (so seen hard ones never jump ahead of unseen basic ones).
+  hardFirst=()=>{const sn=seen(),f=l=>shuffle(l.filter(x=>!sn.includes(id(x))));return items.concat(hard).filter(x=>sn.includes(id(x))).sort((x,y)=>sn.indexOf(id(y))-sn.indexOf(id(x))).concat(f(items),f(hard))};
+  return()=>{const ms=miss(),av=!hard.length||LV===0?items:items.concat(hard);let it=null;
+  // Re-ask: the oldest missed question this level can use, once per topic per test. Missed questions are kept out of the normal pool.
+  if(REASK.on&&!REASK[topic]){REASK[topic]=1;for(const m of ms){it=av.find(x=>id(x)===m);if(it)break}}
+  const all=av.every(x=>ms.includes(id(x)));
+  while(!it){if(!pool.length||lv!==LV){lv=LV;pool=!hard.length||LV===0?order(items):LV===1?order(items.concat(hard)):hardFirst()}it=pool.pop();if(!all&&ms.includes(id(it)))it=null}
+  const [q,a,w,why]=it;mark(q+'|'+a);const o=mk(topic,q,a,shuffle(w),why);o.bid=q+'|'+a;o.textType=TEXT_TYPED.includes(topic)&&!/^(Which|Choose)/.test(q)&&!/usually/.test(q)&&/^[A-Za-z' ]{1,24}$/.test(a);return o}}
 
 // "Remember" tips shown with the worked steps after a wrong answer.
 const TIPS5={
