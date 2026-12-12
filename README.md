@@ -11,12 +11,13 @@ The root `index.html` links to both apps.
 
 ## Features
 
-- **Subject menu.** Current subjects: Math, English and Urdu for both children.
-- **Generated questions.** Each test is built fresh from topic generators. Questions are not repeated until the pool for a topic is used up, and this is remembered across app restarts.
+- **Subject menu.** Current subjects for both children: Math, English, Science, Social Studies, Islamiyat and Urdu.
+- **Generated questions.** Each test is built fresh from topic generators and question banks. Questions are not repeated until the pool for a topic is used up, and this is remembered across app restarts.
+- **Weak-topic focus.** A full test covers every topic once, then gives the spare questions mostly to topics with low scores in the last 5 full tests. Missed questions are asked again in later tests, once per topic per test.
 - **Practice and Exam modes.** Practice marks each answer instantly with an explanation. Exam mode is timed and marks at the end.
 - **Difficulty levels.** Easy, Medium and Hard per subject. A child cannot drop below the level already reached.
 - **Progress.** Averages, best and last scores, per-topic bars, stars, streaks and a mistakes review. Only full tests count toward the average.
-- **Roblox time.** Exam-mode tests at Medium or Hard with 15 or more questions earn minutes (80% = 10, 90% = 15, 95% = 20), capped at 30 per day. Temporary rules live in `build/src/rules.js`.
+- **Roblox time.** Exam-mode tests at Medium or Hard with 15 or more questions earn minutes: 90% gives 10, 100% gives 15, capped at 30 per day. During exam weeks, `build/src/rules.js` can limit earning to the next exam's subject.
 - **Anti-cheat.** Leaving the app during a test is detected and recorded.
 - **Message Dad.** The child can send a short note, which arrives by email.
 - **Offline.** A service worker caches everything after the first visit. Finished tests wait in an on-device outbox until the device is online.
@@ -27,6 +28,7 @@ The root `index.html` links to both apps.
 ```
 build/
   build_kid_apps.py             Builds falisha/ and azlan/ from src/ and subjects/
+  check_banks.js                Checks every fixed question bank (run: node build/check_banks.js)
   src/                          Shared app source (engine, UI, styles, HTML template, rules, score link)
   subjects/<kid>/<subject>.js   Question generators per child and subject
   score-sheet-apps-script.gs    Google Apps Script backend (copy kept for reference)
@@ -54,11 +56,12 @@ The script copies the shared source into each app, writes `index.html`, `manifes
 
 1. Create `build/subjects/<kid>/<subject>.js` that calls `SUBJECTS.push({id, name, icon, topics, tips})`. Base the topics on that child's syllabus.
 2. Use one of these ids so the menu order is correct: `math`, `english`, `science`, `islamiyat`, `social-studies`, `computer`, `urdu`. Others sort last.
-3. Rebuild, test in a browser, commit and push.
+3. For fixed question banks, run `node build/check_banks.js`. It fails on repeated questions, an answer listed among its own wrong answers, fewer than 3 wrong answers or an empty explanation.
+4. Rebuild, test in a browser, commit and push.
 
 ### Changing exam dates or temporary rules
 
-Edit `build/src/rules.js` (times in UTC; Pakistan is UTC+5), then rebuild. An exam date in the settings sheet takes priority over the same date in `rules.js`.
+Edit `build/src/rules.js` (times in UTC; Pakistan is UTC+5), then rebuild. It holds the exam dates, the Roblox reset time (minutes earned before it no longer count) and the `only` windows (between `from` and `until`, only that subject's exams earn Roblox time). An exam date in the settings sheet takes priority over the same date in `rules.js`.
 
 ## Scores backend
 
